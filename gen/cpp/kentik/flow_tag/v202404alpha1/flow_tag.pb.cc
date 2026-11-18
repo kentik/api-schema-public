@@ -293,7 +293,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 inline constexpr UpdateFlowTagRequest::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        flow_tag_{nullptr} {}
+        tag_{nullptr} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR UpdateFlowTagRequest::UpdateFlowTagRequest(::_pbi::ConstantInitialized)
@@ -617,7 +617,7 @@ const ::uint32_t
         ~0u,  // no _inlined_string_donated_
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
-        PROTOBUF_FIELD_OFFSET(::kentik::flow_tag::v202404alpha1::UpdateFlowTagRequest, _impl_.flow_tag_),
+        PROTOBUF_FIELD_OFFSET(::kentik::flow_tag::v202404alpha1::UpdateFlowTagRequest, _impl_.tag_),
         0,
         PROTOBUF_FIELD_OFFSET(::kentik::flow_tag::v202404alpha1::UpdateFlowTagResponse, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::kentik::flow_tag::v202404alpha1::UpdateFlowTagResponse, _internal_metadata_),
@@ -774,98 +774,97 @@ const char descriptor_table_protodef_kentik_2fflow_5ftag_2fv202404alpha1_2fflow_
     "202404alpha1.FlowTagR\007flowTag\"Z\n\025CreateF"
     "lowTagResponse\022A\n\010flow_tag\030\001 \001(\0132&.kenti"
     "k.flow_tag.v202404alpha1.FlowTagR\007flowTa"
-    "g\"Y\n\024UpdateFlowTagRequest\022A\n\010flow_tag\030\001 "
-    "\001(\0132&.kentik.flow_tag.v202404alpha1.Flow"
-    "TagR\007flowTag\"Z\n\025UpdateFlowTagResponse\022A\n"
-    "\010flow_tag\030\001 \001(\0132&.kentik.flow_tag.v20240"
-    "4alpha1.FlowTagR\007flowTag\"&\n\024DeleteFlowTa"
-    "gRequest\022\016\n\002id\030\001 \001(\tR\002id\"\027\n\025DeleteFlowTa"
-    "gResponse*t\n\tModelType\022\032\n\026MODEL_TYPE_UNS"
-    "PECIFIED\020\000\022\031\n\025MODEL_TYPE_POPULATORS\020\001\022\023\n"
-    "\017MODEL_TYPE_TAGS\020\002\022\033\n\027MODEL_TYPE_IP_ADDR"
-    "ESSES\020\003*C\n\013LookupField\022\034\n\030LOOKUP_FIELD_U"
-    "NSPECIFIED\020\000\022\026\n\022LOOKUP_FIELD_VALUE\020\001*d\n\016"
-    "OrderDirection\022\037\n\033ORDER_DIRECTION_UNSPEC"
-    "IFIED\020\000\022\027\n\023ORDER_DIRECTION_ASC\020\001\022\030\n\024ORDE"
-    "R_DIRECTION_DESC\020\0022\313\013\n\016FlowTagService\022\225\002"
-    "\n\nGetFlowTag\0220.kentik.flow_tag.v202404al"
-    "pha1.GetFlowTagRequest\0321.kentik.flow_tag"
-    ".v202404alpha1.GetFlowTagResponse\"\241\001\222A_\022"
-    "\033Get flow tag configuration.\0324Returns co"
-    "nfiguration of flow tag with specified I"
-    "D.*\nGetFlowTag\362\327\002\023admin.flow_tag:read\202\323\344"
-    "\223\002\"\022 /flow_tag/v202404alpha1/tag/{id}\022\244\002"
-    "\n\rSearchFlowTag\0223.kentik.flow_tag.v20240"
-    "4alpha1.SearchFlowTagRequest\0324.kentik.fl"
-    "ow_tag.v202404alpha1.SearchFlowTagRespon"
-    "se\"\247\001\222Aj\022\036Search flow tag configuration."
-    "\0329Returns configuration of flow tag with"
-    " search parameters.*\rSearchFlowTag\362\327\002\023ad"
-    "min.flow_tag:read\202\323\344\223\002\035\022\033/flow_tag/v2024"
-    "04alpha1/tag\022\217\002\n\rCreateFlowTag\0223.kentik."
-    "flow_tag.v202404alpha1.CreateFlowTagRequ"
-    "est\0324.kentik.flow_tag.v202404alpha1.Crea"
-    "teFlowTagResponse\"\222\001\222AQ\022\036Create flow tag"
-    " configuration.\032 Create a flow tag confi"
-    "guration.*\rCreateFlowTag\362\327\002\024admin.flow_t"
-    "ag:write\202\323\344\223\002 \"\033/flow_tag/v202404alpha1/"
-    "tag:\001*\022\235\002\n\rUpdateFlowTag\0223.kentik.flow_t"
-    "ag.v202404alpha1.UpdateFlowTagRequest\0324."
-    "kentik.flow_tag.v202404alpha1.UpdateFlow"
-    "TagResponse\"\240\001\222AQ\022\036Update flow tag confi"
-    "guration.\032 Update a flow tag configurati"
-    "on.*\rUpdateFlowTag\362\327\002\024admin.flow_tag:wri"
-    "te\202\323\344\223\002.\032)/flow_tag/v202404alpha1/tag/{f"
-    "low_tag.id}:\001*\022\231\002\n\rDeleteFlowTag\0223.kenti"
-    "k.flow_tag.v202404alpha1.DeleteFlowTagRe"
-    "quest\0324.kentik.flow_tag.v202404alpha1.De"
-    "leteFlowTagResponse\"\234\001\222AY\022\036Delete flow t"
-    "ag configuration.\032(Delete a flow tag con"
-    "figuration with id.*\rDeleteFlowTag\362\327\002\024ad"
-    "min.flow_tag:write\202\323\344\223\002\"* /flow_tag/v202"
-    "404alpha1/tag/{id}\032,\312A\023grpc.api.kentik.c"
-    "om\352\327\002\016admin.flow_tag\220\330\002\003B\311\014ZQgithub.com/"
-    "kentik/api-schema-public/gen/go/kentik/f"
-    "low_tag/v202404alpha1;flow_tag\222A\362\013\022\213\n\n\014F"
-    "low Tag API\022\244\t# Overview\nThe Flow Tag AP"
-    "I enables programmatic creation and mana"
-    "gement of flow tags. * In addition to ta"
-    "g name, at least one other field must be"
-    " specified to create a tag.\n * All speci"
-    "fied tag fields are ANDed for evaluation"
-    ".\n * Except for Tag Name, any field may "
-    "contain multiple comma-separated values,"
-    " which will be ORed for evaluation.\n * A"
-    " tag will be applied to a flow only when"
-    " all of the fields specified for that ta"
-    "g are matched. Source and Destination fl"
-    "ows are each evaluated independently for"
-    " matches.\n * Source and Destination flow"
-    "s are each evaluated independently for m"
-    "atches.\n * A match results in the additi"
-    "on of the tag name to a delimited list o"
-    "f tags in the src_flow_tags and/or dst_f"
-    "low_tags column of each specified device"
-    "s KDE main table.\n * Tags in a KDE table"
-    " can be searched as part of a query. Tag"
-    " searches are substring-based. Query res"
-    "ults vary depending on how tags are name"
-    "d; [see Queries Using Tags](https://kb.k"
-    "entik.com/v0/Eb02.htm#Eb02-Queries_Using"
-    "_Tags).\n * Additional information on the"
-    " values of individual fields may be foun"
-    "d in [Tag Field Definitions](https://kb."
-    "kentik.com/v4/Cb04.htm#Cb04-Tag_Field_De"
-    "finitions) in the Kentik Knowledge Base."
-    "\n\n\"E\n\026Kentik API Engineering\022+https://gi"
-    "thub.com/kentik/api-schema-public2\rv2024"
-    "04alpha1*\001\0022\020application/json:\020applicati"
-    "on/jsonZD\n\036\n\005email\022\025\010\002\032\017X-CH-Auth-Email "
-    "\002\n\"\n\005token\022\031\010\002\032\023X-CH-Auth-API-Token \002b\026\n"
-    "\t\n\005email\022\000\n\t\n\005token\022\000r]\n%General informa"
-    "tion about Kentik APIs\0224https://kb.kenti"
-    "k.com/v0/Ab09.htm#Ab09-APIs_Overviewb\006pr"
-    "oto3"
+    "g\"P\n\024UpdateFlowTagRequest\0228\n\003tag\030\001 \001(\0132&"
+    ".kentik.flow_tag.v202404alpha1.FlowTagR\003"
+    "tag\"Z\n\025UpdateFlowTagResponse\022A\n\010flow_tag"
+    "\030\001 \001(\0132&.kentik.flow_tag.v202404alpha1.F"
+    "lowTagR\007flowTag\"&\n\024DeleteFlowTagRequest\022"
+    "\016\n\002id\030\001 \001(\tR\002id\"\027\n\025DeleteFlowTagResponse"
+    "*t\n\tModelType\022\032\n\026MODEL_TYPE_UNSPECIFIED\020"
+    "\000\022\031\n\025MODEL_TYPE_POPULATORS\020\001\022\023\n\017MODEL_TY"
+    "PE_TAGS\020\002\022\033\n\027MODEL_TYPE_IP_ADDRESSES\020\003*C"
+    "\n\013LookupField\022\034\n\030LOOKUP_FIELD_UNSPECIFIE"
+    "D\020\000\022\026\n\022LOOKUP_FIELD_VALUE\020\001*d\n\016OrderDire"
+    "ction\022\037\n\033ORDER_DIRECTION_UNSPECIFIED\020\000\022\027"
+    "\n\023ORDER_DIRECTION_ASC\020\001\022\030\n\024ORDER_DIRECTI"
+    "ON_DESC\020\0022\306\013\n\016FlowTagService\022\225\002\n\nGetFlow"
+    "Tag\0220.kentik.flow_tag.v202404alpha1.GetF"
+    "lowTagRequest\0321.kentik.flow_tag.v202404a"
+    "lpha1.GetFlowTagResponse\"\241\001\222A_\022\033Get flow"
+    " tag configuration.\0324Returns configurati"
+    "on of flow tag with specified ID.*\nGetFl"
+    "owTag\362\327\002\023admin.flow_tag:read\202\323\344\223\002\"\022 /flo"
+    "w_tag/v202404alpha1/tag/{id}\022\244\002\n\rSearchF"
+    "lowTag\0223.kentik.flow_tag.v202404alpha1.S"
+    "earchFlowTagRequest\0324.kentik.flow_tag.v2"
+    "02404alpha1.SearchFlowTagResponse\"\247\001\222Aj\022"
+    "\036Search flow tag configuration.\0329Returns"
+    " configuration of flow tag with search p"
+    "arameters.*\rSearchFlowTag\362\327\002\023admin.flow_"
+    "tag:read\202\323\344\223\002\035\022\033/flow_tag/v202404alpha1/"
+    "tag\022\217\002\n\rCreateFlowTag\0223.kentik.flow_tag."
+    "v202404alpha1.CreateFlowTagRequest\0324.ken"
+    "tik.flow_tag.v202404alpha1.CreateFlowTag"
+    "Response\"\222\001\222AQ\022\036Create flow tag configur"
+    "ation.\032 Create a flow tag configuration."
+    "*\rCreateFlowTag\362\327\002\024admin.flow_tag:write\202"
+    "\323\344\223\002 \"\033/flow_tag/v202404alpha1/tag:\001*\022\230\002"
+    "\n\rUpdateFlowTag\0223.kentik.flow_tag.v20240"
+    "4alpha1.UpdateFlowTagRequest\0324.kentik.fl"
+    "ow_tag.v202404alpha1.UpdateFlowTagRespon"
+    "se\"\233\001\222AQ\022\036Update flow tag configuration."
+    "\032 Update a flow tag configuration.*\rUpda"
+    "teFlowTag\362\327\002\024admin.flow_tag:write\202\323\344\223\002)\032"
+    "$/flow_tag/v202404alpha1/tag/{tag.id}:\001*"
+    "\022\231\002\n\rDeleteFlowTag\0223.kentik.flow_tag.v20"
+    "2404alpha1.DeleteFlowTagRequest\0324.kentik"
+    ".flow_tag.v202404alpha1.DeleteFlowTagRes"
+    "ponse\"\234\001\222AY\022\036Delete flow tag configurati"
+    "on.\032(Delete a flow tag configuration wit"
+    "h id.*\rDeleteFlowTag\362\327\002\024admin.flow_tag:w"
+    "rite\202\323\344\223\002\"* /flow_tag/v202404alpha1/tag/"
+    "{id}\032,\312A\023grpc.api.kentik.com\352\327\002\016admin.fl"
+    "ow_tag\220\330\002\003B\311\014ZQgithub.com/kentik/api-sch"
+    "ema-public/gen/go/kentik/flow_tag/v20240"
+    "4alpha1;flow_tag\222A\362\013\022\213\n\n\014Flow Tag API\022\244\t"
+    "# Overview\nThe Flow Tag API enables prog"
+    "rammatic creation and management of flow"
+    " tags. * In addition to tag name, at lea"
+    "st one other field must be specified to "
+    "create a tag.\n * All specified tag field"
+    "s are ANDed for evaluation.\n * Except fo"
+    "r Tag Name, any field may contain multip"
+    "le comma-separated values, which will be"
+    " ORed for evaluation.\n * A tag will be a"
+    "pplied to a flow only when all of the fi"
+    "elds specified for that tag are matched."
+    " Source and Destination flows are each e"
+    "valuated independently for matches.\n * S"
+    "ource and Destination flows are each eva"
+    "luated independently for matches.\n * A m"
+    "atch results in the addition of the tag "
+    "name to a delimited list of tags in the "
+    "src_flow_tags and/or dst_flow_tags colum"
+    "n of each specified devices KDE main tab"
+    "le.\n * Tags in a KDE table can be search"
+    "ed as part of a query. Tag searches are "
+    "substring-based. Query results vary depe"
+    "nding on how tags are named; [see Querie"
+    "s Using Tags](https://kb.kentik.com/v0/E"
+    "b02.htm#Eb02-Queries_Using_Tags).\n * Add"
+    "itional information on the values of ind"
+    "ividual fields may be found in [Tag Fiel"
+    "d Definitions](https://kb.kentik.com/v4/"
+    "Cb04.htm#Cb04-Tag_Field_Definitions) in "
+    "the Kentik Knowledge Base.\n\n\"E\n\026Kentik A"
+    "PI Engineering\022+https://github.com/kenti"
+    "k/api-schema-public2\rv202404alpha1*\001\0022\020a"
+    "pplication/json:\020application/jsonZD\n\036\n\005e"
+    "mail\022\025\010\002\032\017X-CH-Auth-Email \002\n\"\n\005token\022\031\010\002"
+    "\032\023X-CH-Auth-API-Token \002b\026\n\t\n\005email\022\000\n\t\n\005"
+    "token\022\000r]\n%General information about Ken"
+    "tik APIs\0224https://kb.kentik.com/v0/Ab09."
+    "htm#Ab09-APIs_Overviewb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2fflow_5ftag_2fv202404alpha1_2fflow_5ftag_2eproto_deps[6] =
     {
@@ -880,7 +879,7 @@ static ::absl::once_flag descriptor_table_kentik_2fflow_5ftag_2fv202404alpha1_2f
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2fflow_5ftag_2fv202404alpha1_2fflow_5ftag_2eproto = {
     false,
     false,
-    7204,
+    7190,
     descriptor_table_protodef_kentik_2fflow_5ftag_2fv202404alpha1_2fflow_5ftag_2eproto,
     "kentik/flow_tag/v202404alpha1/flow_tag.proto",
     &descriptor_table_kentik_2fflow_5ftag_2fv202404alpha1_2fflow_5ftag_2eproto_once,
@@ -4657,8 +4656,8 @@ UpdateFlowTagRequest::UpdateFlowTagRequest(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.flow_tag_ = (cached_has_bits & 0x00000001u) ? ::google::protobuf::Message::CopyConstruct<::kentik::flow_tag::v202404alpha1::FlowTag>(
-                              arena, *from._impl_.flow_tag_)
+  _impl_.tag_ = (cached_has_bits & 0x00000001u) ? ::google::protobuf::Message::CopyConstruct<::kentik::flow_tag::v202404alpha1::FlowTag>(
+                              arena, *from._impl_.tag_)
                         : nullptr;
 
   // @@protoc_insertion_point(copy_constructor:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest)
@@ -4670,7 +4669,7 @@ inline PROTOBUF_NDEBUG_INLINE UpdateFlowTagRequest::Impl_::Impl_(
 
 inline void UpdateFlowTagRequest::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.flow_tag_ = {};
+  _impl_.tag_ = {};
 }
 UpdateFlowTagRequest::~UpdateFlowTagRequest() {
   // @@protoc_insertion_point(destructor:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest)
@@ -4680,7 +4679,7 @@ inline void UpdateFlowTagRequest::SharedDtor(MessageLite& self) {
   UpdateFlowTagRequest& this_ = static_cast<UpdateFlowTagRequest&>(self);
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
-  delete this_._impl_.flow_tag_;
+  delete this_._impl_.tag_;
   this_._impl_.~Impl_();
 }
 
@@ -4738,14 +4737,14 @@ const ::_pbi::TcParseTable<0, 1, 1, 0, 2> UpdateFlowTagRequest::_table_ = {
     ::_pbi::TcParser::GetTable<::kentik::flow_tag::v202404alpha1::UpdateFlowTagRequest>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .kentik.flow_tag.v202404alpha1.FlowTag flow_tag = 1 [json_name = "flowTag"];
+    // .kentik.flow_tag.v202404alpha1.FlowTag tag = 1 [json_name = "tag"];
     {::_pbi::TcParser::FastMtS1,
-     {10, 0, 0, PROTOBUF_FIELD_OFFSET(UpdateFlowTagRequest, _impl_.flow_tag_)}},
+     {10, 0, 0, PROTOBUF_FIELD_OFFSET(UpdateFlowTagRequest, _impl_.tag_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // .kentik.flow_tag.v202404alpha1.FlowTag flow_tag = 1 [json_name = "flowTag"];
-    {PROTOBUF_FIELD_OFFSET(UpdateFlowTagRequest, _impl_.flow_tag_), _Internal::kHasBitsOffset + 0, 0,
+    // .kentik.flow_tag.v202404alpha1.FlowTag tag = 1 [json_name = "tag"];
+    {PROTOBUF_FIELD_OFFSET(UpdateFlowTagRequest, _impl_.tag_), _Internal::kHasBitsOffset + 0, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }}, {{
     {::_pbi::TcParser::GetTable<::kentik::flow_tag::v202404alpha1::FlowTag>()},
@@ -4762,8 +4761,8 @@ PROTOBUF_NOINLINE void UpdateFlowTagRequest::Clear() {
 
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x00000001u) {
-    ABSL_DCHECK(_impl_.flow_tag_ != nullptr);
-    _impl_.flow_tag_->Clear();
+    ABSL_DCHECK(_impl_.tag_ != nullptr);
+    _impl_.tag_->Clear();
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -4785,10 +4784,10 @@ PROTOBUF_NOINLINE void UpdateFlowTagRequest::Clear() {
           (void)cached_has_bits;
 
           cached_has_bits = this_._impl_._has_bits_[0];
-          // .kentik.flow_tag.v202404alpha1.FlowTag flow_tag = 1 [json_name = "flowTag"];
+          // .kentik.flow_tag.v202404alpha1.FlowTag tag = 1 [json_name = "tag"];
           if (cached_has_bits & 0x00000001u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-                1, *this_._impl_.flow_tag_, this_._impl_.flow_tag_->GetCachedSize(), target,
+                1, *this_._impl_.tag_, this_._impl_.tag_->GetCachedSize(), target,
                 stream);
           }
 
@@ -4816,11 +4815,11 @@ PROTOBUF_NOINLINE void UpdateFlowTagRequest::Clear() {
           (void)cached_has_bits;
 
            {
-            // .kentik.flow_tag.v202404alpha1.FlowTag flow_tag = 1 [json_name = "flowTag"];
+            // .kentik.flow_tag.v202404alpha1.FlowTag tag = 1 [json_name = "tag"];
             cached_has_bits = this_._impl_._has_bits_[0];
             if (cached_has_bits & 0x00000001u) {
               total_size += 1 +
-                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.flow_tag_);
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.tag_);
             }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -4838,12 +4837,12 @@ void UpdateFlowTagRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, co
 
   cached_has_bits = from._impl_._has_bits_[0];
   if (cached_has_bits & 0x00000001u) {
-    ABSL_DCHECK(from._impl_.flow_tag_ != nullptr);
-    if (_this->_impl_.flow_tag_ == nullptr) {
-      _this->_impl_.flow_tag_ =
-          ::google::protobuf::Message::CopyConstruct<::kentik::flow_tag::v202404alpha1::FlowTag>(arena, *from._impl_.flow_tag_);
+    ABSL_DCHECK(from._impl_.tag_ != nullptr);
+    if (_this->_impl_.tag_ == nullptr) {
+      _this->_impl_.tag_ =
+          ::google::protobuf::Message::CopyConstruct<::kentik::flow_tag::v202404alpha1::FlowTag>(arena, *from._impl_.tag_);
     } else {
-      _this->_impl_.flow_tag_->MergeFrom(*from._impl_.flow_tag_);
+      _this->_impl_.tag_->MergeFrom(*from._impl_.tag_);
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -4862,7 +4861,7 @@ void UpdateFlowTagRequest::InternalSwap(UpdateFlowTagRequest* PROTOBUF_RESTRICT 
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  swap(_impl_.flow_tag_, other->_impl_.flow_tag_);
+  swap(_impl_.tag_, other->_impl_.tag_);
 }
 
 ::google::protobuf::Metadata UpdateFlowTagRequest::GetMetadata() const {

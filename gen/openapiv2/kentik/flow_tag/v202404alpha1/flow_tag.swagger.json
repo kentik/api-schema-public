@@ -132,46 +132,7 @@
         ]
       }
     },
-    "/flow_tag/v202404alpha1/tag/{flowTag.id}": {
-      "put": {
-        "summary": "Update flow tag configuration.",
-        "description": "Update a flow tag configuration.",
-        "operationId": "UpdateFlowTag",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/v202404alpha1UpdateFlowTagResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/rpcStatus"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "flowTag.id",
-            "description": "Unique system assigned identifier of the flow tag",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/FlowTagServiceUpdateFlowTagBody"
-            }
-          }
-        ],
-        "tags": [
-          "FlowTagService"
-        ]
-      },
+    "/flow_tag/v202404alpha1/tag/{id}": {
       "get": {
         "summary": "Get flow tag configuration.",
         "description": "Returns configuration of flow tag with specified ID.",
@@ -192,7 +153,7 @@
         },
         "parameters": [
           {
-            "name": "flowTag.id",
+            "name": "id",
             "in": "path",
             "required": true,
             "type": "string"
@@ -222,10 +183,49 @@
         },
         "parameters": [
           {
-            "name": "flowTag.id",
+            "name": "id",
             "in": "path",
             "required": true,
             "type": "string"
+          }
+        ],
+        "tags": [
+          "FlowTagService"
+        ]
+      },
+      "put": {
+        "summary": "Update flow tag configuration.",
+        "description": "Update a flow tag configuration.",
+        "operationId": "UpdateFlowTag",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v202404alpha1UpdateFlowTagResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique system assigned identifier of the flow tag",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FlowTagServiceUpdateFlowTagBody"
+            }
           }
         ],
         "tags": [
@@ -238,7 +238,7 @@
     "FlowTagServiceUpdateFlowTagBody": {
       "type": "object",
       "properties": {
-        "flowTag": {
+        "tag": {
           "type": "object",
           "properties": {
             "name": {

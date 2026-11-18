@@ -1520,12 +1520,12 @@ const ProtobufCMessageDescriptor kentik__flow_tag__v202404alpha1__create_flow_ta
 static const ProtobufCFieldDescriptor kentik__flow_tag__v202404alpha1__update_flow_tag_request__field_descriptors[1] =
 {
   {
-    "flow_tag",
+    "tag",
     1,
     PROTOBUF_C_LABEL_NONE,
     PROTOBUF_C_TYPE_MESSAGE,
     0,   /* quantifier_offset */
-    offsetof(Kentik__FlowTag__V202404alpha1__UpdateFlowTagRequest, flow_tag),
+    offsetof(Kentik__FlowTag__V202404alpha1__UpdateFlowTagRequest, tag),
     &kentik__flow_tag__v202404alpha1__flow_tag__descriptor,
     NULL,
     0,             /* flags */
@@ -1533,7 +1533,7 @@ static const ProtobufCFieldDescriptor kentik__flow_tag__v202404alpha1__update_fl
   },
 };
 static const unsigned kentik__flow_tag__v202404alpha1__update_flow_tag_request__field_indices_by_name[] = {
-  0,   /* field[0] = flow_tag */
+  0,   /* field[0] = tag */
 };
 static const ProtobufCIntRange kentik__flow_tag__v202404alpha1__update_flow_tag_request__number_ranges[1 + 1] =
 {

@@ -949,7 +949,7 @@ func (x *CreateFlowTagResponse) GetFlowTag() *FlowTag {
 // {{.Name}}
 type UpdateFlowTagRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	FlowTag       *FlowTag               `protobuf:"bytes,1,opt,name=flow_tag,json=flowTag,proto3" json:"flow_tag,omitempty"`
+	Tag           *FlowTag               `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -984,9 +984,9 @@ func (*UpdateFlowTagRequest) Descriptor() ([]byte, []int) {
 	return file_kentik_flow_tag_v202404alpha1_flow_tag_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *UpdateFlowTagRequest) GetFlowTag() *FlowTag {
+func (x *UpdateFlowTagRequest) GetTag() *FlowTag {
 	if x != nil {
-		return x.FlowTag
+		return x.Tag
 	}
 	return nil
 }
@@ -1186,9 +1186,9 @@ const file_kentik_flow_tag_v202404alpha1_flow_tag_proto_rawDesc = "" +
 	"\x14CreateFlowTagRequest\x12A\n" +
 	"\bflow_tag\x18\x01 \x01(\v2&.kentik.flow_tag.v202404alpha1.FlowTagR\aflowTag\"Z\n" +
 	"\x15CreateFlowTagResponse\x12A\n" +
-	"\bflow_tag\x18\x01 \x01(\v2&.kentik.flow_tag.v202404alpha1.FlowTagR\aflowTag\"Y\n" +
-	"\x14UpdateFlowTagRequest\x12A\n" +
-	"\bflow_tag\x18\x01 \x01(\v2&.kentik.flow_tag.v202404alpha1.FlowTagR\aflowTag\"Z\n" +
+	"\bflow_tag\x18\x01 \x01(\v2&.kentik.flow_tag.v202404alpha1.FlowTagR\aflowTag\"P\n" +
+	"\x14UpdateFlowTagRequest\x128\n" +
+	"\x03tag\x18\x01 \x01(\v2&.kentik.flow_tag.v202404alpha1.FlowTagR\x03tag\"Z\n" +
 	"\x15UpdateFlowTagResponse\x12A\n" +
 	"\bflow_tag\x18\x01 \x01(\v2&.kentik.flow_tag.v202404alpha1.FlowTagR\aflowTag\"&\n" +
 	"\x14DeleteFlowTagRequest\x12\x0e\n" +
@@ -1205,14 +1205,14 @@ const file_kentik_flow_tag_v202404alpha1_flow_tag_proto_rawDesc = "" +
 	"\x0eOrderDirection\x12\x1f\n" +
 	"\x1bORDER_DIRECTION_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13ORDER_DIRECTION_ASC\x10\x01\x12\x18\n" +
-	"\x14ORDER_DIRECTION_DESC\x10\x022\xcb\v\n" +
+	"\x14ORDER_DIRECTION_DESC\x10\x022\xc6\v\n" +
 	"\x0eFlowTagService\x12\x95\x02\n" +
 	"\n" +
 	"GetFlowTag\x120.kentik.flow_tag.v202404alpha1.GetFlowTagRequest\x1a1.kentik.flow_tag.v202404alpha1.GetFlowTagResponse\"\xa1\x01\x92A_\x12\x1bGet flow tag configuration.\x1a4Returns configuration of flow tag with specified ID.*\n" +
 	"GetFlowTag\xf2\xd7\x02\x13admin.flow_tag:read\x82\xd3\xe4\x93\x02\"\x12 /flow_tag/v202404alpha1/tag/{id}\x12\xa4\x02\n" +
 	"\rSearchFlowTag\x123.kentik.flow_tag.v202404alpha1.SearchFlowTagRequest\x1a4.kentik.flow_tag.v202404alpha1.SearchFlowTagResponse\"\xa7\x01\x92Aj\x12\x1eSearch flow tag configuration.\x1a9Returns configuration of flow tag with search parameters.*\rSearchFlowTag\xf2\xd7\x02\x13admin.flow_tag:read\x82\xd3\xe4\x93\x02\x1d\x12\x1b/flow_tag/v202404alpha1/tag\x12\x8f\x02\n" +
-	"\rCreateFlowTag\x123.kentik.flow_tag.v202404alpha1.CreateFlowTagRequest\x1a4.kentik.flow_tag.v202404alpha1.CreateFlowTagResponse\"\x92\x01\x92AQ\x12\x1eCreate flow tag configuration.\x1a Create a flow tag configuration.*\rCreateFlowTag\xf2\xd7\x02\x14admin.flow_tag:write\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/flow_tag/v202404alpha1/tag\x12\x9d\x02\n" +
-	"\rUpdateFlowTag\x123.kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest\x1a4.kentik.flow_tag.v202404alpha1.UpdateFlowTagResponse\"\xa0\x01\x92AQ\x12\x1eUpdate flow tag configuration.\x1a Update a flow tag configuration.*\rUpdateFlowTag\xf2\xd7\x02\x14admin.flow_tag:write\x82\xd3\xe4\x93\x02.:\x01*\x1a)/flow_tag/v202404alpha1/tag/{flow_tag.id}\x12\x99\x02\n" +
+	"\rCreateFlowTag\x123.kentik.flow_tag.v202404alpha1.CreateFlowTagRequest\x1a4.kentik.flow_tag.v202404alpha1.CreateFlowTagResponse\"\x92\x01\x92AQ\x12\x1eCreate flow tag configuration.\x1a Create a flow tag configuration.*\rCreateFlowTag\xf2\xd7\x02\x14admin.flow_tag:write\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/flow_tag/v202404alpha1/tag\x12\x98\x02\n" +
+	"\rUpdateFlowTag\x123.kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest\x1a4.kentik.flow_tag.v202404alpha1.UpdateFlowTagResponse\"\x9b\x01\x92AQ\x12\x1eUpdate flow tag configuration.\x1a Update a flow tag configuration.*\rUpdateFlowTag\xf2\xd7\x02\x14admin.flow_tag:write\x82\xd3\xe4\x93\x02):\x01*\x1a$/flow_tag/v202404alpha1/tag/{tag.id}\x12\x99\x02\n" +
 	"\rDeleteFlowTag\x123.kentik.flow_tag.v202404alpha1.DeleteFlowTagRequest\x1a4.kentik.flow_tag.v202404alpha1.DeleteFlowTagResponse\"\x9c\x01\x92AY\x12\x1eDelete flow tag configuration.\x1a(Delete a flow tag configuration with id.*\rDeleteFlowTag\xf2\xd7\x02\x14admin.flow_tag:write\x82\xd3\xe4\x93\x02\"* /flow_tag/v202404alpha1/tag/{id}\x1a,\xcaA\x13grpc.api.kentik.com\xea\xd7\x02\x0eadmin.flow_tag\x90\xd8\x02\x03B\xc9\f\x92A\xf2\v\x12\x8b\n" +
 	"\n" +
 	"\fFlow Tag API\x12\xa4\t# Overview\n" +
@@ -1287,7 +1287,7 @@ var file_kentik_flow_tag_v202404alpha1_flow_tag_proto_depIdxs = []int32{
 	7,  // 11: kentik.flow_tag.v202404alpha1.SearchFlowTagResponse.flow_tags:type_name -> kentik.flow_tag.v202404alpha1.FlowTag
 	7,  // 12: kentik.flow_tag.v202404alpha1.CreateFlowTagRequest.flow_tag:type_name -> kentik.flow_tag.v202404alpha1.FlowTag
 	7,  // 13: kentik.flow_tag.v202404alpha1.CreateFlowTagResponse.flow_tag:type_name -> kentik.flow_tag.v202404alpha1.FlowTag
-	7,  // 14: kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.flow_tag:type_name -> kentik.flow_tag.v202404alpha1.FlowTag
+	7,  // 14: kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.tag:type_name -> kentik.flow_tag.v202404alpha1.FlowTag
 	7,  // 15: kentik.flow_tag.v202404alpha1.UpdateFlowTagResponse.flow_tag:type_name -> kentik.flow_tag.v202404alpha1.FlowTag
 	8,  // 16: kentik.flow_tag.v202404alpha1.FlowTagService.GetFlowTag:input_type -> kentik.flow_tag.v202404alpha1.GetFlowTagRequest
 	10, // 17: kentik.flow_tag.v202404alpha1.FlowTagService.SearchFlowTag:input_type -> kentik.flow_tag.v202404alpha1.SearchFlowTagRequest

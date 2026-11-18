@@ -309,7 +309,7 @@ message CreateFlowTagResponse {
 
 // {{.Name}}
 message UpdateFlowTagRequest {
-  FlowTag flow_tag = 1 [json_name = "flowTag"];
+  FlowTag tag = 1;
 }
 
 // {{.Name}}
@@ -373,7 +373,7 @@ service FlowTagService {
   rpc UpdateFlowTag(UpdateFlowTagRequest) returns (UpdateFlowTagResponse) {
     option (kentik.core.v202303.method_scope) = "admin.flow_tag:write";
     option (google.api.http) = {
-      put: "/flow_tag/v202404alpha1/tag/{flow_tag.id}"
+      put: "/flow_tag/v202404alpha1/tag/{tag.id}"
       body: "*"
     };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {

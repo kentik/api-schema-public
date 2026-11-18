@@ -2678,21 +2678,21 @@ class UpdateFlowTagRequest final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
-    kFlowTagFieldNumber = 1,
+    kTagFieldNumber = 1,
   };
-  // .kentik.flow_tag.v202404alpha1.FlowTag flow_tag = 1 [json_name = "flowTag"];
-  bool has_flow_tag() const;
-  void clear_flow_tag() ;
-  const ::kentik::flow_tag::v202404alpha1::FlowTag& flow_tag() const;
-  PROTOBUF_NODISCARD ::kentik::flow_tag::v202404alpha1::FlowTag* release_flow_tag();
-  ::kentik::flow_tag::v202404alpha1::FlowTag* mutable_flow_tag();
-  void set_allocated_flow_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value);
-  void unsafe_arena_set_allocated_flow_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value);
-  ::kentik::flow_tag::v202404alpha1::FlowTag* unsafe_arena_release_flow_tag();
+  // .kentik.flow_tag.v202404alpha1.FlowTag tag = 1 [json_name = "tag"];
+  bool has_tag() const;
+  void clear_tag() ;
+  const ::kentik::flow_tag::v202404alpha1::FlowTag& tag() const;
+  PROTOBUF_NODISCARD ::kentik::flow_tag::v202404alpha1::FlowTag* release_tag();
+  ::kentik::flow_tag::v202404alpha1::FlowTag* mutable_tag();
+  void set_allocated_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value);
+  void unsafe_arena_set_allocated_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value);
+  ::kentik::flow_tag::v202404alpha1::FlowTag* unsafe_arena_release_tag();
 
   private:
-  const ::kentik::flow_tag::v202404alpha1::FlowTag& _internal_flow_tag() const;
-  ::kentik::flow_tag::v202404alpha1::FlowTag* _internal_mutable_flow_tag();
+  const ::kentik::flow_tag::v202404alpha1::FlowTag& _internal_tag() const;
+  ::kentik::flow_tag::v202404alpha1::FlowTag* _internal_mutable_tag();
 
   public:
   // @@protoc_insertion_point(class_scope:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest)
@@ -2720,7 +2720,7 @@ class UpdateFlowTagRequest final : public ::google::protobuf::Message
                           const UpdateFlowTagRequest& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::kentik::flow_tag::v202404alpha1::FlowTag* flow_tag_;
+    ::kentik::flow_tag::v202404alpha1::FlowTag* tag_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -6222,45 +6222,45 @@ inline void CreateFlowTagResponse::set_allocated_flow_tag(::kentik::flow_tag::v2
 
 // UpdateFlowTagRequest
 
-// .kentik.flow_tag.v202404alpha1.FlowTag flow_tag = 1 [json_name = "flowTag"];
-inline bool UpdateFlowTagRequest::has_flow_tag() const {
+// .kentik.flow_tag.v202404alpha1.FlowTag tag = 1 [json_name = "tag"];
+inline bool UpdateFlowTagRequest::has_tag() const {
   bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
-  PROTOBUF_ASSUME(!value || _impl_.flow_tag_ != nullptr);
+  PROTOBUF_ASSUME(!value || _impl_.tag_ != nullptr);
   return value;
 }
-inline void UpdateFlowTagRequest::clear_flow_tag() {
+inline void UpdateFlowTagRequest::clear_tag() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (_impl_.flow_tag_ != nullptr) _impl_.flow_tag_->Clear();
+  if (_impl_.tag_ != nullptr) _impl_.tag_->Clear();
   _impl_._has_bits_[0] &= ~0x00000001u;
 }
-inline const ::kentik::flow_tag::v202404alpha1::FlowTag& UpdateFlowTagRequest::_internal_flow_tag() const {
+inline const ::kentik::flow_tag::v202404alpha1::FlowTag& UpdateFlowTagRequest::_internal_tag() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  const ::kentik::flow_tag::v202404alpha1::FlowTag* p = _impl_.flow_tag_;
+  const ::kentik::flow_tag::v202404alpha1::FlowTag* p = _impl_.tag_;
   return p != nullptr ? *p : reinterpret_cast<const ::kentik::flow_tag::v202404alpha1::FlowTag&>(::kentik::flow_tag::v202404alpha1::_FlowTag_default_instance_);
 }
-inline const ::kentik::flow_tag::v202404alpha1::FlowTag& UpdateFlowTagRequest::flow_tag() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.flow_tag)
-  return _internal_flow_tag();
+inline const ::kentik::flow_tag::v202404alpha1::FlowTag& UpdateFlowTagRequest::tag() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.tag)
+  return _internal_tag();
 }
-inline void UpdateFlowTagRequest::unsafe_arena_set_allocated_flow_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value) {
+inline void UpdateFlowTagRequest::unsafe_arena_set_allocated_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (GetArena() == nullptr) {
-    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.flow_tag_);
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.tag_);
   }
-  _impl_.flow_tag_ = reinterpret_cast<::kentik::flow_tag::v202404alpha1::FlowTag*>(value);
+  _impl_.tag_ = reinterpret_cast<::kentik::flow_tag::v202404alpha1::FlowTag*>(value);
   if (value != nullptr) {
     _impl_._has_bits_[0] |= 0x00000001u;
   } else {
     _impl_._has_bits_[0] &= ~0x00000001u;
   }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.flow_tag)
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.tag)
 }
-inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::release_flow_tag() {
+inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::release_tag() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
   _impl_._has_bits_[0] &= ~0x00000001u;
-  ::kentik::flow_tag::v202404alpha1::FlowTag* released = _impl_.flow_tag_;
-  _impl_.flow_tag_ = nullptr;
+  ::kentik::flow_tag::v202404alpha1::FlowTag* released = _impl_.tag_;
+  _impl_.tag_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
     auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
     released = ::google::protobuf::internal::DuplicateIfNonNull(released);
@@ -6274,34 +6274,34 @@ inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::release
   }
   return released;
 }
-inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::unsafe_arena_release_flow_tag() {
+inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::unsafe_arena_release_tag() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.flow_tag)
+  // @@protoc_insertion_point(field_release:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.tag)
 
   _impl_._has_bits_[0] &= ~0x00000001u;
-  ::kentik::flow_tag::v202404alpha1::FlowTag* temp = _impl_.flow_tag_;
-  _impl_.flow_tag_ = nullptr;
+  ::kentik::flow_tag::v202404alpha1::FlowTag* temp = _impl_.tag_;
+  _impl_.tag_ = nullptr;
   return temp;
 }
-inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::_internal_mutable_flow_tag() {
+inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::_internal_mutable_tag() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (_impl_.flow_tag_ == nullptr) {
+  if (_impl_.tag_ == nullptr) {
     auto* p = ::google::protobuf::Message::DefaultConstruct<::kentik::flow_tag::v202404alpha1::FlowTag>(GetArena());
-    _impl_.flow_tag_ = reinterpret_cast<::kentik::flow_tag::v202404alpha1::FlowTag*>(p);
+    _impl_.tag_ = reinterpret_cast<::kentik::flow_tag::v202404alpha1::FlowTag*>(p);
   }
-  return _impl_.flow_tag_;
+  return _impl_.tag_;
 }
-inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::mutable_flow_tag() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+inline ::kentik::flow_tag::v202404alpha1::FlowTag* UpdateFlowTagRequest::mutable_tag() ABSL_ATTRIBUTE_LIFETIME_BOUND {
   _impl_._has_bits_[0] |= 0x00000001u;
-  ::kentik::flow_tag::v202404alpha1::FlowTag* _msg = _internal_mutable_flow_tag();
-  // @@protoc_insertion_point(field_mutable:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.flow_tag)
+  ::kentik::flow_tag::v202404alpha1::FlowTag* _msg = _internal_mutable_tag();
+  // @@protoc_insertion_point(field_mutable:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.tag)
   return _msg;
 }
-inline void UpdateFlowTagRequest::set_allocated_flow_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value) {
+inline void UpdateFlowTagRequest::set_allocated_tag(::kentik::flow_tag::v202404alpha1::FlowTag* value) {
   ::google::protobuf::Arena* message_arena = GetArena();
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (message_arena == nullptr) {
-    delete (_impl_.flow_tag_);
+    delete (_impl_.tag_);
   }
 
   if (value != nullptr) {
@@ -6314,8 +6314,8 @@ inline void UpdateFlowTagRequest::set_allocated_flow_tag(::kentik::flow_tag::v20
     _impl_._has_bits_[0] &= ~0x00000001u;
   }
 
-  _impl_.flow_tag_ = reinterpret_cast<::kentik::flow_tag::v202404alpha1::FlowTag*>(value);
-  // @@protoc_insertion_point(field_set_allocated:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.flow_tag)
+  _impl_.tag_ = reinterpret_cast<::kentik::flow_tag::v202404alpha1::FlowTag*>(value);
+  // @@protoc_insertion_point(field_set_allocated:kentik.flow_tag.v202404alpha1.UpdateFlowTagRequest.tag)
 }
 
 // -------------------------------------------------------------------

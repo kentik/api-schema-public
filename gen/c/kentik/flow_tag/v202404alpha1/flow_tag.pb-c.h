@@ -331,7 +331,7 @@ struct  Kentik__FlowTag__V202404alpha1__CreateFlowTagResponse
 struct  Kentik__FlowTag__V202404alpha1__UpdateFlowTagRequest
 {
   ProtobufCMessage base;
-  Kentik__FlowTag__V202404alpha1__FlowTag *flow_tag;
+  Kentik__FlowTag__V202404alpha1__FlowTag *tag;
 };
 #define KENTIK__FLOW_TAG__V202404ALPHA1__UPDATE_FLOW_TAG_REQUEST__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__flow_tag__v202404alpha1__update_flow_tag_request__descriptor) \
