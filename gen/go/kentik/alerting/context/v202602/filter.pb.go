@@ -8,7 +8,7 @@ package v202602
 
 import (
 	_ "github.com/kentik/api-schema-public/gen/go/kentik/core/v202303"
-	_ "github.com/kentik/api-schema-public/gen/go/kentik/interface/v202108alpha1"
+	v202108alpha1 "github.com/kentik/api-schema-public/gen/go/kentik/interface/v202108alpha1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -35,7 +35,7 @@ const (
 	NetworkScope_NETWORK_SCOPE_SOURCE NetworkScope = 3
 	// subject.network.destination.*
 	NetworkScope_NETWORK_SCOPE_DESTINATION NetworkScope = 4
-	// subject.neighbor.*
+	// subject.adjacent.*
 	NetworkScope_NETWORK_SCOPE_ADJACENT NetworkScope = 5
 )
 
@@ -293,17 +293,23 @@ type SubjectPredicates struct {
 	DeviceId     *IdentityPredicate `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3,oneof" json:"device_id,omitempty"`
 	DeviceName   *StringPredicate   `protobuf:"bytes,2,opt,name=device_name,json=deviceName,proto3,oneof" json:"device_name,omitempty"`
 	DeviceLabels *LabelPredicate    `protobuf:"bytes,3,opt,name=device_labels,json=deviceLabels,proto3,oneof" json:"device_labels,omitempty"`
+	// Each entry is matched independently; all entries must match (ANDed).
+	DeviceTags []*TagPredicate `protobuf:"bytes,4,rep,name=device_tags,json=deviceTags,proto3" json:"device_tags,omitempty"`
 	// --- site (*.site.*) ---
 	SiteId   *IdentityPredicate `protobuf:"bytes,10,opt,name=site_id,json=siteId,proto3,oneof" json:"site_id,omitempty"`
 	SiteName *StringPredicate   `protobuf:"bytes,11,opt,name=site_name,json=siteName,proto3,oneof" json:"site_name,omitempty"`
 	// --- interface (*.interface.*) ---
-	InterfaceId          *IdentityPredicate `protobuf:"bytes,20,opt,name=interface_id,json=interfaceId,proto3,oneof" json:"interface_id,omitempty"`
-	InterfaceIndex       *StringPredicate   `protobuf:"bytes,21,opt,name=interface_index,json=interfaceIndex,proto3,oneof" json:"interface_index,omitempty"`
-	InterfaceName        *StringPredicate   `protobuf:"bytes,22,opt,name=interface_name,json=interfaceName,proto3,oneof" json:"interface_name,omitempty"`
-	InterfaceDescription *StringPredicate   `protobuf:"bytes,23,opt,name=interface_description,json=interfaceDescription,proto3,oneof" json:"interface_description,omitempty"`
+	InterfaceId               *IdentityPredicate         `protobuf:"bytes,20,opt,name=interface_id,json=interfaceId,proto3,oneof" json:"interface_id,omitempty"`
+	InterfaceIndex            *StringPredicate           `protobuf:"bytes,21,opt,name=interface_index,json=interfaceIndex,proto3,oneof" json:"interface_index,omitempty"`
+	InterfaceName             *StringPredicate           `protobuf:"bytes,22,opt,name=interface_name,json=interfaceName,proto3,oneof" json:"interface_name,omitempty"`
+	InterfaceDescription      *StringPredicate           `protobuf:"bytes,23,opt,name=interface_description,json=interfaceDescription,proto3,oneof" json:"interface_description,omitempty"`
+	InterfaceConnectivityType *ConnectivityTypePredicate `protobuf:"bytes,24,opt,name=interface_connectivity_type,json=interfaceConnectivityType,proto3,oneof" json:"interface_connectivity_type,omitempty"`
+	InterfaceNetworkBoundary  *NetworkBoundaryPredicate  `protobuf:"bytes,25,opt,name=interface_network_boundary,json=interfaceNetworkBoundary,proto3,oneof" json:"interface_network_boundary,omitempty"`
+	InterfaceProvider         *StringPredicate           `protobuf:"bytes,26,opt,name=interface_provider,json=interfaceProvider,proto3,oneof" json:"interface_provider,omitempty"`
 	// --- address (*.address.*) ---
 	IpAddress     *IpPredicate     `protobuf:"bytes,40,opt,name=ip_address,json=ipAddress,proto3,oneof" json:"ip_address,omitempty"`
 	MacAddress    *StringPredicate `protobuf:"bytes,41,opt,name=mac_address,json=macAddress,proto3,oneof" json:"mac_address,omitempty"`
+	Asn           *AsnPredicate    `protobuf:"bytes,42,opt,name=asn,proto3,oneof" json:"asn,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -359,6 +365,13 @@ func (x *SubjectPredicates) GetDeviceLabels() *LabelPredicate {
 	return nil
 }
 
+func (x *SubjectPredicates) GetDeviceTags() []*TagPredicate {
+	if x != nil {
+		return x.DeviceTags
+	}
+	return nil
+}
+
 func (x *SubjectPredicates) GetSiteId() *IdentityPredicate {
 	if x != nil {
 		return x.SiteId
@@ -401,6 +414,27 @@ func (x *SubjectPredicates) GetInterfaceDescription() *StringPredicate {
 	return nil
 }
 
+func (x *SubjectPredicates) GetInterfaceConnectivityType() *ConnectivityTypePredicate {
+	if x != nil {
+		return x.InterfaceConnectivityType
+	}
+	return nil
+}
+
+func (x *SubjectPredicates) GetInterfaceNetworkBoundary() *NetworkBoundaryPredicate {
+	if x != nil {
+		return x.InterfaceNetworkBoundary
+	}
+	return nil
+}
+
+func (x *SubjectPredicates) GetInterfaceProvider() *StringPredicate {
+	if x != nil {
+		return x.InterfaceProvider
+	}
+	return nil
+}
+
 func (x *SubjectPredicates) GetIpAddress() *IpPredicate {
 	if x != nil {
 		return x.IpAddress
@@ -411,6 +445,13 @@ func (x *SubjectPredicates) GetIpAddress() *IpPredicate {
 func (x *SubjectPredicates) GetMacAddress() *StringPredicate {
 	if x != nil {
 		return x.MacAddress
+	}
+	return nil
+}
+
+func (x *SubjectPredicates) GetAsn() *AsnPredicate {
+	if x != nil {
+		return x.Asn
 	}
 	return nil
 }
@@ -766,9 +807,14 @@ func (*LabelPredicate_In) isLabelPredicate_Operator() {}
 
 func (*LabelPredicate_ContainsAll) isLabelPredicate_Operator() {}
 
-// Will match map<string, string> fields such as device.tags and interface.tags.
+// Matches map<string, string> entries such as device.tags.
+//
+// key and value are evaluated against the same entry: the predicate matches when
+// some entry satisfies both. Unset key or value is unconstrained.
+// not = true matches when no entry satisfies the predicate.
 type TagPredicate struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Not           bool                   `protobuf:"varint,3,opt,name=not,proto3" json:"not,omitempty"`
 	Key           *StringPredicate       `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
 	Value         *StringPredicate       `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -805,6 +851,13 @@ func (*TagPredicate) Descriptor() ([]byte, []int) {
 	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{7}
 }
 
+func (x *TagPredicate) GetNot() bool {
+	if x != nil {
+		return x.Not
+	}
+	return false
+}
+
 func (x *TagPredicate) GetKey() *StringPredicate {
 	if x != nil {
 		return x.Key
@@ -818,6 +871,284 @@ func (x *TagPredicate) GetValue() *StringPredicate {
 	}
 	return nil
 }
+
+// Matches an interface connectivity type (interface.connectivity_type).
+// CONNECTIVITY_TYPE_UNSPECIFIED is not allowed in equals or in.
+type ConnectivityTypePredicate struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Not   bool                   `protobuf:"varint,1,opt,name=not,proto3" json:"not,omitempty"`
+	// Types that are valid to be assigned to Operator:
+	//
+	//	*ConnectivityTypePredicate_Equals
+	//	*ConnectivityTypePredicate_In
+	Operator      isConnectivityTypePredicate_Operator `protobuf_oneof:"operator"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConnectivityTypePredicate) Reset() {
+	*x = ConnectivityTypePredicate{}
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConnectivityTypePredicate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConnectivityTypePredicate) ProtoMessage() {}
+
+func (x *ConnectivityTypePredicate) ProtoReflect() protoreflect.Message {
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConnectivityTypePredicate.ProtoReflect.Descriptor instead.
+func (*ConnectivityTypePredicate) Descriptor() ([]byte, []int) {
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ConnectivityTypePredicate) GetNot() bool {
+	if x != nil {
+		return x.Not
+	}
+	return false
+}
+
+func (x *ConnectivityTypePredicate) GetOperator() isConnectivityTypePredicate_Operator {
+	if x != nil {
+		return x.Operator
+	}
+	return nil
+}
+
+func (x *ConnectivityTypePredicate) GetEquals() v202108alpha1.ConnectivityType {
+	if x != nil {
+		if x, ok := x.Operator.(*ConnectivityTypePredicate_Equals); ok {
+			return x.Equals
+		}
+	}
+	return v202108alpha1.ConnectivityType(0)
+}
+
+func (x *ConnectivityTypePredicate) GetIn() *ConnectivityTypePredicate_ConnectivityTypeList {
+	if x != nil {
+		if x, ok := x.Operator.(*ConnectivityTypePredicate_In); ok {
+			return x.In
+		}
+	}
+	return nil
+}
+
+type isConnectivityTypePredicate_Operator interface {
+	isConnectivityTypePredicate_Operator()
+}
+
+type ConnectivityTypePredicate_Equals struct {
+	Equals v202108alpha1.ConnectivityType `protobuf:"varint,2,opt,name=equals,proto3,enum=kentik.interface.v202108alpha1.ConnectivityType,oneof"`
+}
+
+type ConnectivityTypePredicate_In struct {
+	In *ConnectivityTypePredicate_ConnectivityTypeList `protobuf:"bytes,3,opt,name=in,proto3,oneof"`
+}
+
+func (*ConnectivityTypePredicate_Equals) isConnectivityTypePredicate_Operator() {}
+
+func (*ConnectivityTypePredicate_In) isConnectivityTypePredicate_Operator() {}
+
+// Matches an interface network boundary (interface.network_boundary).
+// NETWORK_BOUNDARY_UNSPECIFIED is not allowed in equals or in.
+type NetworkBoundaryPredicate struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Not   bool                   `protobuf:"varint,1,opt,name=not,proto3" json:"not,omitempty"`
+	// Types that are valid to be assigned to Operator:
+	//
+	//	*NetworkBoundaryPredicate_Equals
+	//	*NetworkBoundaryPredicate_In
+	Operator      isNetworkBoundaryPredicate_Operator `protobuf_oneof:"operator"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NetworkBoundaryPredicate) Reset() {
+	*x = NetworkBoundaryPredicate{}
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NetworkBoundaryPredicate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NetworkBoundaryPredicate) ProtoMessage() {}
+
+func (x *NetworkBoundaryPredicate) ProtoReflect() protoreflect.Message {
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NetworkBoundaryPredicate.ProtoReflect.Descriptor instead.
+func (*NetworkBoundaryPredicate) Descriptor() ([]byte, []int) {
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *NetworkBoundaryPredicate) GetNot() bool {
+	if x != nil {
+		return x.Not
+	}
+	return false
+}
+
+func (x *NetworkBoundaryPredicate) GetOperator() isNetworkBoundaryPredicate_Operator {
+	if x != nil {
+		return x.Operator
+	}
+	return nil
+}
+
+func (x *NetworkBoundaryPredicate) GetEquals() v202108alpha1.NetworkBoundary {
+	if x != nil {
+		if x, ok := x.Operator.(*NetworkBoundaryPredicate_Equals); ok {
+			return x.Equals
+		}
+	}
+	return v202108alpha1.NetworkBoundary(0)
+}
+
+func (x *NetworkBoundaryPredicate) GetIn() *NetworkBoundaryPredicate_NetworkBoundaryList {
+	if x != nil {
+		if x, ok := x.Operator.(*NetworkBoundaryPredicate_In); ok {
+			return x.In
+		}
+	}
+	return nil
+}
+
+type isNetworkBoundaryPredicate_Operator interface {
+	isNetworkBoundaryPredicate_Operator()
+}
+
+type NetworkBoundaryPredicate_Equals struct {
+	Equals v202108alpha1.NetworkBoundary `protobuf:"varint,2,opt,name=equals,proto3,enum=kentik.interface.v202108alpha1.NetworkBoundary,oneof"`
+}
+
+type NetworkBoundaryPredicate_In struct {
+	In *NetworkBoundaryPredicate_NetworkBoundaryList `protobuf:"bytes,3,opt,name=in,proto3,oneof"`
+}
+
+func (*NetworkBoundaryPredicate_Equals) isNetworkBoundaryPredicate_Operator() {}
+
+func (*NetworkBoundaryPredicate_In) isNetworkBoundaryPredicate_Operator() {}
+
+// Matches address.asn of the scoped entity.
+//
+// Future: as_path_contains could match bgp.as_path.asns on NetworkEntity scopes
+// (source, destination, adjacent)
+type AsnPredicate struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Not   bool                   `protobuf:"varint,1,opt,name=not,proto3" json:"not,omitempty"`
+	// Types that are valid to be assigned to Operator:
+	//
+	//	*AsnPredicate_Equals
+	//	*AsnPredicate_In
+	Operator      isAsnPredicate_Operator `protobuf_oneof:"operator"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AsnPredicate) Reset() {
+	*x = AsnPredicate{}
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AsnPredicate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AsnPredicate) ProtoMessage() {}
+
+func (x *AsnPredicate) ProtoReflect() protoreflect.Message {
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AsnPredicate.ProtoReflect.Descriptor instead.
+func (*AsnPredicate) Descriptor() ([]byte, []int) {
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AsnPredicate) GetNot() bool {
+	if x != nil {
+		return x.Not
+	}
+	return false
+}
+
+func (x *AsnPredicate) GetOperator() isAsnPredicate_Operator {
+	if x != nil {
+		return x.Operator
+	}
+	return nil
+}
+
+func (x *AsnPredicate) GetEquals() uint32 {
+	if x != nil {
+		if x, ok := x.Operator.(*AsnPredicate_Equals); ok {
+			return x.Equals
+		}
+	}
+	return 0
+}
+
+func (x *AsnPredicate) GetIn() *AsnPredicate_AsnList {
+	if x != nil {
+		if x, ok := x.Operator.(*AsnPredicate_In); ok {
+			return x.In
+		}
+	}
+	return nil
+}
+
+type isAsnPredicate_Operator interface {
+	isAsnPredicate_Operator()
+}
+
+type AsnPredicate_Equals struct {
+	Equals uint32 `protobuf:"varint,2,opt,name=equals,proto3,oneof"`
+}
+
+type AsnPredicate_In struct {
+	In *AsnPredicate_AsnList `protobuf:"bytes,3,opt,name=in,proto3,oneof"`
+}
+
+func (*AsnPredicate_Equals) isAsnPredicate_Operator() {}
+
+func (*AsnPredicate_In) isAsnPredicate_Operator() {}
 
 // Matches address.ip using canonical IP strings (IPv4 dotted decimal or IPv6 RFC 5952).
 type IpPredicate struct {
@@ -836,7 +1167,7 @@ type IpPredicate struct {
 
 func (x *IpPredicate) Reset() {
 	*x = IpPredicate{}
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[8]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -848,7 +1179,7 @@ func (x *IpPredicate) String() string {
 func (*IpPredicate) ProtoMessage() {}
 
 func (x *IpPredicate) ProtoReflect() protoreflect.Message {
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[8]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -861,7 +1192,7 @@ func (x *IpPredicate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IpPredicate.ProtoReflect.Descriptor instead.
 func (*IpPredicate) Descriptor() ([]byte, []int) {
-	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{8}
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *IpPredicate) GetNot() bool {
@@ -953,7 +1284,7 @@ type ContextFilter_Conjunction struct {
 
 func (x *ContextFilter_Conjunction) Reset() {
 	*x = ContextFilter_Conjunction{}
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[9]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -965,7 +1296,7 @@ func (x *ContextFilter_Conjunction) String() string {
 func (*ContextFilter_Conjunction) ProtoMessage() {}
 
 func (x *ContextFilter_Conjunction) ProtoReflect() protoreflect.Message {
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[9]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1004,7 +1335,7 @@ type IdentityPredicate_IdentityList struct {
 
 func (x *IdentityPredicate_IdentityList) Reset() {
 	*x = IdentityPredicate_IdentityList{}
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[10]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1016,7 +1347,7 @@ func (x *IdentityPredicate_IdentityList) String() string {
 func (*IdentityPredicate_IdentityList) ProtoMessage() {}
 
 func (x *IdentityPredicate_IdentityList) ProtoReflect() protoreflect.Message {
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[10]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1048,7 +1379,7 @@ type StringPredicate_StringList struct {
 
 func (x *StringPredicate_StringList) Reset() {
 	*x = StringPredicate_StringList{}
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[11]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1060,7 +1391,7 @@ func (x *StringPredicate_StringList) String() string {
 func (*StringPredicate_StringList) ProtoMessage() {}
 
 func (x *StringPredicate_StringList) ProtoReflect() protoreflect.Message {
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[11]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1092,7 +1423,7 @@ type LabelPredicate_StringList struct {
 
 func (x *LabelPredicate_StringList) Reset() {
 	*x = LabelPredicate_StringList{}
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[12]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1104,7 +1435,7 @@ func (x *LabelPredicate_StringList) String() string {
 func (*LabelPredicate_StringList) ProtoMessage() {}
 
 func (x *LabelPredicate_StringList) ProtoReflect() protoreflect.Message {
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[12]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1127,6 +1458,138 @@ func (x *LabelPredicate_StringList) GetValues() []string {
 	return nil
 }
 
+type ConnectivityTypePredicate_ConnectivityTypeList struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Values        []v202108alpha1.ConnectivityType `protobuf:"varint,1,rep,packed,name=values,proto3,enum=kentik.interface.v202108alpha1.ConnectivityType" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConnectivityTypePredicate_ConnectivityTypeList) Reset() {
+	*x = ConnectivityTypePredicate_ConnectivityTypeList{}
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConnectivityTypePredicate_ConnectivityTypeList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConnectivityTypePredicate_ConnectivityTypeList) ProtoMessage() {}
+
+func (x *ConnectivityTypePredicate_ConnectivityTypeList) ProtoReflect() protoreflect.Message {
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConnectivityTypePredicate_ConnectivityTypeList.ProtoReflect.Descriptor instead.
+func (*ConnectivityTypePredicate_ConnectivityTypeList) Descriptor() ([]byte, []int) {
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{8, 0}
+}
+
+func (x *ConnectivityTypePredicate_ConnectivityTypeList) GetValues() []v202108alpha1.ConnectivityType {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type NetworkBoundaryPredicate_NetworkBoundaryList struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Values        []v202108alpha1.NetworkBoundary `protobuf:"varint,1,rep,packed,name=values,proto3,enum=kentik.interface.v202108alpha1.NetworkBoundary" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NetworkBoundaryPredicate_NetworkBoundaryList) Reset() {
+	*x = NetworkBoundaryPredicate_NetworkBoundaryList{}
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NetworkBoundaryPredicate_NetworkBoundaryList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NetworkBoundaryPredicate_NetworkBoundaryList) ProtoMessage() {}
+
+func (x *NetworkBoundaryPredicate_NetworkBoundaryList) ProtoReflect() protoreflect.Message {
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NetworkBoundaryPredicate_NetworkBoundaryList.ProtoReflect.Descriptor instead.
+func (*NetworkBoundaryPredicate_NetworkBoundaryList) Descriptor() ([]byte, []int) {
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{9, 0}
+}
+
+func (x *NetworkBoundaryPredicate_NetworkBoundaryList) GetValues() []v202108alpha1.NetworkBoundary {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type AsnPredicate_AsnList struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Values        []uint32               `protobuf:"varint,1,rep,packed,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AsnPredicate_AsnList) Reset() {
+	*x = AsnPredicate_AsnList{}
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AsnPredicate_AsnList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AsnPredicate_AsnList) ProtoMessage() {}
+
+func (x *AsnPredicate_AsnList) ProtoReflect() protoreflect.Message {
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AsnPredicate_AsnList.ProtoReflect.Descriptor instead.
+func (*AsnPredicate_AsnList) Descriptor() ([]byte, []int) {
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{10, 0}
+}
+
+func (x *AsnPredicate_AsnList) GetValues() []uint32 {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
 type IpPredicate_StringList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Values        []string               `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
@@ -1136,7 +1599,7 @@ type IpPredicate_StringList struct {
 
 func (x *IpPredicate_StringList) Reset() {
 	*x = IpPredicate_StringList{}
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[13]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1148,7 +1611,7 @@ func (x *IpPredicate_StringList) String() string {
 func (*IpPredicate_StringList) ProtoMessage() {}
 
 func (x *IpPredicate_StringList) ProtoReflect() protoreflect.Message {
-	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[13]
+	mi := &file_kentik_alerting_context_v202602_filter_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1161,7 +1624,7 @@ func (x *IpPredicate_StringList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IpPredicate_StringList.ProtoReflect.Descriptor instead.
 func (*IpPredicate_StringList) Descriptor() ([]byte, []int) {
-	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{8, 0}
+	return file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP(), []int{11, 0}
 }
 
 func (x *IpPredicate_StringList) GetValues() []string {
@@ -1196,27 +1659,32 @@ const file_kentik_alerting_context_v202602_filter_proto_rawDesc = "" +
 	"\n" +
 	"_origin_idB\x0e\n" +
 	"\f_origin_nameB\x10\n" +
-	"\x0e_origin_labels\"\xeb\n" +
-	"\n" +
+	"\x0e_origin_labels\"\xb9\x10\n" +
 	"\x11SubjectPredicates\x12`\n" +
 	"\tdevice_id\x18\x01 \x01(\v22.kentik.alerting.context.v202602.IdentityPredicateB\n" +
 	"\xa2\xd8\x02\x06DeviceH\x00R\bdeviceId\x88\x01\x01\x12g\n" +
 	"\vdevice_name\x18\x02 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\vDevice NameH\x01R\n" +
 	"deviceName\x88\x01\x01\x12l\n" +
-	"\rdevice_labels\x18\x03 \x01(\v2/.kentik.alerting.context.v202602.LabelPredicateB\x11\xa2\xd8\x02\rDevice LabelsH\x02R\fdeviceLabels\x88\x01\x01\x12Z\n" +
+	"\rdevice_labels\x18\x03 \x01(\v2/.kentik.alerting.context.v202602.LabelPredicateB\x11\xa2\xd8\x02\rDevice LabelsH\x02R\fdeviceLabels\x88\x01\x01\x12_\n" +
+	"\vdevice_tags\x18\x04 \x03(\v2-.kentik.alerting.context.v202602.TagPredicateB\x0f\xa2\xd8\x02\vDevice TagsR\n" +
+	"deviceTags\x12Z\n" +
 	"\asite_id\x18\n" +
 	" \x01(\v22.kentik.alerting.context.v202602.IdentityPredicateB\b\xa2\xd8\x02\x04SiteH\x03R\x06siteId\x88\x01\x01\x12a\n" +
 	"\tsite_name\x18\v \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\r\xa2\xd8\x02\tSite NameH\x04R\bsiteName\x88\x01\x01\x12i\n" +
 	"\finterface_id\x18\x14 \x01(\v22.kentik.alerting.context.v202602.IdentityPredicateB\r\xa2\xd8\x02\tInterfaceH\x05R\vinterfaceId\x88\x01\x01\x12s\n" +
 	"\x0finterface_index\x18\x15 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x13\xa2\xd8\x02\x0fInterface IndexH\x06R\x0einterfaceIndex\x88\x01\x01\x12p\n" +
 	"\x0einterface_name\x18\x16 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x12\xa2\xd8\x02\x0eInterface NameH\aR\rinterfaceName\x88\x01\x01\x12\x85\x01\n" +
-	"\x15interface_description\x18\x17 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x19\xa2\xd8\x02\x15Interface DescriptionH\bR\x14interfaceDescription\x88\x01\x01\x12`\n" +
+	"\x15interface_description\x18\x17 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x19\xa2\xd8\x02\x15Interface DescriptionH\bR\x14interfaceDescription\x88\x01\x01\x12\xa0\x01\n" +
+	"\x1binterface_connectivity_type\x18\x18 \x01(\v2:.kentik.alerting.context.v202602.ConnectivityTypePredicateB\x1f\xa2\xd8\x02\x1bInterface Connectivity TypeH\tR\x19interfaceConnectivityType\x88\x01\x01\x12\x9c\x01\n" +
+	"\x1ainterface_network_boundary\x18\x19 \x01(\v29.kentik.alerting.context.v202602.NetworkBoundaryPredicateB\x1e\xa2\xd8\x02\x1aInterface Network BoundaryH\n" +
+	"R\x18interfaceNetworkBoundary\x88\x01\x01\x12|\n" +
+	"\x12interface_provider\x18\x1a \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x16\xa2\xd8\x02\x12Interface ProviderH\vR\x11interfaceProvider\x88\x01\x01\x12`\n" +
 	"\n" +
 	"ip_address\x18( \x01(\v2,.kentik.alerting.context.v202602.IpPredicateB\x0e\xa2\xd8\x02\n" +
-	"IP AddressH\tR\tipAddress\x88\x01\x01\x12g\n" +
-	"\vmac_address\x18) \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\vMAC AddressH\n" +
-	"R\n" +
-	"macAddress\x88\x01\x01B\f\n" +
+	"IP AddressH\fR\tipAddress\x88\x01\x01\x12g\n" +
+	"\vmac_address\x18) \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\x0f\xa2\xd8\x02\vMAC AddressH\rR\n" +
+	"macAddress\x88\x01\x01\x12M\n" +
+	"\x03asn\x18* \x01(\v2-.kentik.alerting.context.v202602.AsnPredicateB\a\xa2\xd8\x02\x03ASNH\x0eR\x03asn\x88\x01\x01B\f\n" +
 	"\n" +
 	"_device_idB\x0e\n" +
 	"\f_device_nameB\x10\n" +
@@ -1228,9 +1696,13 @@ const file_kentik_alerting_context_v202602_filter_proto_rawDesc = "" +
 	"\r_interface_idB\x12\n" +
 	"\x10_interface_indexB\x11\n" +
 	"\x0f_interface_nameB\x18\n" +
-	"\x16_interface_descriptionB\r\n" +
+	"\x16_interface_descriptionB\x1e\n" +
+	"\x1c_interface_connectivity_typeB\x1d\n" +
+	"\x1b_interface_network_boundaryB\x15\n" +
+	"\x13_interface_providerB\r\n" +
 	"\v_ip_addressB\x0e\n" +
-	"\f_mac_address\"\xda\x01\n" +
+	"\f_mac_addressB\x06\n" +
+	"\x04_asn\"\xda\x01\n" +
 	"\x11IdentityPredicate\x12\x10\n" +
 	"\x03not\x18\x01 \x01(\bR\x03not\x12$\n" +
 	"\x06equals\x18\x02 \x01(\tB\n" +
@@ -1265,10 +1737,38 @@ const file_kentik_alerting_context_v202602_filter_proto_rawDesc = "" +
 	"StringList\x12\x16\n" +
 	"\x06values\x18\x05 \x03(\tR\x06valuesB\n" +
 	"\n" +
-	"\boperator\"\xae\x01\n" +
-	"\fTagPredicate\x12K\n" +
+	"\boperator\"\xc0\x01\n" +
+	"\fTagPredicate\x12\x10\n" +
+	"\x03not\x18\x03 \x01(\bR\x03not\x12K\n" +
 	"\x03key\x18\x01 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\a\xa2\xd8\x02\x03KeyR\x03key\x12Q\n" +
-	"\x05value\x18\x02 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\t\xa2\xd8\x02\x05ValueR\x05value\"\xda\x02\n" +
+	"\x05value\x18\x02 \x01(\v20.kentik.alerting.context.v202602.StringPredicateB\t\xa2\xd8\x02\x05ValueR\x05value\"\xde\x02\n" +
+	"\x19ConnectivityTypePredicate\x12\x10\n" +
+	"\x03not\x18\x01 \x01(\bR\x03not\x12V\n" +
+	"\x06equals\x18\x02 \x01(\x0e20.kentik.interface.v202108alpha1.ConnectivityTypeB\n" +
+	"\xa2\xd8\x02\x06EqualsH\x00R\x06equals\x12i\n" +
+	"\x02in\x18\x03 \x01(\v2O.kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeListB\x06\xa2\xd8\x02\x02InH\x00R\x02in\x1a`\n" +
+	"\x14ConnectivityTypeList\x12H\n" +
+	"\x06values\x18\x01 \x03(\x0e20.kentik.interface.v202108alpha1.ConnectivityTypeR\x06valuesB\n" +
+	"\n" +
+	"\boperator\"\xd8\x02\n" +
+	"\x18NetworkBoundaryPredicate\x12\x10\n" +
+	"\x03not\x18\x01 \x01(\bR\x03not\x12U\n" +
+	"\x06equals\x18\x02 \x01(\x0e2/.kentik.interface.v202108alpha1.NetworkBoundaryB\n" +
+	"\xa2\xd8\x02\x06EqualsH\x00R\x06equals\x12g\n" +
+	"\x02in\x18\x03 \x01(\v2M.kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryListB\x06\xa2\xd8\x02\x02InH\x00R\x02in\x1a^\n" +
+	"\x13NetworkBoundaryList\x12G\n" +
+	"\x06values\x18\x01 \x03(\x0e2/.kentik.interface.v202108alpha1.NetworkBoundaryR\x06valuesB\n" +
+	"\n" +
+	"\boperator\"\xc6\x01\n" +
+	"\fAsnPredicate\x12\x10\n" +
+	"\x03not\x18\x01 \x01(\bR\x03not\x12$\n" +
+	"\x06equals\x18\x02 \x01(\rB\n" +
+	"\xa2\xd8\x02\x06EqualsH\x00R\x06equals\x12O\n" +
+	"\x02in\x18\x03 \x01(\v25.kentik.alerting.context.v202602.AsnPredicate.AsnListB\x06\xa2\xd8\x02\x02InH\x00R\x02in\x1a!\n" +
+	"\aAsnList\x12\x16\n" +
+	"\x06values\x18\x01 \x03(\rR\x06valuesB\n" +
+	"\n" +
+	"\boperator\"\xda\x02\n" +
 	"\vIpPredicate\x12\x10\n" +
 	"\x03not\x18\x01 \x01(\bR\x03not\x12$\n" +
 	"\x06equals\x18\x02 \x01(\tB\n" +
@@ -1306,26 +1806,34 @@ func file_kentik_alerting_context_v202602_filter_proto_rawDescGZIP() []byte {
 }
 
 var file_kentik_alerting_context_v202602_filter_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_kentik_alerting_context_v202602_filter_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_kentik_alerting_context_v202602_filter_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_kentik_alerting_context_v202602_filter_proto_goTypes = []any{
-	(NetworkScope)(0),                      // 0: kentik.alerting.context.v202602.NetworkScope
-	(*ContextFilter)(nil),                  // 1: kentik.alerting.context.v202602.ContextFilter
-	(*ScopedClause)(nil),                   // 2: kentik.alerting.context.v202602.ScopedClause
-	(*ProducerPredicates)(nil),             // 3: kentik.alerting.context.v202602.ProducerPredicates
-	(*SubjectPredicates)(nil),              // 4: kentik.alerting.context.v202602.SubjectPredicates
-	(*IdentityPredicate)(nil),              // 5: kentik.alerting.context.v202602.IdentityPredicate
-	(*StringPredicate)(nil),                // 6: kentik.alerting.context.v202602.StringPredicate
-	(*LabelPredicate)(nil),                 // 7: kentik.alerting.context.v202602.LabelPredicate
-	(*TagPredicate)(nil),                   // 8: kentik.alerting.context.v202602.TagPredicate
-	(*IpPredicate)(nil),                    // 9: kentik.alerting.context.v202602.IpPredicate
-	(*ContextFilter_Conjunction)(nil),      // 10: kentik.alerting.context.v202602.ContextFilter.Conjunction
-	(*IdentityPredicate_IdentityList)(nil), // 11: kentik.alerting.context.v202602.IdentityPredicate.IdentityList
-	(*StringPredicate_StringList)(nil),     // 12: kentik.alerting.context.v202602.StringPredicate.StringList
-	(*LabelPredicate_StringList)(nil),      // 13: kentik.alerting.context.v202602.LabelPredicate.StringList
-	(*IpPredicate_StringList)(nil),         // 14: kentik.alerting.context.v202602.IpPredicate.StringList
+	(NetworkScope)(0),                                      // 0: kentik.alerting.context.v202602.NetworkScope
+	(*ContextFilter)(nil),                                  // 1: kentik.alerting.context.v202602.ContextFilter
+	(*ScopedClause)(nil),                                   // 2: kentik.alerting.context.v202602.ScopedClause
+	(*ProducerPredicates)(nil),                             // 3: kentik.alerting.context.v202602.ProducerPredicates
+	(*SubjectPredicates)(nil),                              // 4: kentik.alerting.context.v202602.SubjectPredicates
+	(*IdentityPredicate)(nil),                              // 5: kentik.alerting.context.v202602.IdentityPredicate
+	(*StringPredicate)(nil),                                // 6: kentik.alerting.context.v202602.StringPredicate
+	(*LabelPredicate)(nil),                                 // 7: kentik.alerting.context.v202602.LabelPredicate
+	(*TagPredicate)(nil),                                   // 8: kentik.alerting.context.v202602.TagPredicate
+	(*ConnectivityTypePredicate)(nil),                      // 9: kentik.alerting.context.v202602.ConnectivityTypePredicate
+	(*NetworkBoundaryPredicate)(nil),                       // 10: kentik.alerting.context.v202602.NetworkBoundaryPredicate
+	(*AsnPredicate)(nil),                                   // 11: kentik.alerting.context.v202602.AsnPredicate
+	(*IpPredicate)(nil),                                    // 12: kentik.alerting.context.v202602.IpPredicate
+	(*ContextFilter_Conjunction)(nil),                      // 13: kentik.alerting.context.v202602.ContextFilter.Conjunction
+	(*IdentityPredicate_IdentityList)(nil),                 // 14: kentik.alerting.context.v202602.IdentityPredicate.IdentityList
+	(*StringPredicate_StringList)(nil),                     // 15: kentik.alerting.context.v202602.StringPredicate.StringList
+	(*LabelPredicate_StringList)(nil),                      // 16: kentik.alerting.context.v202602.LabelPredicate.StringList
+	(*ConnectivityTypePredicate_ConnectivityTypeList)(nil), // 17: kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList
+	(*NetworkBoundaryPredicate_NetworkBoundaryList)(nil),   // 18: kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList
+	(*AsnPredicate_AsnList)(nil),                           // 19: kentik.alerting.context.v202602.AsnPredicate.AsnList
+	(*IpPredicate_StringList)(nil),                         // 20: kentik.alerting.context.v202602.IpPredicate.StringList
+	(v202108alpha1.ConnectivityType)(0),                    // 21: kentik.interface.v202108alpha1.ConnectivityType
+	(v202108alpha1.NetworkBoundary)(0),                     // 22: kentik.interface.v202108alpha1.NetworkBoundary
 }
 var file_kentik_alerting_context_v202602_filter_proto_depIdxs = []int32{
-	10, // 0: kentik.alerting.context.v202602.ContextFilter.conjunctions:type_name -> kentik.alerting.context.v202602.ContextFilter.Conjunction
+	13, // 0: kentik.alerting.context.v202602.ContextFilter.conjunctions:type_name -> kentik.alerting.context.v202602.ContextFilter.Conjunction
 	0,  // 1: kentik.alerting.context.v202602.ScopedClause.network_scope:type_name -> kentik.alerting.context.v202602.NetworkScope
 	4,  // 2: kentik.alerting.context.v202602.ScopedClause.predicates:type_name -> kentik.alerting.context.v202602.SubjectPredicates
 	5,  // 3: kentik.alerting.context.v202602.ProducerPredicates.origin_id:type_name -> kentik.alerting.context.v202602.IdentityPredicate
@@ -1334,29 +1842,41 @@ var file_kentik_alerting_context_v202602_filter_proto_depIdxs = []int32{
 	5,  // 6: kentik.alerting.context.v202602.SubjectPredicates.device_id:type_name -> kentik.alerting.context.v202602.IdentityPredicate
 	6,  // 7: kentik.alerting.context.v202602.SubjectPredicates.device_name:type_name -> kentik.alerting.context.v202602.StringPredicate
 	7,  // 8: kentik.alerting.context.v202602.SubjectPredicates.device_labels:type_name -> kentik.alerting.context.v202602.LabelPredicate
-	5,  // 9: kentik.alerting.context.v202602.SubjectPredicates.site_id:type_name -> kentik.alerting.context.v202602.IdentityPredicate
-	6,  // 10: kentik.alerting.context.v202602.SubjectPredicates.site_name:type_name -> kentik.alerting.context.v202602.StringPredicate
-	5,  // 11: kentik.alerting.context.v202602.SubjectPredicates.interface_id:type_name -> kentik.alerting.context.v202602.IdentityPredicate
-	6,  // 12: kentik.alerting.context.v202602.SubjectPredicates.interface_index:type_name -> kentik.alerting.context.v202602.StringPredicate
-	6,  // 13: kentik.alerting.context.v202602.SubjectPredicates.interface_name:type_name -> kentik.alerting.context.v202602.StringPredicate
-	6,  // 14: kentik.alerting.context.v202602.SubjectPredicates.interface_description:type_name -> kentik.alerting.context.v202602.StringPredicate
-	9,  // 15: kentik.alerting.context.v202602.SubjectPredicates.ip_address:type_name -> kentik.alerting.context.v202602.IpPredicate
-	6,  // 16: kentik.alerting.context.v202602.SubjectPredicates.mac_address:type_name -> kentik.alerting.context.v202602.StringPredicate
-	11, // 17: kentik.alerting.context.v202602.IdentityPredicate.in:type_name -> kentik.alerting.context.v202602.IdentityPredicate.IdentityList
-	12, // 18: kentik.alerting.context.v202602.StringPredicate.in:type_name -> kentik.alerting.context.v202602.StringPredicate.StringList
-	13, // 19: kentik.alerting.context.v202602.LabelPredicate.in:type_name -> kentik.alerting.context.v202602.LabelPredicate.StringList
-	13, // 20: kentik.alerting.context.v202602.LabelPredicate.contains_all:type_name -> kentik.alerting.context.v202602.LabelPredicate.StringList
-	6,  // 21: kentik.alerting.context.v202602.TagPredicate.key:type_name -> kentik.alerting.context.v202602.StringPredicate
-	6,  // 22: kentik.alerting.context.v202602.TagPredicate.value:type_name -> kentik.alerting.context.v202602.StringPredicate
-	14, // 23: kentik.alerting.context.v202602.IpPredicate.in:type_name -> kentik.alerting.context.v202602.IpPredicate.StringList
-	14, // 24: kentik.alerting.context.v202602.IpPredicate.within_any:type_name -> kentik.alerting.context.v202602.IpPredicate.StringList
-	2,  // 25: kentik.alerting.context.v202602.ContextFilter.Conjunction.clauses:type_name -> kentik.alerting.context.v202602.ScopedClause
-	3,  // 26: kentik.alerting.context.v202602.ContextFilter.Conjunction.producer_predicates:type_name -> kentik.alerting.context.v202602.ProducerPredicates
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	8,  // 9: kentik.alerting.context.v202602.SubjectPredicates.device_tags:type_name -> kentik.alerting.context.v202602.TagPredicate
+	5,  // 10: kentik.alerting.context.v202602.SubjectPredicates.site_id:type_name -> kentik.alerting.context.v202602.IdentityPredicate
+	6,  // 11: kentik.alerting.context.v202602.SubjectPredicates.site_name:type_name -> kentik.alerting.context.v202602.StringPredicate
+	5,  // 12: kentik.alerting.context.v202602.SubjectPredicates.interface_id:type_name -> kentik.alerting.context.v202602.IdentityPredicate
+	6,  // 13: kentik.alerting.context.v202602.SubjectPredicates.interface_index:type_name -> kentik.alerting.context.v202602.StringPredicate
+	6,  // 14: kentik.alerting.context.v202602.SubjectPredicates.interface_name:type_name -> kentik.alerting.context.v202602.StringPredicate
+	6,  // 15: kentik.alerting.context.v202602.SubjectPredicates.interface_description:type_name -> kentik.alerting.context.v202602.StringPredicate
+	9,  // 16: kentik.alerting.context.v202602.SubjectPredicates.interface_connectivity_type:type_name -> kentik.alerting.context.v202602.ConnectivityTypePredicate
+	10, // 17: kentik.alerting.context.v202602.SubjectPredicates.interface_network_boundary:type_name -> kentik.alerting.context.v202602.NetworkBoundaryPredicate
+	6,  // 18: kentik.alerting.context.v202602.SubjectPredicates.interface_provider:type_name -> kentik.alerting.context.v202602.StringPredicate
+	12, // 19: kentik.alerting.context.v202602.SubjectPredicates.ip_address:type_name -> kentik.alerting.context.v202602.IpPredicate
+	6,  // 20: kentik.alerting.context.v202602.SubjectPredicates.mac_address:type_name -> kentik.alerting.context.v202602.StringPredicate
+	11, // 21: kentik.alerting.context.v202602.SubjectPredicates.asn:type_name -> kentik.alerting.context.v202602.AsnPredicate
+	14, // 22: kentik.alerting.context.v202602.IdentityPredicate.in:type_name -> kentik.alerting.context.v202602.IdentityPredicate.IdentityList
+	15, // 23: kentik.alerting.context.v202602.StringPredicate.in:type_name -> kentik.alerting.context.v202602.StringPredicate.StringList
+	16, // 24: kentik.alerting.context.v202602.LabelPredicate.in:type_name -> kentik.alerting.context.v202602.LabelPredicate.StringList
+	16, // 25: kentik.alerting.context.v202602.LabelPredicate.contains_all:type_name -> kentik.alerting.context.v202602.LabelPredicate.StringList
+	6,  // 26: kentik.alerting.context.v202602.TagPredicate.key:type_name -> kentik.alerting.context.v202602.StringPredicate
+	6,  // 27: kentik.alerting.context.v202602.TagPredicate.value:type_name -> kentik.alerting.context.v202602.StringPredicate
+	21, // 28: kentik.alerting.context.v202602.ConnectivityTypePredicate.equals:type_name -> kentik.interface.v202108alpha1.ConnectivityType
+	17, // 29: kentik.alerting.context.v202602.ConnectivityTypePredicate.in:type_name -> kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList
+	22, // 30: kentik.alerting.context.v202602.NetworkBoundaryPredicate.equals:type_name -> kentik.interface.v202108alpha1.NetworkBoundary
+	18, // 31: kentik.alerting.context.v202602.NetworkBoundaryPredicate.in:type_name -> kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList
+	19, // 32: kentik.alerting.context.v202602.AsnPredicate.in:type_name -> kentik.alerting.context.v202602.AsnPredicate.AsnList
+	20, // 33: kentik.alerting.context.v202602.IpPredicate.in:type_name -> kentik.alerting.context.v202602.IpPredicate.StringList
+	20, // 34: kentik.alerting.context.v202602.IpPredicate.within_any:type_name -> kentik.alerting.context.v202602.IpPredicate.StringList
+	2,  // 35: kentik.alerting.context.v202602.ContextFilter.Conjunction.clauses:type_name -> kentik.alerting.context.v202602.ScopedClause
+	3,  // 36: kentik.alerting.context.v202602.ContextFilter.Conjunction.producer_predicates:type_name -> kentik.alerting.context.v202602.ProducerPredicates
+	21, // 37: kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList.values:type_name -> kentik.interface.v202108alpha1.ConnectivityType
+	22, // 38: kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList.values:type_name -> kentik.interface.v202108alpha1.NetworkBoundary
+	39, // [39:39] is the sub-list for method output_type
+	39, // [39:39] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_kentik_alerting_context_v202602_filter_proto_init() }
@@ -1384,19 +1904,31 @@ func file_kentik_alerting_context_v202602_filter_proto_init() {
 		(*LabelPredicate_ContainsAll)(nil),
 	}
 	file_kentik_alerting_context_v202602_filter_proto_msgTypes[8].OneofWrappers = []any{
+		(*ConnectivityTypePredicate_Equals)(nil),
+		(*ConnectivityTypePredicate_In)(nil),
+	}
+	file_kentik_alerting_context_v202602_filter_proto_msgTypes[9].OneofWrappers = []any{
+		(*NetworkBoundaryPredicate_Equals)(nil),
+		(*NetworkBoundaryPredicate_In)(nil),
+	}
+	file_kentik_alerting_context_v202602_filter_proto_msgTypes[10].OneofWrappers = []any{
+		(*AsnPredicate_Equals)(nil),
+		(*AsnPredicate_In)(nil),
+	}
+	file_kentik_alerting_context_v202602_filter_proto_msgTypes[11].OneofWrappers = []any{
 		(*IpPredicate_Equals)(nil),
 		(*IpPredicate_In)(nil),
 		(*IpPredicate_Within)(nil),
 		(*IpPredicate_WithinAny)(nil),
 	}
-	file_kentik_alerting_context_v202602_filter_proto_msgTypes[9].OneofWrappers = []any{}
+	file_kentik_alerting_context_v202602_filter_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_kentik_alerting_context_v202602_filter_proto_rawDesc), len(file_kentik_alerting_context_v202602_filter_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   14,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

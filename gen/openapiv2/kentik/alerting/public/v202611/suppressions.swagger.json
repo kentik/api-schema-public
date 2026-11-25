@@ -197,6 +197,29 @@
     }
   },
   "definitions": {
+    "AsnPredicateAsnList": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "ConnectivityTypePredicateConnectivityTypeList": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/v202108alpha1ConnectivityType"
+          }
+        }
+      }
+    },
     "ContextFilterConjunction": {
       "type": "object",
       "properties": {
@@ -238,6 +261,17 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "NetworkBoundaryPredicateNetworkBoundaryList": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/v202108alpha1NetworkBoundary"
           }
         }
       }
@@ -409,6 +443,45 @@
           }
         }
       }
+    },
+    "v202108alpha1ConnectivityType": {
+      "type": "string",
+      "enum": [
+        "CONNECTIVITY_TYPE_UNSPECIFIED",
+        "CONNECTIVITY_TYPE_AGGREGATION_INTERCONNECT",
+        "CONNECTIVITY_TYPE_AVAILABLE",
+        "CONNECTIVITY_TYPE_BACKBONE",
+        "CONNECTIVITY_TYPE_CLOUD_INTERCONNECT",
+        "CONNECTIVITY_TYPE_CUSTOMER",
+        "CONNECTIVITY_TYPE_DATACENTER_FABRIC",
+        "CONNECTIVITY_TYPE_DATACENTER_INTERCONNECT",
+        "CONNECTIVITY_TYPE_EMBEDDED_CACHE",
+        "CONNECTIVITY_TYPE_FREE_PNI",
+        "CONNECTIVITY_TYPE_HOST",
+        "CONNECTIVITY_TYPE_IX",
+        "CONNECTIVITY_TYPE_OTHER",
+        "CONNECTIVITY_TYPE_PAID_PNI",
+        "CONNECTIVITY_TYPE_RESERVED",
+        "CONNECTIVITY_TYPE_TRANSIT",
+        "CONNECTIVITY_TYPE_VIRTUAL_CROSS_CONNECT",
+        "CONNECTIVITY_TYPE_IPX_INTERCONNECT",
+        "CONNECTIVITY_TYPE_SIP_INTERCONNECT",
+        "CONNECTIVITY_TYPE_DDOS_EXT",
+        "CONNECTIVITY_TYPE_DDOS_INT",
+        "CONNECTIVITY_TYPE_MGT"
+      ],
+      "default": "CONNECTIVITY_TYPE_UNSPECIFIED"
+    },
+    "v202108alpha1NetworkBoundary": {
+      "type": "string",
+      "enum": [
+        "NETWORK_BOUNDARY_UNSPECIFIED",
+        "NETWORK_BOUNDARY_AUTO",
+        "NETWORK_BOUNDARY_INTERNAL",
+        "NETWORK_BOUNDARY_EXTERNAL",
+        "NETWORK_BOUNDARY_NONE"
+      ],
+      "default": "NETWORK_BOUNDARY_UNSPECIFIED"
     },
     "v202303AttributeFilter": {
       "type": "object",
@@ -592,6 +665,37 @@
         "id"
       ]
     },
+    "v202602AsnPredicate": {
+      "type": "object",
+      "properties": {
+        "not": {
+          "type": "boolean"
+        },
+        "equals": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "in": {
+          "$ref": "#/definitions/AsnPredicateAsnList"
+        }
+      },
+      "description": "Matches address.asn of the scoped entity.\n\nFuture: as_path_contains could match bgp.as_path.asns on NetworkEntity scopes\n(source, destination, adjacent)"
+    },
+    "v202602ConnectivityTypePredicate": {
+      "type": "object",
+      "properties": {
+        "not": {
+          "type": "boolean"
+        },
+        "equals": {
+          "$ref": "#/definitions/v202108alpha1ConnectivityType"
+        },
+        "in": {
+          "$ref": "#/definitions/ConnectivityTypePredicateConnectivityTypeList"
+        }
+      },
+      "description": "Matches an interface connectivity type (interface.connectivity_type).\nCONNECTIVITY_TYPE_UNSPECIFIED is not allowed in equals or in."
+    },
     "v202602ContextFilter": {
       "type": "object",
       "properties": {
@@ -683,6 +787,21 @@
         }
       }
     },
+    "v202602NetworkBoundaryPredicate": {
+      "type": "object",
+      "properties": {
+        "not": {
+          "type": "boolean"
+        },
+        "equals": {
+          "$ref": "#/definitions/v202108alpha1NetworkBoundary"
+        },
+        "in": {
+          "$ref": "#/definitions/NetworkBoundaryPredicateNetworkBoundaryList"
+        }
+      },
+      "description": "Matches an interface network boundary (interface.network_boundary).\nNETWORK_BOUNDARY_UNSPECIFIED is not allowed in equals or in."
+    },
     "v202602NetworkScope": {
       "type": "string",
       "enum": [
@@ -694,7 +813,7 @@
         "NETWORK_SCOPE_ADJACENT"
       ],
       "default": "NETWORK_SCOPE_UNSPECIFIED",
-      "title": "- NETWORK_SCOPE_ANY: matches any subject.{device,site,interface,address}\n - NETWORK_SCOPE_ROOT: subject.{device,site,interface,address}\n - NETWORK_SCOPE_SOURCE: subject.network.source.*\n - NETWORK_SCOPE_DESTINATION: subject.network.destination.*\n - NETWORK_SCOPE_ADJACENT: subject.neighbor.*"
+      "title": "- NETWORK_SCOPE_ANY: matches any subject.{device,site,interface,address}\n - NETWORK_SCOPE_ROOT: subject.{device,site,interface,address}\n - NETWORK_SCOPE_SOURCE: subject.network.source.*\n - NETWORK_SCOPE_DESTINATION: subject.network.destination.*\n - NETWORK_SCOPE_ADJACENT: subject.adjacent.*"
     },
     "v202602ProducerPredicates": {
       "type": "object",
@@ -778,6 +897,14 @@
         "deviceLabels": {
           "$ref": "#/definitions/v202602LabelPredicate"
         },
+        "deviceTags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v202602TagPredicate"
+          },
+          "description": "Each entry is matched independently; all entries must match (ANDed)."
+        },
         "siteId": {
           "$ref": "#/definitions/v202602IdentityPredicate",
           "title": "--- site (*.site.*) ---"
@@ -799,16 +926,43 @@
         "interfaceDescription": {
           "$ref": "#/definitions/v202602StringPredicate"
         },
+        "interfaceConnectivityType": {
+          "$ref": "#/definitions/v202602ConnectivityTypePredicate"
+        },
+        "interfaceNetworkBoundary": {
+          "$ref": "#/definitions/v202602NetworkBoundaryPredicate"
+        },
+        "interfaceProvider": {
+          "$ref": "#/definitions/v202602StringPredicate"
+        },
         "ipAddress": {
           "$ref": "#/definitions/v202602IpPredicate",
           "title": "--- address (*.address.*) ---"
         },
         "macAddress": {
-          "$ref": "#/definitions/v202602StringPredicate",
-          "title": "in future:\n port\n asn"
+          "$ref": "#/definitions/v202602StringPredicate"
+        },
+        "asn": {
+          "$ref": "#/definitions/v202602AsnPredicate",
+          "title": "in future:\n port"
         }
       },
       "description": "Field predicates resolved relative to the parent ScopedClause.network_scope."
+    },
+    "v202602TagPredicate": {
+      "type": "object",
+      "properties": {
+        "not": {
+          "type": "boolean"
+        },
+        "key": {
+          "$ref": "#/definitions/v202602StringPredicate"
+        },
+        "value": {
+          "$ref": "#/definitions/v202602StringPredicate"
+        }
+      },
+      "description": "Matches map<string, string> entries such as device.tags.\n\nkey and value are evaluated against the same entry: the predicate matches when\nsome entry satisfies both. Unset key or value is unconstrained.\nnot = true matches when no entry satisfies the predicate."
     },
     "v202611Suppression": {
       "type": "object",

@@ -54,6 +54,32 @@ struct StringPredicate_StringListDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StringPredicate_StringListDefaultTypeInternal _StringPredicate_StringList_default_instance_;
 
+inline constexpr NetworkBoundaryPredicate_NetworkBoundaryList::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : values_{},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR NetworkBoundaryPredicate_NetworkBoundaryList::NetworkBoundaryPredicate_NetworkBoundaryList(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct NetworkBoundaryPredicate_NetworkBoundaryListDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR NetworkBoundaryPredicate_NetworkBoundaryListDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~NetworkBoundaryPredicate_NetworkBoundaryListDefaultTypeInternal() {}
+  union {
+    NetworkBoundaryPredicate_NetworkBoundaryList _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 NetworkBoundaryPredicate_NetworkBoundaryListDefaultTypeInternal _NetworkBoundaryPredicate_NetworkBoundaryList_default_instance_;
+
 inline constexpr LabelPredicate_StringList::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : values_{},
@@ -129,6 +155,58 @@ struct IdentityPredicate_IdentityListDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IdentityPredicate_IdentityListDefaultTypeInternal _IdentityPredicate_IdentityList_default_instance_;
 
+inline constexpr ConnectivityTypePredicate_ConnectivityTypeList::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : values_{},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR ConnectivityTypePredicate_ConnectivityTypeList::ConnectivityTypePredicate_ConnectivityTypeList(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct ConnectivityTypePredicate_ConnectivityTypeListDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ConnectivityTypePredicate_ConnectivityTypeListDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ConnectivityTypePredicate_ConnectivityTypeListDefaultTypeInternal() {}
+  union {
+    ConnectivityTypePredicate_ConnectivityTypeList _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ConnectivityTypePredicate_ConnectivityTypeListDefaultTypeInternal _ConnectivityTypePredicate_ConnectivityTypeList_default_instance_;
+
+inline constexpr AsnPredicate_AsnList::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : values_{},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR AsnPredicate_AsnList::AsnPredicate_AsnList(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct AsnPredicate_AsnListDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR AsnPredicate_AsnListDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~AsnPredicate_AsnListDefaultTypeInternal() {}
+  union {
+    AsnPredicate_AsnList _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 AsnPredicate_AsnListDefaultTypeInternal _AsnPredicate_AsnList_default_instance_;
+
 inline constexpr StringPredicate::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : not__{false},
@@ -155,6 +233,33 @@ struct StringPredicateDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StringPredicateDefaultTypeInternal _StringPredicate_default_instance_;
+
+inline constexpr NetworkBoundaryPredicate::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : not__{false},
+        operator_{},
+        _cached_size_{0},
+        _oneof_case_{} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR NetworkBoundaryPredicate::NetworkBoundaryPredicate(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct NetworkBoundaryPredicateDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR NetworkBoundaryPredicateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~NetworkBoundaryPredicateDefaultTypeInternal() {}
+  union {
+    NetworkBoundaryPredicate _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 NetworkBoundaryPredicateDefaultTypeInternal _NetworkBoundaryPredicate_default_instance_;
 
 inline constexpr LabelPredicate::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -237,11 +342,66 @@ struct IdentityPredicateDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IdentityPredicateDefaultTypeInternal _IdentityPredicate_default_instance_;
 
+inline constexpr ConnectivityTypePredicate::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : not__{false},
+        operator_{},
+        _cached_size_{0},
+        _oneof_case_{} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR ConnectivityTypePredicate::ConnectivityTypePredicate(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct ConnectivityTypePredicateDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ConnectivityTypePredicateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ConnectivityTypePredicateDefaultTypeInternal() {}
+  union {
+    ConnectivityTypePredicate _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ConnectivityTypePredicateDefaultTypeInternal _ConnectivityTypePredicate_default_instance_;
+
+inline constexpr AsnPredicate::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : not__{false},
+        operator_{},
+        _cached_size_{0},
+        _oneof_case_{} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR AsnPredicate::AsnPredicate(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct AsnPredicateDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR AsnPredicateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~AsnPredicateDefaultTypeInternal() {}
+  union {
+    AsnPredicate _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 AsnPredicateDefaultTypeInternal _AsnPredicate_default_instance_;
+
 inline constexpr TagPredicate::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
         key_{nullptr},
-        value_{nullptr} {}
+        value_{nullptr},
+        not__{false} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR TagPredicate::TagPredicate(::_pbi::ConstantInitialized)
@@ -262,41 +422,6 @@ struct TagPredicateDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TagPredicateDefaultTypeInternal _TagPredicate_default_instance_;
-
-inline constexpr SubjectPredicates::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        device_id_{nullptr},
-        device_name_{nullptr},
-        device_labels_{nullptr},
-        site_id_{nullptr},
-        site_name_{nullptr},
-        interface_id_{nullptr},
-        interface_index_{nullptr},
-        interface_name_{nullptr},
-        interface_description_{nullptr},
-        ip_address_{nullptr},
-        mac_address_{nullptr} {}
-
-template <typename>
-PROTOBUF_CONSTEXPR SubjectPredicates::SubjectPredicates(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct SubjectPredicatesDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR SubjectPredicatesDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~SubjectPredicatesDefaultTypeInternal() {}
-  union {
-    SubjectPredicates _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SubjectPredicatesDefaultTypeInternal _SubjectPredicates_default_instance_;
 
 inline constexpr ProducerPredicates::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -324,6 +449,46 @@ struct ProducerPredicatesDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ProducerPredicatesDefaultTypeInternal _ProducerPredicates_default_instance_;
+
+inline constexpr SubjectPredicates::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        device_tags_{},
+        device_id_{nullptr},
+        device_name_{nullptr},
+        device_labels_{nullptr},
+        site_id_{nullptr},
+        site_name_{nullptr},
+        interface_id_{nullptr},
+        interface_index_{nullptr},
+        interface_name_{nullptr},
+        interface_description_{nullptr},
+        interface_connectivity_type_{nullptr},
+        interface_network_boundary_{nullptr},
+        interface_provider_{nullptr},
+        ip_address_{nullptr},
+        mac_address_{nullptr},
+        asn_{nullptr} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SubjectPredicates::SubjectPredicates(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SubjectPredicatesDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SubjectPredicatesDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SubjectPredicatesDefaultTypeInternal() {}
+  union {
+    SubjectPredicates _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SubjectPredicatesDefaultTypeInternal _SubjectPredicates_default_instance_;
 
 inline constexpr ScopedClause::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -470,17 +635,23 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.device_id_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.device_name_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.device_labels_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.device_tags_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.site_id_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.site_name_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_id_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_index_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_name_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_description_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_connectivity_type_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_network_boundary_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.interface_provider_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.ip_address_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.mac_address_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::SubjectPredicates, _impl_.asn_),
         0,
         1,
         2,
+        ~0u,
         3,
         4,
         5,
@@ -489,6 +660,10 @@ const ::uint32_t
         8,
         9,
         10,
+        11,
+        12,
+        13,
+        14,
         ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::IdentityPredicate_IdentityList, _internal_metadata_),
         ~0u,  // no _extensions_
@@ -565,10 +740,75 @@ const ::uint32_t
         ~0u,  // no _inlined_string_donated_
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::TagPredicate, _impl_.not__),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::TagPredicate, _impl_.key_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::TagPredicate, _impl_.value_),
+        ~0u,
         0,
         1,
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList, _impl_.values_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate, _internal_metadata_),
+        ~0u,  // no _extensions_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate, _impl_._oneof_case_[0]),
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate, _impl_.not__),
+        ::_pbi::kInvalidFieldOffsetTag,
+        ::_pbi::kInvalidFieldOffsetTag,
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate, _impl_.operator_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList, _impl_.values_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate, _internal_metadata_),
+        ~0u,  // no _extensions_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate, _impl_._oneof_case_[0]),
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate, _impl_.not__),
+        ::_pbi::kInvalidFieldOffsetTag,
+        ::_pbi::kInvalidFieldOffsetTag,
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate, _impl_.operator_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate_AsnList, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate_AsnList, _impl_.values_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate, _internal_metadata_),
+        ~0u,  // no _extensions_
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate, _impl_._oneof_case_[0]),
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate, _impl_.not__),
+        ::_pbi::kInvalidFieldOffsetTag,
+        ::_pbi::kInvalidFieldOffsetTag,
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate, _impl_.operator_),
         ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::IpPredicate_StringList, _internal_metadata_),
         ~0u,  // no _extensions_
@@ -600,16 +840,22 @@ static const ::_pbi::MigrationSchema
         {12, -1, -1, sizeof(::kentik::alerting::context::v202602::ContextFilter)},
         {21, 31, -1, sizeof(::kentik::alerting::context::v202602::ScopedClause)},
         {33, 44, -1, sizeof(::kentik::alerting::context::v202602::ProducerPredicates)},
-        {47, 66, -1, sizeof(::kentik::alerting::context::v202602::SubjectPredicates)},
-        {77, -1, -1, sizeof(::kentik::alerting::context::v202602::IdentityPredicate_IdentityList)},
-        {86, -1, -1, sizeof(::kentik::alerting::context::v202602::IdentityPredicate)},
-        {98, -1, -1, sizeof(::kentik::alerting::context::v202602::StringPredicate_StringList)},
-        {107, -1, -1, sizeof(::kentik::alerting::context::v202602::StringPredicate)},
-        {123, -1, -1, sizeof(::kentik::alerting::context::v202602::LabelPredicate_StringList)},
-        {132, -1, -1, sizeof(::kentik::alerting::context::v202602::LabelPredicate)},
-        {145, 155, -1, sizeof(::kentik::alerting::context::v202602::TagPredicate)},
-        {157, -1, -1, sizeof(::kentik::alerting::context::v202602::IpPredicate_StringList)},
-        {166, -1, -1, sizeof(::kentik::alerting::context::v202602::IpPredicate)},
+        {47, 71, -1, sizeof(::kentik::alerting::context::v202602::SubjectPredicates)},
+        {87, -1, -1, sizeof(::kentik::alerting::context::v202602::IdentityPredicate_IdentityList)},
+        {96, -1, -1, sizeof(::kentik::alerting::context::v202602::IdentityPredicate)},
+        {108, -1, -1, sizeof(::kentik::alerting::context::v202602::StringPredicate_StringList)},
+        {117, -1, -1, sizeof(::kentik::alerting::context::v202602::StringPredicate)},
+        {133, -1, -1, sizeof(::kentik::alerting::context::v202602::LabelPredicate_StringList)},
+        {142, -1, -1, sizeof(::kentik::alerting::context::v202602::LabelPredicate)},
+        {155, 166, -1, sizeof(::kentik::alerting::context::v202602::TagPredicate)},
+        {169, -1, -1, sizeof(::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList)},
+        {178, -1, -1, sizeof(::kentik::alerting::context::v202602::ConnectivityTypePredicate)},
+        {190, -1, -1, sizeof(::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList)},
+        {199, -1, -1, sizeof(::kentik::alerting::context::v202602::NetworkBoundaryPredicate)},
+        {211, -1, -1, sizeof(::kentik::alerting::context::v202602::AsnPredicate_AsnList)},
+        {220, -1, -1, sizeof(::kentik::alerting::context::v202602::AsnPredicate)},
+        {232, -1, -1, sizeof(::kentik::alerting::context::v202602::IpPredicate_StringList)},
+        {241, -1, -1, sizeof(::kentik::alerting::context::v202602::IpPredicate)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::alerting::context::v202602::_ContextFilter_Conjunction_default_instance_._instance,
@@ -624,6 +870,12 @@ static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::alerting::context::v202602::_LabelPredicate_StringList_default_instance_._instance,
     &::kentik::alerting::context::v202602::_LabelPredicate_default_instance_._instance,
     &::kentik::alerting::context::v202602::_TagPredicate_default_instance_._instance,
+    &::kentik::alerting::context::v202602::_ConnectivityTypePredicate_ConnectivityTypeList_default_instance_._instance,
+    &::kentik::alerting::context::v202602::_ConnectivityTypePredicate_default_instance_._instance,
+    &::kentik::alerting::context::v202602::_NetworkBoundaryPredicate_NetworkBoundaryList_default_instance_._instance,
+    &::kentik::alerting::context::v202602::_NetworkBoundaryPredicate_default_instance_._instance,
+    &::kentik::alerting::context::v202602::_AsnPredicate_AsnList_default_instance_._instance,
+    &::kentik::alerting::context::v202602::_AsnPredicate_default_instance_._instance,
     &::kentik::alerting::context::v202602::_IpPredicate_StringList_default_instance_._instance,
     &::kentik::alerting::context::v202602::_IpPredicate_default_instance_._instance,
 };
@@ -656,7 +908,7 @@ const char descriptor_table_protodef_kentik_2falerting_2fcontext_2fv202602_2ffil
     "ik.alerting.context.v202602.LabelPredica"
     "teB\021\242\330\002\rOrigin LabelsH\002R\014originLabels\210\001\001"
     "B\014\n\n_origin_idB\016\n\014_origin_nameB\020\n\016_origi"
-    "n_labels\"\353\n\n\021SubjectPredicates\022`\n\tdevice"
+    "n_labels\"\271\020\n\021SubjectPredicates\022`\n\tdevice"
     "_id\030\001 \001(\01322.kentik.alerting.context.v202"
     "602.IdentityPredicateB\n\242\330\002\006DeviceH\000R\010dev"
     "iceId\210\001\001\022g\n\013device_name\030\002 \001(\01320.kentik.a"
@@ -664,79 +916,120 @@ const char descriptor_table_protodef_kentik_2falerting_2fcontext_2fv202602_2ffil
     "\017\242\330\002\013Device NameH\001R\ndeviceName\210\001\001\022l\n\rdev"
     "ice_labels\030\003 \001(\0132/.kentik.alerting.conte"
     "xt.v202602.LabelPredicateB\021\242\330\002\rDevice La"
-    "belsH\002R\014deviceLabels\210\001\001\022Z\n\007site_id\030\n \001(\013"
-    "22.kentik.alerting.context.v202602.Ident"
-    "ityPredicateB\010\242\330\002\004SiteH\003R\006siteId\210\001\001\022a\n\ts"
-    "ite_name\030\013 \001(\01320.kentik.alerting.context"
-    ".v202602.StringPredicateB\r\242\330\002\tSite NameH"
-    "\004R\010siteName\210\001\001\022i\n\014interface_id\030\024 \001(\01322.k"
-    "entik.alerting.context.v202602.IdentityP"
-    "redicateB\r\242\330\002\tInterfaceH\005R\013interfaceId\210\001"
-    "\001\022s\n\017interface_index\030\025 \001(\01320.kentik.aler"
-    "ting.context.v202602.StringPredicateB\023\242\330"
-    "\002\017Interface IndexH\006R\016interfaceIndex\210\001\001\022p"
-    "\n\016interface_name\030\026 \001(\01320.kentik.alerting"
-    ".context.v202602.StringPredicateB\022\242\330\002\016In"
-    "terface NameH\007R\rinterfaceName\210\001\001\022\205\001\n\025int"
-    "erface_description\030\027 \001(\01320.kentik.alerti"
-    "ng.context.v202602.StringPredicateB\031\242\330\002\025"
-    "Interface DescriptionH\010R\024interfaceDescri"
-    "ption\210\001\001\022`\n\nip_address\030( \001(\0132,.kentik.al"
-    "erting.context.v202602.IpPredicateB\016\242\330\002\n"
-    "IP AddressH\tR\tipAddress\210\001\001\022g\n\013mac_addres"
-    "s\030) \001(\01320.kentik.alerting.context.v20260"
-    "2.StringPredicateB\017\242\330\002\013MAC AddressH\nR\nma"
-    "cAddress\210\001\001B\014\n\n_device_idB\016\n\014_device_nam"
-    "eB\020\n\016_device_labelsB\n\n\010_site_idB\014\n\n_site"
-    "_nameB\017\n\r_interface_idB\022\n\020_interface_ind"
-    "exB\021\n\017_interface_nameB\030\n\026_interface_desc"
-    "riptionB\r\n\013_ip_addressB\016\n\014_mac_address\"\332"
-    "\001\n\021IdentityPredicate\022\020\n\003not\030\001 \001(\010R\003not\022$"
-    "\n\006equals\030\002 \001(\tB\n\242\330\002\006EqualsH\000R\006equals\022Y\n\002"
-    "in\030\007 \001(\0132\?.kentik.alerting.context.v2026"
-    "02.IdentityPredicate.IdentityListB\006\242\330\002\002I"
-    "nH\000R\002in\032&\n\014IdentityList\022\026\n\006values\030\001 \003(\tR"
-    "\006valuesB\n\n\010operator\"\232\003\n\017StringPredicate\022"
-    "\020\n\003not\030\001 \001(\010R\003not\022$\n\006equals\030\002 \001(\tB\n\242\330\002\006E"
-    "qualsH\000R\006equals\022*\n\010contains\030\003 \001(\tB\014\242\330\002\010C"
-    "ontainsH\000R\010contains\0222\n\013starts_with\030\004 \001(\t"
-    "B\017\242\330\002\013Starts WithH\000R\nstartsWith\022,\n\tends_"
-    "with\030\005 \001(\tB\r\242\330\002\tEnds WithH\000R\010endsWith\0228\n"
-    "\rmatches_regex\030\006 \001(\tB\021\242\330\002\rMatches RegexH"
-    "\000R\014matchesRegex\022U\n\002in\030\007 \001(\0132;.kentik.ale"
-    "rting.context.v202602.StringPredicate.St"
-    "ringListB\006\242\330\002\002InH\000R\002in\032$\n\nStringList\022\026\n\006"
-    "values\030\001 \003(\tR\006valuesB\n\n\010operator\"\303\002\n\016Lab"
-    "elPredicate\022\020\n\003not\030\001 \001(\010R\003not\022$\n\006equals\030"
-    "\002 \001(\tB\n\242\330\002\006EqualsH\000R\006equals\022T\n\002in\030\003 \001(\0132"
-    ":.kentik.alerting.context.v202602.LabelP"
-    "redicate.StringListB\006\242\330\002\002InH\000R\002in\022q\n\014con"
-    "tains_all\030\004 \001(\0132:.kentik.alerting.contex"
-    "t.v202602.LabelPredicate.StringListB\020\242\330\002"
-    "\014Contains AllH\000R\013containsAll\032$\n\nStringLi"
-    "st\022\026\n\006values\030\005 \003(\tR\006valuesB\n\n\010operator\"\256"
-    "\001\n\014TagPredicate\022K\n\003key\030\001 \001(\01320.kentik.al"
-    "erting.context.v202602.StringPredicateB\007"
-    "\242\330\002\003KeyR\003key\022Q\n\005value\030\002 \001(\01320.kentik.ale"
-    "rting.context.v202602.StringPredicateB\t\242"
-    "\330\002\005ValueR\005value\"\332\002\n\013IpPredicate\022\020\n\003not\030\001"
-    " \001(\010R\003not\022$\n\006equals\030\002 \001(\tB\n\242\330\002\006EqualsH\000R"
-    "\006equals\022Q\n\002in\030\003 \001(\01327.kentik.alerting.co"
-    "ntext.v202602.IpPredicate.StringListB\006\242\330"
-    "\002\002InH\000R\002in\022$\n\006within\030\004 \001(\tB\n\242\330\002\006WithinH\000"
-    "R\006within\022h\n\nwithin_any\030\005 \001(\01327.kentik.al"
-    "erting.context.v202602.IpPredicate.Strin"
-    "gListB\016\242\330\002\nWithin AnyH\000R\twithinAny\032$\n\nSt"
-    "ringList\022\026\n\006values\030\001 \003(\tR\006valuesB\n\n\010oper"
-    "ator*\357\001\n\014NetworkScope\022\035\n\031NETWORK_SCOPE_U"
-    "NSPECIFIED\020\000\022\036\n\021NETWORK_SCOPE_ANY\020\001\032\007\252\330\002"
-    "\003Any\022 \n\022NETWORK_SCOPE_ROOT\020\002\032\010\252\330\002\004Root\022$"
-    "\n\024NETWORK_SCOPE_SOURCE\020\003\032\n\252\330\002\006Source\022.\n\031"
-    "NETWORK_SCOPE_DESTINATION\020\004\032\017\252\330\002\013Destina"
-    "tion\022(\n\026NETWORK_SCOPE_ADJACENT\020\005\032\014\252\330\002\010Ad"
-    "jacentBLZJgithub.com/kentik/api-schema-p"
-    "ublic/gen/go/kentik/alerting/context/v20"
-    "2602b\006proto3"
+    "belsH\002R\014deviceLabels\210\001\001\022_\n\013device_tags\030\004"
+    " \003(\0132-.kentik.alerting.context.v202602.T"
+    "agPredicateB\017\242\330\002\013Device TagsR\ndeviceTags"
+    "\022Z\n\007site_id\030\n \001(\01322.kentik.alerting.cont"
+    "ext.v202602.IdentityPredicateB\010\242\330\002\004SiteH"
+    "\003R\006siteId\210\001\001\022a\n\tsite_name\030\013 \001(\01320.kentik"
+    ".alerting.context.v202602.StringPredicat"
+    "eB\r\242\330\002\tSite NameH\004R\010siteName\210\001\001\022i\n\014inter"
+    "face_id\030\024 \001(\01322.kentik.alerting.context."
+    "v202602.IdentityPredicateB\r\242\330\002\tInterface"
+    "H\005R\013interfaceId\210\001\001\022s\n\017interface_index\030\025 "
+    "\001(\01320.kentik.alerting.context.v202602.St"
+    "ringPredicateB\023\242\330\002\017Interface IndexH\006R\016in"
+    "terfaceIndex\210\001\001\022p\n\016interface_name\030\026 \001(\0132"
+    "0.kentik.alerting.context.v202602.String"
+    "PredicateB\022\242\330\002\016Interface NameH\007R\rinterfa"
+    "ceName\210\001\001\022\205\001\n\025interface_description\030\027 \001("
+    "\01320.kentik.alerting.context.v202602.Stri"
+    "ngPredicateB\031\242\330\002\025Interface DescriptionH\010"
+    "R\024interfaceDescription\210\001\001\022\240\001\n\033interface_"
+    "connectivity_type\030\030 \001(\0132:.kentik.alertin"
+    "g.context.v202602.ConnectivityTypePredic"
+    "ateB\037\242\330\002\033Interface Connectivity TypeH\tR\031"
+    "interfaceConnectivityType\210\001\001\022\234\001\n\032interfa"
+    "ce_network_boundary\030\031 \001(\01329.kentik.alert"
+    "ing.context.v202602.NetworkBoundaryPredi"
+    "cateB\036\242\330\002\032Interface Network BoundaryH\nR\030"
+    "interfaceNetworkBoundary\210\001\001\022|\n\022interface"
+    "_provider\030\032 \001(\01320.kentik.alerting.contex"
+    "t.v202602.StringPredicateB\026\242\330\002\022Interface"
+    " ProviderH\013R\021interfaceProvider\210\001\001\022`\n\nip_"
+    "address\030( \001(\0132,.kentik.alerting.context."
+    "v202602.IpPredicateB\016\242\330\002\nIP AddressH\014R\ti"
+    "pAddress\210\001\001\022g\n\013mac_address\030) \001(\01320.kenti"
+    "k.alerting.context.v202602.StringPredica"
+    "teB\017\242\330\002\013MAC AddressH\rR\nmacAddress\210\001\001\022M\n\003"
+    "asn\030* \001(\0132-.kentik.alerting.context.v202"
+    "602.AsnPredicateB\007\242\330\002\003ASNH\016R\003asn\210\001\001B\014\n\n_"
+    "device_idB\016\n\014_device_nameB\020\n\016_device_lab"
+    "elsB\n\n\010_site_idB\014\n\n_site_nameB\017\n\r_interf"
+    "ace_idB\022\n\020_interface_indexB\021\n\017_interface"
+    "_nameB\030\n\026_interface_descriptionB\036\n\034_inte"
+    "rface_connectivity_typeB\035\n\033_interface_ne"
+    "twork_boundaryB\025\n\023_interface_providerB\r\n"
+    "\013_ip_addressB\016\n\014_mac_addressB\006\n\004_asn\"\332\001\n"
+    "\021IdentityPredicate\022\020\n\003not\030\001 \001(\010R\003not\022$\n\006"
+    "equals\030\002 \001(\tB\n\242\330\002\006EqualsH\000R\006equals\022Y\n\002in"
+    "\030\007 \001(\0132\?.kentik.alerting.context.v202602"
+    ".IdentityPredicate.IdentityListB\006\242\330\002\002InH"
+    "\000R\002in\032&\n\014IdentityList\022\026\n\006values\030\001 \003(\tR\006v"
+    "aluesB\n\n\010operator\"\232\003\n\017StringPredicate\022\020\n"
+    "\003not\030\001 \001(\010R\003not\022$\n\006equals\030\002 \001(\tB\n\242\330\002\006Equ"
+    "alsH\000R\006equals\022*\n\010contains\030\003 \001(\tB\014\242\330\002\010Con"
+    "tainsH\000R\010contains\0222\n\013starts_with\030\004 \001(\tB\017"
+    "\242\330\002\013Starts WithH\000R\nstartsWith\022,\n\tends_wi"
+    "th\030\005 \001(\tB\r\242\330\002\tEnds WithH\000R\010endsWith\0228\n\rm"
+    "atches_regex\030\006 \001(\tB\021\242\330\002\rMatches RegexH\000R"
+    "\014matchesRegex\022U\n\002in\030\007 \001(\0132;.kentik.alert"
+    "ing.context.v202602.StringPredicate.Stri"
+    "ngListB\006\242\330\002\002InH\000R\002in\032$\n\nStringList\022\026\n\006va"
+    "lues\030\001 \003(\tR\006valuesB\n\n\010operator\"\303\002\n\016Label"
+    "Predicate\022\020\n\003not\030\001 \001(\010R\003not\022$\n\006equals\030\002 "
+    "\001(\tB\n\242\330\002\006EqualsH\000R\006equals\022T\n\002in\030\003 \001(\0132:."
+    "kentik.alerting.context.v202602.LabelPre"
+    "dicate.StringListB\006\242\330\002\002InH\000R\002in\022q\n\014conta"
+    "ins_all\030\004 \001(\0132:.kentik.alerting.context."
+    "v202602.LabelPredicate.StringListB\020\242\330\002\014C"
+    "ontains AllH\000R\013containsAll\032$\n\nStringList"
+    "\022\026\n\006values\030\005 \003(\tR\006valuesB\n\n\010operator\"\300\001\n"
+    "\014TagPredicate\022\020\n\003not\030\003 \001(\010R\003not\022K\n\003key\030\001"
+    " \001(\01320.kentik.alerting.context.v202602.S"
+    "tringPredicateB\007\242\330\002\003KeyR\003key\022Q\n\005value\030\002 "
+    "\001(\01320.kentik.alerting.context.v202602.St"
+    "ringPredicateB\t\242\330\002\005ValueR\005value\"\336\002\n\031Conn"
+    "ectivityTypePredicate\022\020\n\003not\030\001 \001(\010R\003not\022"
+    "V\n\006equals\030\002 \001(\01620.kentik.interface.v2021"
+    "08alpha1.ConnectivityTypeB\n\242\330\002\006EqualsH\000R"
+    "\006equals\022i\n\002in\030\003 \001(\0132O.kentik.alerting.co"
+    "ntext.v202602.ConnectivityTypePredicate."
+    "ConnectivityTypeListB\006\242\330\002\002InH\000R\002in\032`\n\024Co"
+    "nnectivityTypeList\022H\n\006values\030\001 \003(\01620.ken"
+    "tik.interface.v202108alpha1.Connectivity"
+    "TypeR\006valuesB\n\n\010operator\"\330\002\n\030NetworkBoun"
+    "daryPredicate\022\020\n\003not\030\001 \001(\010R\003not\022U\n\006equal"
+    "s\030\002 \001(\0162/.kentik.interface.v202108alpha1"
+    ".NetworkBoundaryB\n\242\330\002\006EqualsH\000R\006equals\022g"
+    "\n\002in\030\003 \001(\0132M.kentik.alerting.context.v20"
+    "2602.NetworkBoundaryPredicate.NetworkBou"
+    "ndaryListB\006\242\330\002\002InH\000R\002in\032^\n\023NetworkBounda"
+    "ryList\022G\n\006values\030\001 \003(\0162/.kentik.interfac"
+    "e.v202108alpha1.NetworkBoundaryR\006valuesB"
+    "\n\n\010operator\"\306\001\n\014AsnPredicate\022\020\n\003not\030\001 \001("
+    "\010R\003not\022$\n\006equals\030\002 \001(\rB\n\242\330\002\006EqualsH\000R\006eq"
+    "uals\022O\n\002in\030\003 \001(\01325.kentik.alerting.conte"
+    "xt.v202602.AsnPredicate.AsnListB\006\242\330\002\002InH"
+    "\000R\002in\032!\n\007AsnList\022\026\n\006values\030\001 \003(\rR\006values"
+    "B\n\n\010operator\"\332\002\n\013IpPredicate\022\020\n\003not\030\001 \001("
+    "\010R\003not\022$\n\006equals\030\002 \001(\tB\n\242\330\002\006EqualsH\000R\006eq"
+    "uals\022Q\n\002in\030\003 \001(\01327.kentik.alerting.conte"
+    "xt.v202602.IpPredicate.StringListB\006\242\330\002\002I"
+    "nH\000R\002in\022$\n\006within\030\004 \001(\tB\n\242\330\002\006WithinH\000R\006w"
+    "ithin\022h\n\nwithin_any\030\005 \001(\01327.kentik.alert"
+    "ing.context.v202602.IpPredicate.StringLi"
+    "stB\016\242\330\002\nWithin AnyH\000R\twithinAny\032$\n\nStrin"
+    "gList\022\026\n\006values\030\001 \003(\tR\006valuesB\n\n\010operato"
+    "r*\357\001\n\014NetworkScope\022\035\n\031NETWORK_SCOPE_UNSP"
+    "ECIFIED\020\000\022\036\n\021NETWORK_SCOPE_ANY\020\001\032\007\252\330\002\003An"
+    "y\022 \n\022NETWORK_SCOPE_ROOT\020\002\032\010\252\330\002\004Root\022$\n\024N"
+    "ETWORK_SCOPE_SOURCE\020\003\032\n\252\330\002\006Source\022.\n\031NET"
+    "WORK_SCOPE_DESTINATION\020\004\032\017\252\330\002\013Destinatio"
+    "n\022(\n\026NETWORK_SCOPE_ADJACENT\020\005\032\014\252\330\002\010Adjac"
+    "entBLZJgithub.com/kentik/api-schema-publ"
+    "ic/gen/go/kentik/alerting/context/v20260"
+    "2b\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto_deps[2] =
     {
@@ -747,13 +1040,13 @@ static ::absl::once_flag descriptor_table_kentik_2falerting_2fcontext_2fv202602_
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto = {
     false,
     false,
-    4292,
+    5929,
     descriptor_table_protodef_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
     "kentik/alerting/context/v202602/filter.proto",
     &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto_once,
     descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto_deps,
     2,
-    14,
+    20,
     schemas,
     file_default_instances,
     TableStruct_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto::offsets,
@@ -1965,7 +2258,8 @@ inline PROTOBUF_NDEBUG_INLINE SubjectPredicates::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
     const Impl_& from, const ::kentik::alerting::context::v202602::SubjectPredicates& from_msg)
       : _has_bits_{from._has_bits_},
-        _cached_size_{0} {}
+        _cached_size_{0},
+        device_tags_{visibility, arena, from.device_tags_} {}
 
 SubjectPredicates::SubjectPredicates(
     ::google::protobuf::Arena* arena,
@@ -2008,11 +2302,23 @@ SubjectPredicates::SubjectPredicates(
   _impl_.interface_description_ = (cached_has_bits & 0x00000100u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(
                               arena, *from._impl_.interface_description_)
                         : nullptr;
-  _impl_.ip_address_ = (cached_has_bits & 0x00000200u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::IpPredicate>(
+  _impl_.interface_connectivity_type_ = (cached_has_bits & 0x00000200u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::ConnectivityTypePredicate>(
+                              arena, *from._impl_.interface_connectivity_type_)
+                        : nullptr;
+  _impl_.interface_network_boundary_ = (cached_has_bits & 0x00000400u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::NetworkBoundaryPredicate>(
+                              arena, *from._impl_.interface_network_boundary_)
+                        : nullptr;
+  _impl_.interface_provider_ = (cached_has_bits & 0x00000800u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(
+                              arena, *from._impl_.interface_provider_)
+                        : nullptr;
+  _impl_.ip_address_ = (cached_has_bits & 0x00001000u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::IpPredicate>(
                               arena, *from._impl_.ip_address_)
                         : nullptr;
-  _impl_.mac_address_ = (cached_has_bits & 0x00000400u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(
+  _impl_.mac_address_ = (cached_has_bits & 0x00002000u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(
                               arena, *from._impl_.mac_address_)
+                        : nullptr;
+  _impl_.asn_ = (cached_has_bits & 0x00004000u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::AsnPredicate>(
+                              arena, *from._impl_.asn_)
                         : nullptr;
 
   // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.SubjectPredicates)
@@ -2020,16 +2326,17 @@ SubjectPredicates::SubjectPredicates(
 inline PROTOBUF_NDEBUG_INLINE SubjectPredicates::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* arena)
-      : _cached_size_{0} {}
+      : _cached_size_{0},
+        device_tags_{visibility, arena} {}
 
 inline void SubjectPredicates::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, device_id_),
            0,
-           offsetof(Impl_, mac_address_) -
+           offsetof(Impl_, asn_) -
                offsetof(Impl_, device_id_) +
-               sizeof(Impl_::mac_address_));
+               sizeof(Impl_::asn_));
 }
 SubjectPredicates::~SubjectPredicates() {
   // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.SubjectPredicates)
@@ -2048,8 +2355,12 @@ inline void SubjectPredicates::SharedDtor(MessageLite& self) {
   delete this_._impl_.interface_index_;
   delete this_._impl_.interface_name_;
   delete this_._impl_.interface_description_;
+  delete this_._impl_.interface_connectivity_type_;
+  delete this_._impl_.interface_network_boundary_;
+  delete this_._impl_.interface_provider_;
   delete this_._impl_.ip_address_;
   delete this_._impl_.mac_address_;
+  delete this_._impl_.asn_;
   this_._impl_.~Impl_();
 }
 
@@ -2058,8 +2369,20 @@ inline void* SubjectPredicates::PlacementNew_(const void*, void* mem,
   return ::new (mem) SubjectPredicates(arena);
 }
 constexpr auto SubjectPredicates::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(SubjectPredicates),
-                                            alignof(SubjectPredicates));
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.device_tags_) +
+          decltype(SubjectPredicates::_impl_.device_tags_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(SubjectPredicates), alignof(SubjectPredicates), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&SubjectPredicates::PlacementNew_,
+                                 sizeof(SubjectPredicates),
+                                 alignof(SubjectPredicates));
+  }
 }
 PROTOBUF_CONSTINIT
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
@@ -2089,16 +2412,16 @@ const ::google::protobuf::internal::ClassData* SubjectPredicates::GetClassData()
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 11, 11, 0, 7> SubjectPredicates::_table_ = {
+const ::_pbi::TcParseTable<5, 16, 16, 0, 7> SubjectPredicates::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_._has_bits_),
     0, // no _extensions_
-    41, 120,  // max_field_number, fast_idx_mask
+    42, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4287101432,  // skipmap
+    4228381168,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    11,  // num_field_entries
-    11,  // num_aux_entries
+    16,  // num_field_entries
+    16,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
     nullptr,  // post_loop_handler
@@ -2117,37 +2440,57 @@ const ::_pbi::TcParseTable<4, 11, 11, 0, 7> SubjectPredicates::_table_ = {
     // optional .kentik.alerting.context.v202602.LabelPredicate device_labels = 3 [json_name = "deviceLabels", (.kentik.core.v202303.display_name) = "Device Labels"];
     {::_pbi::TcParser::FastMtS1,
      {26, 2, 2, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.device_labels_)}},
-    // optional .kentik.alerting.context.v202602.IdentityPredicate interface_id = 20 [json_name = "interfaceId", (.kentik.core.v202303.display_name) = "Interface"];
-    {::_pbi::TcParser::FastMtS2,
-     {418, 5, 5, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_id_)}},
-    // optional .kentik.alerting.context.v202602.StringPredicate interface_index = 21 [json_name = "interfaceIndex", (.kentik.core.v202303.display_name) = "Interface Index"];
-    {::_pbi::TcParser::FastMtS2,
-     {426, 6, 6, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_index_)}},
-    // optional .kentik.alerting.context.v202602.StringPredicate interface_name = 22 [json_name = "interfaceName", (.kentik.core.v202303.display_name) = "Interface Name"];
-    {::_pbi::TcParser::FastMtS2,
-     {434, 7, 7, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_name_)}},
-    // optional .kentik.alerting.context.v202602.StringPredicate interface_description = 23 [json_name = "interfaceDescription", (.kentik.core.v202303.display_name) = "Interface Description"];
-    {::_pbi::TcParser::FastMtS2,
-     {442, 8, 8, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_description_)}},
-    // optional .kentik.alerting.context.v202602.IpPredicate ip_address = 40 [json_name = "ipAddress", (.kentik.core.v202303.display_name) = "IP Address"];
-    {::_pbi::TcParser::FastMtS2,
-     {706, 9, 9, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.ip_address_)}},
-    // optional .kentik.alerting.context.v202602.StringPredicate mac_address = 41 [json_name = "macAddress", (.kentik.core.v202303.display_name) = "MAC Address"];
-    {::_pbi::TcParser::FastMtS2,
-     {714, 10, 10, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.mac_address_)}},
+    // repeated .kentik.alerting.context.v202602.TagPredicate device_tags = 4 [json_name = "deviceTags", (.kentik.core.v202303.display_name) = "Device Tags"];
+    {::_pbi::TcParser::FastMtR1,
+     {34, 63, 3, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.device_tags_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
     // optional .kentik.alerting.context.v202602.IdentityPredicate site_id = 10 [json_name = "siteId", (.kentik.core.v202303.display_name) = "Site"];
     {::_pbi::TcParser::FastMtS1,
-     {82, 3, 3, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_id_)}},
+     {82, 3, 4, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_id_)}},
     // optional .kentik.alerting.context.v202602.StringPredicate site_name = 11 [json_name = "siteName", (.kentik.core.v202303.display_name) = "Site Name"];
     {::_pbi::TcParser::FastMtS1,
-     {90, 4, 4, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_name_)}},
+     {90, 4, 5, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_name_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    // optional .kentik.alerting.context.v202602.IdentityPredicate interface_id = 20 [json_name = "interfaceId", (.kentik.core.v202303.display_name) = "Interface"];
+    {::_pbi::TcParser::FastMtS2,
+     {418, 5, 6, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_id_)}},
+    // optional .kentik.alerting.context.v202602.StringPredicate interface_index = 21 [json_name = "interfaceIndex", (.kentik.core.v202303.display_name) = "Interface Index"];
+    {::_pbi::TcParser::FastMtS2,
+     {426, 6, 7, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_index_)}},
+    // optional .kentik.alerting.context.v202602.StringPredicate interface_name = 22 [json_name = "interfaceName", (.kentik.core.v202303.display_name) = "Interface Name"];
+    {::_pbi::TcParser::FastMtS2,
+     {434, 7, 8, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_name_)}},
+    // optional .kentik.alerting.context.v202602.StringPredicate interface_description = 23 [json_name = "interfaceDescription", (.kentik.core.v202303.display_name) = "Interface Description"];
+    {::_pbi::TcParser::FastMtS2,
+     {442, 8, 9, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_description_)}},
+    // optional .kentik.alerting.context.v202602.ConnectivityTypePredicate interface_connectivity_type = 24 [json_name = "interfaceConnectivityType", (.kentik.core.v202303.display_name) = "Interface Connectivity Type"];
+    {::_pbi::TcParser::FastMtS2,
+     {450, 9, 10, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_connectivity_type_)}},
+    // optional .kentik.alerting.context.v202602.NetworkBoundaryPredicate interface_network_boundary = 25 [json_name = "interfaceNetworkBoundary", (.kentik.core.v202303.display_name) = "Interface Network Boundary"];
+    {::_pbi::TcParser::FastMtS2,
+     {458, 10, 11, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_network_boundary_)}},
+    // optional .kentik.alerting.context.v202602.StringPredicate interface_provider = 26 [json_name = "interfaceProvider", (.kentik.core.v202303.display_name) = "Interface Provider"];
+    {::_pbi::TcParser::FastMtS2,
+     {466, 11, 12, PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_provider_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     40, 0, 1,
-    65532, 9,
+    65528, 13,
     65535, 65535
   }}, {{
     // optional .kentik.alerting.context.v202602.IdentityPredicate device_id = 1 [json_name = "deviceId", (.kentik.core.v202303.display_name) = "Device"];
@@ -2159,42 +2502,62 @@ const ::_pbi::TcParseTable<4, 11, 11, 0, 7> SubjectPredicates::_table_ = {
     // optional .kentik.alerting.context.v202602.LabelPredicate device_labels = 3 [json_name = "deviceLabels", (.kentik.core.v202303.display_name) = "Device Labels"];
     {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.device_labels_), _Internal::kHasBitsOffset + 2, 2,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .kentik.alerting.context.v202602.TagPredicate device_tags = 4 [json_name = "deviceTags", (.kentik.core.v202303.display_name) = "Device Tags"];
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.device_tags_), -1, 3,
+    (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.IdentityPredicate site_id = 10 [json_name = "siteId", (.kentik.core.v202303.display_name) = "Site"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_id_), _Internal::kHasBitsOffset + 3, 3,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_id_), _Internal::kHasBitsOffset + 3, 4,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.StringPredicate site_name = 11 [json_name = "siteName", (.kentik.core.v202303.display_name) = "Site Name"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_name_), _Internal::kHasBitsOffset + 4, 4,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.site_name_), _Internal::kHasBitsOffset + 4, 5,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.IdentityPredicate interface_id = 20 [json_name = "interfaceId", (.kentik.core.v202303.display_name) = "Interface"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_id_), _Internal::kHasBitsOffset + 5, 5,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_id_), _Internal::kHasBitsOffset + 5, 6,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.StringPredicate interface_index = 21 [json_name = "interfaceIndex", (.kentik.core.v202303.display_name) = "Interface Index"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_index_), _Internal::kHasBitsOffset + 6, 6,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_index_), _Internal::kHasBitsOffset + 6, 7,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.StringPredicate interface_name = 22 [json_name = "interfaceName", (.kentik.core.v202303.display_name) = "Interface Name"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_name_), _Internal::kHasBitsOffset + 7, 7,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_name_), _Internal::kHasBitsOffset + 7, 8,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.StringPredicate interface_description = 23 [json_name = "interfaceDescription", (.kentik.core.v202303.display_name) = "Interface Description"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_description_), _Internal::kHasBitsOffset + 8, 8,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_description_), _Internal::kHasBitsOffset + 8, 9,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // optional .kentik.alerting.context.v202602.ConnectivityTypePredicate interface_connectivity_type = 24 [json_name = "interfaceConnectivityType", (.kentik.core.v202303.display_name) = "Interface Connectivity Type"];
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_connectivity_type_), _Internal::kHasBitsOffset + 9, 10,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // optional .kentik.alerting.context.v202602.NetworkBoundaryPredicate interface_network_boundary = 25 [json_name = "interfaceNetworkBoundary", (.kentik.core.v202303.display_name) = "Interface Network Boundary"];
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_network_boundary_), _Internal::kHasBitsOffset + 10, 11,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // optional .kentik.alerting.context.v202602.StringPredicate interface_provider = 26 [json_name = "interfaceProvider", (.kentik.core.v202303.display_name) = "Interface Provider"];
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.interface_provider_), _Internal::kHasBitsOffset + 11, 12,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.IpPredicate ip_address = 40 [json_name = "ipAddress", (.kentik.core.v202303.display_name) = "IP Address"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.ip_address_), _Internal::kHasBitsOffset + 9, 9,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.ip_address_), _Internal::kHasBitsOffset + 12, 13,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // optional .kentik.alerting.context.v202602.StringPredicate mac_address = 41 [json_name = "macAddress", (.kentik.core.v202303.display_name) = "MAC Address"];
-    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.mac_address_), _Internal::kHasBitsOffset + 10, 10,
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.mac_address_), _Internal::kHasBitsOffset + 13, 14,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // optional .kentik.alerting.context.v202602.AsnPredicate asn = 42 [json_name = "asn", (.kentik.core.v202303.display_name) = "ASN"];
+    {PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.asn_), _Internal::kHasBitsOffset + 14, 15,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }}, {{
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::IdentityPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::LabelPredicate>()},
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::TagPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::IdentityPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::IdentityPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::ConnectivityTypePredicate>()},
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::NetworkBoundaryPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::IpPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::AsnPredicate>()},
   }}, {{
   }},
 };
@@ -2206,6 +2569,7 @@ PROTOBUF_NOINLINE void SubjectPredicates::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  _impl_.device_tags_.Clear();
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x000000ffu) {
     if (cached_has_bits & 0x00000001u) {
@@ -2241,18 +2605,34 @@ PROTOBUF_NOINLINE void SubjectPredicates::Clear() {
       _impl_.interface_name_->Clear();
     }
   }
-  if (cached_has_bits & 0x00000700u) {
+  if (cached_has_bits & 0x00007f00u) {
     if (cached_has_bits & 0x00000100u) {
       ABSL_DCHECK(_impl_.interface_description_ != nullptr);
       _impl_.interface_description_->Clear();
     }
     if (cached_has_bits & 0x00000200u) {
+      ABSL_DCHECK(_impl_.interface_connectivity_type_ != nullptr);
+      _impl_.interface_connectivity_type_->Clear();
+    }
+    if (cached_has_bits & 0x00000400u) {
+      ABSL_DCHECK(_impl_.interface_network_boundary_ != nullptr);
+      _impl_.interface_network_boundary_->Clear();
+    }
+    if (cached_has_bits & 0x00000800u) {
+      ABSL_DCHECK(_impl_.interface_provider_ != nullptr);
+      _impl_.interface_provider_->Clear();
+    }
+    if (cached_has_bits & 0x00001000u) {
       ABSL_DCHECK(_impl_.ip_address_ != nullptr);
       _impl_.ip_address_->Clear();
     }
-    if (cached_has_bits & 0x00000400u) {
+    if (cached_has_bits & 0x00002000u) {
       ABSL_DCHECK(_impl_.mac_address_ != nullptr);
       _impl_.mac_address_->Clear();
+    }
+    if (cached_has_bits & 0x00004000u) {
+      ABSL_DCHECK(_impl_.asn_ != nullptr);
+      _impl_.asn_->Clear();
     }
   }
   _impl_._has_bits_.Clear();
@@ -2294,6 +2674,17 @@ PROTOBUF_NOINLINE void SubjectPredicates::Clear() {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
                 3, *this_._impl_.device_labels_, this_._impl_.device_labels_->GetCachedSize(), target,
                 stream);
+          }
+
+          // repeated .kentik.alerting.context.v202602.TagPredicate device_tags = 4 [json_name = "deviceTags", (.kentik.core.v202303.display_name) = "Device Tags"];
+          for (unsigned i = 0, n = static_cast<unsigned>(
+                                   this_._internal_device_tags_size());
+               i < n; i++) {
+            const auto& repfield = this_._internal_device_tags().Get(i);
+            target =
+                ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                    4, repfield, repfield.GetCachedSize(),
+                    target, stream);
           }
 
           // optional .kentik.alerting.context.v202602.IdentityPredicate site_id = 10 [json_name = "siteId", (.kentik.core.v202303.display_name) = "Site"];
@@ -2338,17 +2729,45 @@ PROTOBUF_NOINLINE void SubjectPredicates::Clear() {
                 stream);
           }
 
-          // optional .kentik.alerting.context.v202602.IpPredicate ip_address = 40 [json_name = "ipAddress", (.kentik.core.v202303.display_name) = "IP Address"];
+          // optional .kentik.alerting.context.v202602.ConnectivityTypePredicate interface_connectivity_type = 24 [json_name = "interfaceConnectivityType", (.kentik.core.v202303.display_name) = "Interface Connectivity Type"];
           if (cached_has_bits & 0x00000200u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                24, *this_._impl_.interface_connectivity_type_, this_._impl_.interface_connectivity_type_->GetCachedSize(), target,
+                stream);
+          }
+
+          // optional .kentik.alerting.context.v202602.NetworkBoundaryPredicate interface_network_boundary = 25 [json_name = "interfaceNetworkBoundary", (.kentik.core.v202303.display_name) = "Interface Network Boundary"];
+          if (cached_has_bits & 0x00000400u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                25, *this_._impl_.interface_network_boundary_, this_._impl_.interface_network_boundary_->GetCachedSize(), target,
+                stream);
+          }
+
+          // optional .kentik.alerting.context.v202602.StringPredicate interface_provider = 26 [json_name = "interfaceProvider", (.kentik.core.v202303.display_name) = "Interface Provider"];
+          if (cached_has_bits & 0x00000800u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                26, *this_._impl_.interface_provider_, this_._impl_.interface_provider_->GetCachedSize(), target,
+                stream);
+          }
+
+          // optional .kentik.alerting.context.v202602.IpPredicate ip_address = 40 [json_name = "ipAddress", (.kentik.core.v202303.display_name) = "IP Address"];
+          if (cached_has_bits & 0x00001000u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
                 40, *this_._impl_.ip_address_, this_._impl_.ip_address_->GetCachedSize(), target,
                 stream);
           }
 
           // optional .kentik.alerting.context.v202602.StringPredicate mac_address = 41 [json_name = "macAddress", (.kentik.core.v202303.display_name) = "MAC Address"];
-          if (cached_has_bits & 0x00000400u) {
+          if (cached_has_bits & 0x00002000u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
                 41, *this_._impl_.mac_address_, this_._impl_.mac_address_->GetCachedSize(), target,
+                stream);
+          }
+
+          // optional .kentik.alerting.context.v202602.AsnPredicate asn = 42 [json_name = "asn", (.kentik.core.v202303.display_name) = "ASN"];
+          if (cached_has_bits & 0x00004000u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                42, *this_._impl_.asn_, this_._impl_.asn_->GetCachedSize(), target,
                 stream);
           }
 
@@ -2376,6 +2795,15 @@ PROTOBUF_NOINLINE void SubjectPredicates::Clear() {
           (void)cached_has_bits;
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // repeated .kentik.alerting.context.v202602.TagPredicate device_tags = 4 [json_name = "deviceTags", (.kentik.core.v202303.display_name) = "Device Tags"];
+            {
+              total_size += 1UL * this_._internal_device_tags_size();
+              for (const auto& msg : this_._internal_device_tags()) {
+                total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+              }
+            }
+          }
           cached_has_bits = this_._impl_._has_bits_[0];
           if (cached_has_bits & 0x000000ffu) {
             // optional .kentik.alerting.context.v202602.IdentityPredicate device_id = 1 [json_name = "deviceId", (.kentik.core.v202303.display_name) = "Device"];
@@ -2419,21 +2847,41 @@ PROTOBUF_NOINLINE void SubjectPredicates::Clear() {
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.interface_name_);
             }
           }
-          if (cached_has_bits & 0x00000700u) {
+          if (cached_has_bits & 0x00007f00u) {
             // optional .kentik.alerting.context.v202602.StringPredicate interface_description = 23 [json_name = "interfaceDescription", (.kentik.core.v202303.display_name) = "Interface Description"];
             if (cached_has_bits & 0x00000100u) {
               total_size += 2 +
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.interface_description_);
             }
-            // optional .kentik.alerting.context.v202602.IpPredicate ip_address = 40 [json_name = "ipAddress", (.kentik.core.v202303.display_name) = "IP Address"];
+            // optional .kentik.alerting.context.v202602.ConnectivityTypePredicate interface_connectivity_type = 24 [json_name = "interfaceConnectivityType", (.kentik.core.v202303.display_name) = "Interface Connectivity Type"];
             if (cached_has_bits & 0x00000200u) {
+              total_size += 2 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.interface_connectivity_type_);
+            }
+            // optional .kentik.alerting.context.v202602.NetworkBoundaryPredicate interface_network_boundary = 25 [json_name = "interfaceNetworkBoundary", (.kentik.core.v202303.display_name) = "Interface Network Boundary"];
+            if (cached_has_bits & 0x00000400u) {
+              total_size += 2 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.interface_network_boundary_);
+            }
+            // optional .kentik.alerting.context.v202602.StringPredicate interface_provider = 26 [json_name = "interfaceProvider", (.kentik.core.v202303.display_name) = "Interface Provider"];
+            if (cached_has_bits & 0x00000800u) {
+              total_size += 2 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.interface_provider_);
+            }
+            // optional .kentik.alerting.context.v202602.IpPredicate ip_address = 40 [json_name = "ipAddress", (.kentik.core.v202303.display_name) = "IP Address"];
+            if (cached_has_bits & 0x00001000u) {
               total_size += 2 +
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.ip_address_);
             }
             // optional .kentik.alerting.context.v202602.StringPredicate mac_address = 41 [json_name = "macAddress", (.kentik.core.v202303.display_name) = "MAC Address"];
-            if (cached_has_bits & 0x00000400u) {
+            if (cached_has_bits & 0x00002000u) {
               total_size += 2 +
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.mac_address_);
+            }
+            // optional .kentik.alerting.context.v202602.AsnPredicate asn = 42 [json_name = "asn", (.kentik.core.v202303.display_name) = "ASN"];
+            if (cached_has_bits & 0x00004000u) {
+              total_size += 2 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.asn_);
             }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -2449,6 +2897,8 @@ void SubjectPredicates::MergeImpl(::google::protobuf::MessageLite& to_msg, const
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  _this->_internal_mutable_device_tags()->MergeFrom(
+      from._internal_device_tags());
   cached_has_bits = from._impl_._has_bits_[0];
   if (cached_has_bits & 0x000000ffu) {
     if (cached_has_bits & 0x00000001u) {
@@ -2524,7 +2974,7 @@ void SubjectPredicates::MergeImpl(::google::protobuf::MessageLite& to_msg, const
       }
     }
   }
-  if (cached_has_bits & 0x00000700u) {
+  if (cached_has_bits & 0x00007f00u) {
     if (cached_has_bits & 0x00000100u) {
       ABSL_DCHECK(from._impl_.interface_description_ != nullptr);
       if (_this->_impl_.interface_description_ == nullptr) {
@@ -2535,6 +2985,33 @@ void SubjectPredicates::MergeImpl(::google::protobuf::MessageLite& to_msg, const
       }
     }
     if (cached_has_bits & 0x00000200u) {
+      ABSL_DCHECK(from._impl_.interface_connectivity_type_ != nullptr);
+      if (_this->_impl_.interface_connectivity_type_ == nullptr) {
+        _this->_impl_.interface_connectivity_type_ =
+            ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::ConnectivityTypePredicate>(arena, *from._impl_.interface_connectivity_type_);
+      } else {
+        _this->_impl_.interface_connectivity_type_->MergeFrom(*from._impl_.interface_connectivity_type_);
+      }
+    }
+    if (cached_has_bits & 0x00000400u) {
+      ABSL_DCHECK(from._impl_.interface_network_boundary_ != nullptr);
+      if (_this->_impl_.interface_network_boundary_ == nullptr) {
+        _this->_impl_.interface_network_boundary_ =
+            ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::NetworkBoundaryPredicate>(arena, *from._impl_.interface_network_boundary_);
+      } else {
+        _this->_impl_.interface_network_boundary_->MergeFrom(*from._impl_.interface_network_boundary_);
+      }
+    }
+    if (cached_has_bits & 0x00000800u) {
+      ABSL_DCHECK(from._impl_.interface_provider_ != nullptr);
+      if (_this->_impl_.interface_provider_ == nullptr) {
+        _this->_impl_.interface_provider_ =
+            ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(arena, *from._impl_.interface_provider_);
+      } else {
+        _this->_impl_.interface_provider_->MergeFrom(*from._impl_.interface_provider_);
+      }
+    }
+    if (cached_has_bits & 0x00001000u) {
       ABSL_DCHECK(from._impl_.ip_address_ != nullptr);
       if (_this->_impl_.ip_address_ == nullptr) {
         _this->_impl_.ip_address_ =
@@ -2543,13 +3020,22 @@ void SubjectPredicates::MergeImpl(::google::protobuf::MessageLite& to_msg, const
         _this->_impl_.ip_address_->MergeFrom(*from._impl_.ip_address_);
       }
     }
-    if (cached_has_bits & 0x00000400u) {
+    if (cached_has_bits & 0x00002000u) {
       ABSL_DCHECK(from._impl_.mac_address_ != nullptr);
       if (_this->_impl_.mac_address_ == nullptr) {
         _this->_impl_.mac_address_ =
             ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(arena, *from._impl_.mac_address_);
       } else {
         _this->_impl_.mac_address_->MergeFrom(*from._impl_.mac_address_);
+      }
+    }
+    if (cached_has_bits & 0x00004000u) {
+      ABSL_DCHECK(from._impl_.asn_ != nullptr);
+      if (_this->_impl_.asn_ == nullptr) {
+        _this->_impl_.asn_ =
+            ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::AsnPredicate>(arena, *from._impl_.asn_);
+      } else {
+        _this->_impl_.asn_->MergeFrom(*from._impl_.asn_);
       }
     }
   }
@@ -2569,9 +3055,10 @@ void SubjectPredicates::InternalSwap(SubjectPredicates* PROTOBUF_RESTRICT other)
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.device_tags_.InternalSwap(&other->_impl_.device_tags_);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.mac_address_)
-      + sizeof(SubjectPredicates::_impl_.mac_address_)
+      PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.asn_)
+      + sizeof(SubjectPredicates::_impl_.asn_)
       - PROTOBUF_FIELD_OFFSET(SubjectPredicates, _impl_.device_id_)>(
           reinterpret_cast<char*>(&_impl_.device_id_),
           reinterpret_cast<char*>(&other->_impl_.device_id_));
@@ -4598,6 +5085,7 @@ TagPredicate::TagPredicate(
   _impl_.value_ = (cached_has_bits & 0x00000002u) ? ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::StringPredicate>(
                               arena, *from._impl_.value_)
                         : nullptr;
+  _impl_.not__ = from._impl_.not__;
 
   // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.TagPredicate)
 }
@@ -4611,9 +5099,9 @@ inline void TagPredicate::SharedCtor(::_pb::Arena* arena) {
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, key_),
            0,
-           offsetof(Impl_, value_) -
+           offsetof(Impl_, not__) -
                offsetof(Impl_, key_) +
-               sizeof(Impl_::value_));
+               sizeof(Impl_::not__));
 }
 TagPredicate::~TagPredicate() {
   // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.TagPredicate)
@@ -4664,15 +5152,15 @@ const ::google::protobuf::internal::ClassData* TagPredicate::GetClassData() cons
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<1, 2, 2, 0, 2> TagPredicate::_table_ = {
+const ::_pbi::TcParseTable<2, 3, 2, 0, 2> TagPredicate::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_._has_bits_),
     0, // no _extensions_
-    2, 8,  // max_field_number, fast_idx_mask
+    3, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967292,  // skipmap
+    4294967288,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    2,  // num_field_entries
+    3,  // num_field_entries
     2,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -4682,12 +5170,16 @@ const ::_pbi::TcParseTable<1, 2, 2, 0, 2> TagPredicate::_table_ = {
     ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::TagPredicate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .kentik.alerting.context.v202602.StringPredicate value = 2 [json_name = "value", (.kentik.core.v202303.display_name) = "Value"];
-    {::_pbi::TcParser::FastMtS1,
-     {18, 1, 1, PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.value_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // .kentik.alerting.context.v202602.StringPredicate key = 1 [json_name = "key", (.kentik.core.v202303.display_name) = "Key"];
     {::_pbi::TcParser::FastMtS1,
      {10, 0, 0, PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.key_)}},
+    // .kentik.alerting.context.v202602.StringPredicate value = 2 [json_name = "value", (.kentik.core.v202303.display_name) = "Value"];
+    {::_pbi::TcParser::FastMtS1,
+     {18, 1, 1, PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.value_)}},
+    // bool not = 3 [json_name = "not"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(TagPredicate, _impl_.not__), 63>(),
+     {24, 63, 0, PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.not__)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -4697,6 +5189,9 @@ const ::_pbi::TcParseTable<1, 2, 2, 0, 2> TagPredicate::_table_ = {
     // .kentik.alerting.context.v202602.StringPredicate value = 2 [json_name = "value", (.kentik.core.v202303.display_name) = "Value"];
     {PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.value_), _Internal::kHasBitsOffset + 1, 1,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // bool not = 3 [json_name = "not"];
+    {PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.not__), -1, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kBool)},
   }}, {{
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::StringPredicate>()},
@@ -4722,6 +5217,7 @@ PROTOBUF_NOINLINE void TagPredicate::Clear() {
       _impl_.value_->Clear();
     }
   }
+  _impl_.not__ = false;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -4754,6 +5250,13 @@ PROTOBUF_NOINLINE void TagPredicate::Clear() {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
                 2, *this_._impl_.value_, this_._impl_.value_->GetCachedSize(), target,
                 stream);
+          }
+
+          // bool not = 3 [json_name = "not"];
+          if (this_._internal_not_() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteBoolToArray(
+                3, this_._internal_not_(), target);
           }
 
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -4793,6 +5296,12 @@ PROTOBUF_NOINLINE void TagPredicate::Clear() {
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.value_);
             }
           }
+           {
+            // bool not = 3 [json_name = "not"];
+            if (this_._internal_not_() != 0) {
+              total_size += 2;
+            }
+          }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
                                                      &this_._impl_._cached_size_);
         }
@@ -4827,6 +5336,9 @@ void TagPredicate::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::go
       }
     }
   }
+  if (from._internal_not_() != 0) {
+    _this->_impl_.not__ = from._impl_.not__;
+  }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -4844,14 +5356,1785 @@ void TagPredicate::InternalSwap(TagPredicate* PROTOBUF_RESTRICT other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.value_)
-      + sizeof(TagPredicate::_impl_.value_)
+      PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.not__)
+      + sizeof(TagPredicate::_impl_.not__)
       - PROTOBUF_FIELD_OFFSET(TagPredicate, _impl_.key_)>(
           reinterpret_cast<char*>(&_impl_.key_),
           reinterpret_cast<char*>(&other->_impl_.key_));
 }
 
 ::google::protobuf::Metadata TagPredicate::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class ConnectivityTypePredicate_ConnectivityTypeList::_Internal {
+ public:
+};
+
+ConnectivityTypePredicate_ConnectivityTypeList::ConnectivityTypePredicate_ConnectivityTypeList(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+}
+inline PROTOBUF_NDEBUG_INLINE ConnectivityTypePredicate_ConnectivityTypeList::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList& from_msg)
+      : values_{visibility, arena, from.values_},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+ConnectivityTypePredicate_ConnectivityTypeList::ConnectivityTypePredicate_ConnectivityTypeList(
+    ::google::protobuf::Arena* arena,
+    const ConnectivityTypePredicate_ConnectivityTypeList& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  ConnectivityTypePredicate_ConnectivityTypeList* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+}
+inline PROTOBUF_NDEBUG_INLINE ConnectivityTypePredicate_ConnectivityTypeList::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : values_{visibility, arena},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+inline void ConnectivityTypePredicate_ConnectivityTypeList::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+ConnectivityTypePredicate_ConnectivityTypeList::~ConnectivityTypePredicate_ConnectivityTypeList() {
+  // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+  SharedDtor(*this);
+}
+inline void ConnectivityTypePredicate_ConnectivityTypeList::SharedDtor(MessageLite& self) {
+  ConnectivityTypePredicate_ConnectivityTypeList& this_ = static_cast<ConnectivityTypePredicate_ConnectivityTypeList&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* ConnectivityTypePredicate_ConnectivityTypeList::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) ConnectivityTypePredicate_ConnectivityTypeList(arena);
+}
+constexpr auto ConnectivityTypePredicate_ConnectivityTypeList::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate_ConnectivityTypeList, _impl_.values_) +
+          decltype(ConnectivityTypePredicate_ConnectivityTypeList::_impl_.values_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(ConnectivityTypePredicate_ConnectivityTypeList), alignof(ConnectivityTypePredicate_ConnectivityTypeList), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&ConnectivityTypePredicate_ConnectivityTypeList::PlacementNew_,
+                                 sizeof(ConnectivityTypePredicate_ConnectivityTypeList),
+                                 alignof(ConnectivityTypePredicate_ConnectivityTypeList));
+  }
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull ConnectivityTypePredicate_ConnectivityTypeList::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_ConnectivityTypePredicate_ConnectivityTypeList_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &ConnectivityTypePredicate_ConnectivityTypeList::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<ConnectivityTypePredicate_ConnectivityTypeList>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &ConnectivityTypePredicate_ConnectivityTypeList::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<ConnectivityTypePredicate_ConnectivityTypeList>(), &ConnectivityTypePredicate_ConnectivityTypeList::ByteSizeLong,
+            &ConnectivityTypePredicate_ConnectivityTypeList::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate_ConnectivityTypeList, _impl_._cached_size_),
+        false,
+    },
+    &ConnectivityTypePredicate_ConnectivityTypeList::kDescriptorMethods,
+    &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* ConnectivityTypePredicate_ConnectivityTypeList::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 0, 0, 2> ConnectivityTypePredicate_ConnectivityTypeList::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // repeated .kentik.interface.v202108alpha1.ConnectivityType values = 1 [json_name = "values"];
+    {::_pbi::TcParser::FastV32P1,
+     {10, 63, 0, PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate_ConnectivityTypeList, _impl_.values_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated .kentik.interface.v202108alpha1.ConnectivityType values = 1 [json_name = "values"];
+    {PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate_ConnectivityTypeList, _impl_.values_), 0, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kPackedOpenEnum)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void ConnectivityTypePredicate_ConnectivityTypeList::Clear() {
+// @@protoc_insertion_point(message_clear_start:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.values_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* ConnectivityTypePredicate_ConnectivityTypeList::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const ConnectivityTypePredicate_ConnectivityTypeList& this_ = static_cast<const ConnectivityTypePredicate_ConnectivityTypeList&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* ConnectivityTypePredicate_ConnectivityTypeList::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const ConnectivityTypePredicate_ConnectivityTypeList& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // repeated .kentik.interface.v202108alpha1.ConnectivityType values = 1 [json_name = "values"];
+          {
+            std::size_t byte_size =
+                                              this_._impl_._values_cached_byte_size_.Get();
+            if (byte_size > 0) {
+              target = stream->WriteEnumPacked(
+                  1, this_._internal_values(), byte_size, target);
+            }
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t ConnectivityTypePredicate_ConnectivityTypeList::ByteSizeLong(const MessageLite& base) {
+          const ConnectivityTypePredicate_ConnectivityTypeList& this_ = static_cast<const ConnectivityTypePredicate_ConnectivityTypeList&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t ConnectivityTypePredicate_ConnectivityTypeList::ByteSizeLong() const {
+          const ConnectivityTypePredicate_ConnectivityTypeList& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // repeated .kentik.interface.v202108alpha1.ConnectivityType values = 1 [json_name = "values"];
+            {
+              total_size += ::_pbi::WireFormatLite::EnumSizeWithPackedTagSize(
+                  this_._internal_values(), 1, this_._impl_._values_cached_byte_size_);
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void ConnectivityTypePredicate_ConnectivityTypeList::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<ConnectivityTypePredicate_ConnectivityTypeList*>(&to_msg);
+  auto& from = static_cast<const ConnectivityTypePredicate_ConnectivityTypeList&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_internal_mutable_values()->MergeFrom(from._internal_values());
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ConnectivityTypePredicate_ConnectivityTypeList::CopyFrom(const ConnectivityTypePredicate_ConnectivityTypeList& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void ConnectivityTypePredicate_ConnectivityTypeList::InternalSwap(ConnectivityTypePredicate_ConnectivityTypeList* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.values_.InternalSwap(&other->_impl_.values_);
+}
+
+::google::protobuf::Metadata ConnectivityTypePredicate_ConnectivityTypeList::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class ConnectivityTypePredicate::_Internal {
+ public:
+  static constexpr ::int32_t kOneofCaseOffset =
+      PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::ConnectivityTypePredicate, _impl_._oneof_case_);
+};
+
+void ConnectivityTypePredicate::set_allocated_in(::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList* in) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  clear_operator();
+  if (in) {
+    ::google::protobuf::Arena* submessage_arena = in->GetArena();
+    if (message_arena != submessage_arena) {
+      in = ::google::protobuf::internal::GetOwnedMessage(message_arena, in, submessage_arena);
+    }
+    set_has_in();
+    _impl_.operator_.in_ = in;
+  }
+  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.context.v202602.ConnectivityTypePredicate.in)
+}
+ConnectivityTypePredicate::ConnectivityTypePredicate(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+}
+inline PROTOBUF_NDEBUG_INLINE ConnectivityTypePredicate::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::kentik::alerting::context::v202602::ConnectivityTypePredicate& from_msg)
+      : operator_{},
+        _cached_size_{0},
+        _oneof_case_{from._oneof_case_[0]} {}
+
+ConnectivityTypePredicate::ConnectivityTypePredicate(
+    ::google::protobuf::Arena* arena,
+    const ConnectivityTypePredicate& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  ConnectivityTypePredicate* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.not__ = from._impl_.not__;
+  switch (operator_case()) {
+    case OPERATOR_NOT_SET:
+      break;
+      case kEquals:
+        _impl_.operator_.equals_ = from._impl_.operator_.equals_;
+        break;
+      case kIn:
+        _impl_.operator_.in_ = ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList>(arena, *from._impl_.operator_.in_);
+        break;
+  }
+
+  // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+}
+inline PROTOBUF_NDEBUG_INLINE ConnectivityTypePredicate::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : operator_{},
+        _cached_size_{0},
+        _oneof_case_{} {}
+
+inline void ConnectivityTypePredicate::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.not__ = {};
+}
+ConnectivityTypePredicate::~ConnectivityTypePredicate() {
+  // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+  SharedDtor(*this);
+}
+inline void ConnectivityTypePredicate::SharedDtor(MessageLite& self) {
+  ConnectivityTypePredicate& this_ = static_cast<ConnectivityTypePredicate&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  if (this_.has_operator()) {
+    this_.clear_operator();
+  }
+  this_._impl_.~Impl_();
+}
+
+void ConnectivityTypePredicate::clear_operator() {
+// @@protoc_insertion_point(one_of_clear_start:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  switch (operator_case()) {
+    case kEquals: {
+      // No need to clear
+      break;
+    }
+    case kIn: {
+      if (GetArena() == nullptr) {
+        delete _impl_.operator_.in_;
+      } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+        ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.operator_.in_);
+      }
+      break;
+    }
+    case OPERATOR_NOT_SET: {
+      break;
+    }
+  }
+  _impl_._oneof_case_[0] = OPERATOR_NOT_SET;
+}
+
+
+inline void* ConnectivityTypePredicate::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) ConnectivityTypePredicate(arena);
+}
+constexpr auto ConnectivityTypePredicate::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(ConnectivityTypePredicate),
+                                            alignof(ConnectivityTypePredicate));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull ConnectivityTypePredicate::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_ConnectivityTypePredicate_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &ConnectivityTypePredicate::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<ConnectivityTypePredicate>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &ConnectivityTypePredicate::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<ConnectivityTypePredicate>(), &ConnectivityTypePredicate::ByteSizeLong,
+            &ConnectivityTypePredicate::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate, _impl_._cached_size_),
+        false,
+    },
+    &ConnectivityTypePredicate::kDescriptorMethods,
+    &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* ConnectivityTypePredicate::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 3, 1, 0, 2> ConnectivityTypePredicate::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    3, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::ConnectivityTypePredicate>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // bool not = 1 [json_name = "not"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(ConnectivityTypePredicate, _impl_.not__), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate, _impl_.not__)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // bool not = 1 [json_name = "not"];
+    {PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate, _impl_.not__), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kBool)},
+    // .kentik.interface.v202108alpha1.ConnectivityType equals = 2 [json_name = "equals", (.kentik.core.v202303.display_name) = "Equals"];
+    {PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate, _impl_.operator_.equals_), _Internal::kOneofCaseOffset + 0, 0,
+    (0 | ::_fl::kFcOneof | ::_fl::kOpenEnum)},
+    // .kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList in = 3 [json_name = "in", (.kentik.core.v202303.display_name) = "In"];
+    {PROTOBUF_FIELD_OFFSET(ConnectivityTypePredicate, _impl_.operator_.in_), _Internal::kOneofCaseOffset + 0, 0,
+    (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+  }}, {{
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList>()},
+  }}, {{
+  }},
+};
+
+PROTOBUF_NOINLINE void ConnectivityTypePredicate::Clear() {
+// @@protoc_insertion_point(message_clear_start:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.not__ = false;
+  clear_operator();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* ConnectivityTypePredicate::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const ConnectivityTypePredicate& this_ = static_cast<const ConnectivityTypePredicate&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* ConnectivityTypePredicate::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const ConnectivityTypePredicate& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // bool not = 1 [json_name = "not"];
+          if (this_._internal_not_() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteBoolToArray(
+                1, this_._internal_not_(), target);
+          }
+
+          switch (this_.operator_case()) {
+            case kEquals: {
+              target = stream->EnsureSpace(target);
+              target = ::_pbi::WireFormatLite::WriteEnumToArray(
+                  2, this_._internal_equals(), target);
+              break;
+            }
+            case kIn: {
+              target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                  3, *this_._impl_.operator_.in_, this_._impl_.operator_.in_->GetCachedSize(), target,
+                  stream);
+              break;
+            }
+            default:
+              break;
+          }
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t ConnectivityTypePredicate::ByteSizeLong(const MessageLite& base) {
+          const ConnectivityTypePredicate& this_ = static_cast<const ConnectivityTypePredicate&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t ConnectivityTypePredicate::ByteSizeLong() const {
+          const ConnectivityTypePredicate& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+           {
+            // bool not = 1 [json_name = "not"];
+            if (this_._internal_not_() != 0) {
+              total_size += 2;
+            }
+          }
+          switch (this_.operator_case()) {
+            // .kentik.interface.v202108alpha1.ConnectivityType equals = 2 [json_name = "equals", (.kentik.core.v202303.display_name) = "Equals"];
+            case kEquals: {
+              total_size += 1 +
+                            ::_pbi::WireFormatLite::EnumSize(this_._internal_equals());
+              break;
+            }
+            // .kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList in = 3 [json_name = "in", (.kentik.core.v202303.display_name) = "In"];
+            case kIn: {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.operator_.in_);
+              break;
+            }
+            case OPERATOR_NOT_SET: {
+              break;
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void ConnectivityTypePredicate::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<ConnectivityTypePredicate*>(&to_msg);
+  auto& from = static_cast<const ConnectivityTypePredicate&>(from_msg);
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_not_() != 0) {
+    _this->_impl_.not__ = from._impl_.not__;
+  }
+  if (const uint32_t oneof_from_case = from._impl_._oneof_case_[0]) {
+    const uint32_t oneof_to_case = _this->_impl_._oneof_case_[0];
+    const bool oneof_needs_init = oneof_to_case != oneof_from_case;
+    if (oneof_needs_init) {
+      if (oneof_to_case != 0) {
+        _this->clear_operator();
+      }
+      _this->_impl_._oneof_case_[0] = oneof_from_case;
+    }
+
+    switch (oneof_from_case) {
+      case kEquals: {
+        _this->_impl_.operator_.equals_ = from._impl_.operator_.equals_;
+        break;
+      }
+      case kIn: {
+        if (oneof_needs_init) {
+          _this->_impl_.operator_.in_ =
+              ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::ConnectivityTypePredicate_ConnectivityTypeList>(arena, *from._impl_.operator_.in_);
+        } else {
+          _this->_impl_.operator_.in_->MergeFrom(from._internal_in());
+        }
+        break;
+      }
+      case OPERATOR_NOT_SET:
+        break;
+    }
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ConnectivityTypePredicate::CopyFrom(const ConnectivityTypePredicate& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kentik.alerting.context.v202602.ConnectivityTypePredicate)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void ConnectivityTypePredicate::InternalSwap(ConnectivityTypePredicate* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+        swap(_impl_.not__, other->_impl_.not__);
+  swap(_impl_.operator_, other->_impl_.operator_);
+  swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
+}
+
+::google::protobuf::Metadata ConnectivityTypePredicate::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class NetworkBoundaryPredicate_NetworkBoundaryList::_Internal {
+ public:
+};
+
+NetworkBoundaryPredicate_NetworkBoundaryList::NetworkBoundaryPredicate_NetworkBoundaryList(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+}
+inline PROTOBUF_NDEBUG_INLINE NetworkBoundaryPredicate_NetworkBoundaryList::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList& from_msg)
+      : values_{visibility, arena, from.values_},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+NetworkBoundaryPredicate_NetworkBoundaryList::NetworkBoundaryPredicate_NetworkBoundaryList(
+    ::google::protobuf::Arena* arena,
+    const NetworkBoundaryPredicate_NetworkBoundaryList& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  NetworkBoundaryPredicate_NetworkBoundaryList* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+}
+inline PROTOBUF_NDEBUG_INLINE NetworkBoundaryPredicate_NetworkBoundaryList::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : values_{visibility, arena},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+inline void NetworkBoundaryPredicate_NetworkBoundaryList::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+NetworkBoundaryPredicate_NetworkBoundaryList::~NetworkBoundaryPredicate_NetworkBoundaryList() {
+  // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+  SharedDtor(*this);
+}
+inline void NetworkBoundaryPredicate_NetworkBoundaryList::SharedDtor(MessageLite& self) {
+  NetworkBoundaryPredicate_NetworkBoundaryList& this_ = static_cast<NetworkBoundaryPredicate_NetworkBoundaryList&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* NetworkBoundaryPredicate_NetworkBoundaryList::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) NetworkBoundaryPredicate_NetworkBoundaryList(arena);
+}
+constexpr auto NetworkBoundaryPredicate_NetworkBoundaryList::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate_NetworkBoundaryList, _impl_.values_) +
+          decltype(NetworkBoundaryPredicate_NetworkBoundaryList::_impl_.values_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(NetworkBoundaryPredicate_NetworkBoundaryList), alignof(NetworkBoundaryPredicate_NetworkBoundaryList), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&NetworkBoundaryPredicate_NetworkBoundaryList::PlacementNew_,
+                                 sizeof(NetworkBoundaryPredicate_NetworkBoundaryList),
+                                 alignof(NetworkBoundaryPredicate_NetworkBoundaryList));
+  }
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull NetworkBoundaryPredicate_NetworkBoundaryList::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_NetworkBoundaryPredicate_NetworkBoundaryList_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &NetworkBoundaryPredicate_NetworkBoundaryList::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<NetworkBoundaryPredicate_NetworkBoundaryList>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &NetworkBoundaryPredicate_NetworkBoundaryList::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<NetworkBoundaryPredicate_NetworkBoundaryList>(), &NetworkBoundaryPredicate_NetworkBoundaryList::ByteSizeLong,
+            &NetworkBoundaryPredicate_NetworkBoundaryList::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate_NetworkBoundaryList, _impl_._cached_size_),
+        false,
+    },
+    &NetworkBoundaryPredicate_NetworkBoundaryList::kDescriptorMethods,
+    &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* NetworkBoundaryPredicate_NetworkBoundaryList::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 0, 0, 2> NetworkBoundaryPredicate_NetworkBoundaryList::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // repeated .kentik.interface.v202108alpha1.NetworkBoundary values = 1 [json_name = "values"];
+    {::_pbi::TcParser::FastV32P1,
+     {10, 63, 0, PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate_NetworkBoundaryList, _impl_.values_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated .kentik.interface.v202108alpha1.NetworkBoundary values = 1 [json_name = "values"];
+    {PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate_NetworkBoundaryList, _impl_.values_), 0, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kPackedOpenEnum)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void NetworkBoundaryPredicate_NetworkBoundaryList::Clear() {
+// @@protoc_insertion_point(message_clear_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.values_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* NetworkBoundaryPredicate_NetworkBoundaryList::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const NetworkBoundaryPredicate_NetworkBoundaryList& this_ = static_cast<const NetworkBoundaryPredicate_NetworkBoundaryList&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* NetworkBoundaryPredicate_NetworkBoundaryList::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const NetworkBoundaryPredicate_NetworkBoundaryList& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // repeated .kentik.interface.v202108alpha1.NetworkBoundary values = 1 [json_name = "values"];
+          {
+            std::size_t byte_size =
+                                              this_._impl_._values_cached_byte_size_.Get();
+            if (byte_size > 0) {
+              target = stream->WriteEnumPacked(
+                  1, this_._internal_values(), byte_size, target);
+            }
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t NetworkBoundaryPredicate_NetworkBoundaryList::ByteSizeLong(const MessageLite& base) {
+          const NetworkBoundaryPredicate_NetworkBoundaryList& this_ = static_cast<const NetworkBoundaryPredicate_NetworkBoundaryList&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t NetworkBoundaryPredicate_NetworkBoundaryList::ByteSizeLong() const {
+          const NetworkBoundaryPredicate_NetworkBoundaryList& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // repeated .kentik.interface.v202108alpha1.NetworkBoundary values = 1 [json_name = "values"];
+            {
+              total_size += ::_pbi::WireFormatLite::EnumSizeWithPackedTagSize(
+                  this_._internal_values(), 1, this_._impl_._values_cached_byte_size_);
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void NetworkBoundaryPredicate_NetworkBoundaryList::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<NetworkBoundaryPredicate_NetworkBoundaryList*>(&to_msg);
+  auto& from = static_cast<const NetworkBoundaryPredicate_NetworkBoundaryList&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_internal_mutable_values()->MergeFrom(from._internal_values());
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void NetworkBoundaryPredicate_NetworkBoundaryList::CopyFrom(const NetworkBoundaryPredicate_NetworkBoundaryList& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void NetworkBoundaryPredicate_NetworkBoundaryList::InternalSwap(NetworkBoundaryPredicate_NetworkBoundaryList* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.values_.InternalSwap(&other->_impl_.values_);
+}
+
+::google::protobuf::Metadata NetworkBoundaryPredicate_NetworkBoundaryList::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class NetworkBoundaryPredicate::_Internal {
+ public:
+  static constexpr ::int32_t kOneofCaseOffset =
+      PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::NetworkBoundaryPredicate, _impl_._oneof_case_);
+};
+
+void NetworkBoundaryPredicate::set_allocated_in(::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList* in) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  clear_operator();
+  if (in) {
+    ::google::protobuf::Arena* submessage_arena = in->GetArena();
+    if (message_arena != submessage_arena) {
+      in = ::google::protobuf::internal::GetOwnedMessage(message_arena, in, submessage_arena);
+    }
+    set_has_in();
+    _impl_.operator_.in_ = in;
+  }
+  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.context.v202602.NetworkBoundaryPredicate.in)
+}
+NetworkBoundaryPredicate::NetworkBoundaryPredicate(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+}
+inline PROTOBUF_NDEBUG_INLINE NetworkBoundaryPredicate::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::kentik::alerting::context::v202602::NetworkBoundaryPredicate& from_msg)
+      : operator_{},
+        _cached_size_{0},
+        _oneof_case_{from._oneof_case_[0]} {}
+
+NetworkBoundaryPredicate::NetworkBoundaryPredicate(
+    ::google::protobuf::Arena* arena,
+    const NetworkBoundaryPredicate& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  NetworkBoundaryPredicate* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.not__ = from._impl_.not__;
+  switch (operator_case()) {
+    case OPERATOR_NOT_SET:
+      break;
+      case kEquals:
+        _impl_.operator_.equals_ = from._impl_.operator_.equals_;
+        break;
+      case kIn:
+        _impl_.operator_.in_ = ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList>(arena, *from._impl_.operator_.in_);
+        break;
+  }
+
+  // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+}
+inline PROTOBUF_NDEBUG_INLINE NetworkBoundaryPredicate::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : operator_{},
+        _cached_size_{0},
+        _oneof_case_{} {}
+
+inline void NetworkBoundaryPredicate::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.not__ = {};
+}
+NetworkBoundaryPredicate::~NetworkBoundaryPredicate() {
+  // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+  SharedDtor(*this);
+}
+inline void NetworkBoundaryPredicate::SharedDtor(MessageLite& self) {
+  NetworkBoundaryPredicate& this_ = static_cast<NetworkBoundaryPredicate&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  if (this_.has_operator()) {
+    this_.clear_operator();
+  }
+  this_._impl_.~Impl_();
+}
+
+void NetworkBoundaryPredicate::clear_operator() {
+// @@protoc_insertion_point(one_of_clear_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  switch (operator_case()) {
+    case kEquals: {
+      // No need to clear
+      break;
+    }
+    case kIn: {
+      if (GetArena() == nullptr) {
+        delete _impl_.operator_.in_;
+      } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+        ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.operator_.in_);
+      }
+      break;
+    }
+    case OPERATOR_NOT_SET: {
+      break;
+    }
+  }
+  _impl_._oneof_case_[0] = OPERATOR_NOT_SET;
+}
+
+
+inline void* NetworkBoundaryPredicate::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) NetworkBoundaryPredicate(arena);
+}
+constexpr auto NetworkBoundaryPredicate::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(NetworkBoundaryPredicate),
+                                            alignof(NetworkBoundaryPredicate));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull NetworkBoundaryPredicate::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_NetworkBoundaryPredicate_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &NetworkBoundaryPredicate::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<NetworkBoundaryPredicate>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &NetworkBoundaryPredicate::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<NetworkBoundaryPredicate>(), &NetworkBoundaryPredicate::ByteSizeLong,
+            &NetworkBoundaryPredicate::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate, _impl_._cached_size_),
+        false,
+    },
+    &NetworkBoundaryPredicate::kDescriptorMethods,
+    &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* NetworkBoundaryPredicate::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 3, 1, 0, 2> NetworkBoundaryPredicate::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    3, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::NetworkBoundaryPredicate>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // bool not = 1 [json_name = "not"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(NetworkBoundaryPredicate, _impl_.not__), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate, _impl_.not__)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // bool not = 1 [json_name = "not"];
+    {PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate, _impl_.not__), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kBool)},
+    // .kentik.interface.v202108alpha1.NetworkBoundary equals = 2 [json_name = "equals", (.kentik.core.v202303.display_name) = "Equals"];
+    {PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate, _impl_.operator_.equals_), _Internal::kOneofCaseOffset + 0, 0,
+    (0 | ::_fl::kFcOneof | ::_fl::kOpenEnum)},
+    // .kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList in = 3 [json_name = "in", (.kentik.core.v202303.display_name) = "In"];
+    {PROTOBUF_FIELD_OFFSET(NetworkBoundaryPredicate, _impl_.operator_.in_), _Internal::kOneofCaseOffset + 0, 0,
+    (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+  }}, {{
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList>()},
+  }}, {{
+  }},
+};
+
+PROTOBUF_NOINLINE void NetworkBoundaryPredicate::Clear() {
+// @@protoc_insertion_point(message_clear_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.not__ = false;
+  clear_operator();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* NetworkBoundaryPredicate::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const NetworkBoundaryPredicate& this_ = static_cast<const NetworkBoundaryPredicate&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* NetworkBoundaryPredicate::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const NetworkBoundaryPredicate& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // bool not = 1 [json_name = "not"];
+          if (this_._internal_not_() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteBoolToArray(
+                1, this_._internal_not_(), target);
+          }
+
+          switch (this_.operator_case()) {
+            case kEquals: {
+              target = stream->EnsureSpace(target);
+              target = ::_pbi::WireFormatLite::WriteEnumToArray(
+                  2, this_._internal_equals(), target);
+              break;
+            }
+            case kIn: {
+              target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                  3, *this_._impl_.operator_.in_, this_._impl_.operator_.in_->GetCachedSize(), target,
+                  stream);
+              break;
+            }
+            default:
+              break;
+          }
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t NetworkBoundaryPredicate::ByteSizeLong(const MessageLite& base) {
+          const NetworkBoundaryPredicate& this_ = static_cast<const NetworkBoundaryPredicate&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t NetworkBoundaryPredicate::ByteSizeLong() const {
+          const NetworkBoundaryPredicate& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+           {
+            // bool not = 1 [json_name = "not"];
+            if (this_._internal_not_() != 0) {
+              total_size += 2;
+            }
+          }
+          switch (this_.operator_case()) {
+            // .kentik.interface.v202108alpha1.NetworkBoundary equals = 2 [json_name = "equals", (.kentik.core.v202303.display_name) = "Equals"];
+            case kEquals: {
+              total_size += 1 +
+                            ::_pbi::WireFormatLite::EnumSize(this_._internal_equals());
+              break;
+            }
+            // .kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList in = 3 [json_name = "in", (.kentik.core.v202303.display_name) = "In"];
+            case kIn: {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.operator_.in_);
+              break;
+            }
+            case OPERATOR_NOT_SET: {
+              break;
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void NetworkBoundaryPredicate::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<NetworkBoundaryPredicate*>(&to_msg);
+  auto& from = static_cast<const NetworkBoundaryPredicate&>(from_msg);
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_not_() != 0) {
+    _this->_impl_.not__ = from._impl_.not__;
+  }
+  if (const uint32_t oneof_from_case = from._impl_._oneof_case_[0]) {
+    const uint32_t oneof_to_case = _this->_impl_._oneof_case_[0];
+    const bool oneof_needs_init = oneof_to_case != oneof_from_case;
+    if (oneof_needs_init) {
+      if (oneof_to_case != 0) {
+        _this->clear_operator();
+      }
+      _this->_impl_._oneof_case_[0] = oneof_from_case;
+    }
+
+    switch (oneof_from_case) {
+      case kEquals: {
+        _this->_impl_.operator_.equals_ = from._impl_.operator_.equals_;
+        break;
+      }
+      case kIn: {
+        if (oneof_needs_init) {
+          _this->_impl_.operator_.in_ =
+              ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::NetworkBoundaryPredicate_NetworkBoundaryList>(arena, *from._impl_.operator_.in_);
+        } else {
+          _this->_impl_.operator_.in_->MergeFrom(from._internal_in());
+        }
+        break;
+      }
+      case OPERATOR_NOT_SET:
+        break;
+    }
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void NetworkBoundaryPredicate::CopyFrom(const NetworkBoundaryPredicate& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kentik.alerting.context.v202602.NetworkBoundaryPredicate)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void NetworkBoundaryPredicate::InternalSwap(NetworkBoundaryPredicate* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+        swap(_impl_.not__, other->_impl_.not__);
+  swap(_impl_.operator_, other->_impl_.operator_);
+  swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
+}
+
+::google::protobuf::Metadata NetworkBoundaryPredicate::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class AsnPredicate_AsnList::_Internal {
+ public:
+};
+
+AsnPredicate_AsnList::AsnPredicate_AsnList(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+}
+inline PROTOBUF_NDEBUG_INLINE AsnPredicate_AsnList::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::kentik::alerting::context::v202602::AsnPredicate_AsnList& from_msg)
+      : values_{visibility, arena, from.values_},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+AsnPredicate_AsnList::AsnPredicate_AsnList(
+    ::google::protobuf::Arena* arena,
+    const AsnPredicate_AsnList& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  AsnPredicate_AsnList* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+}
+inline PROTOBUF_NDEBUG_INLINE AsnPredicate_AsnList::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : values_{visibility, arena},
+        _values_cached_byte_size_{0},
+        _cached_size_{0} {}
+
+inline void AsnPredicate_AsnList::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+AsnPredicate_AsnList::~AsnPredicate_AsnList() {
+  // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+  SharedDtor(*this);
+}
+inline void AsnPredicate_AsnList::SharedDtor(MessageLite& self) {
+  AsnPredicate_AsnList& this_ = static_cast<AsnPredicate_AsnList&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* AsnPredicate_AsnList::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) AsnPredicate_AsnList(arena);
+}
+constexpr auto AsnPredicate_AsnList::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(AsnPredicate_AsnList, _impl_.values_) +
+          decltype(AsnPredicate_AsnList::_impl_.values_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(AsnPredicate_AsnList), alignof(AsnPredicate_AsnList), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&AsnPredicate_AsnList::PlacementNew_,
+                                 sizeof(AsnPredicate_AsnList),
+                                 alignof(AsnPredicate_AsnList));
+  }
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull AsnPredicate_AsnList::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_AsnPredicate_AsnList_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &AsnPredicate_AsnList::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<AsnPredicate_AsnList>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &AsnPredicate_AsnList::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<AsnPredicate_AsnList>(), &AsnPredicate_AsnList::ByteSizeLong,
+            &AsnPredicate_AsnList::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(AsnPredicate_AsnList, _impl_._cached_size_),
+        false,
+    },
+    &AsnPredicate_AsnList::kDescriptorMethods,
+    &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* AsnPredicate_AsnList::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 0, 0, 2> AsnPredicate_AsnList::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::AsnPredicate_AsnList>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // repeated uint32 values = 1 [json_name = "values"];
+    {::_pbi::TcParser::FastV32P1,
+     {10, 63, 0, PROTOBUF_FIELD_OFFSET(AsnPredicate_AsnList, _impl_.values_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated uint32 values = 1 [json_name = "values"];
+    {PROTOBUF_FIELD_OFFSET(AsnPredicate_AsnList, _impl_.values_), 0, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kPackedUInt32)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void AsnPredicate_AsnList::Clear() {
+// @@protoc_insertion_point(message_clear_start:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.values_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* AsnPredicate_AsnList::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const AsnPredicate_AsnList& this_ = static_cast<const AsnPredicate_AsnList&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* AsnPredicate_AsnList::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const AsnPredicate_AsnList& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // repeated uint32 values = 1 [json_name = "values"];
+          {
+            int byte_size = this_._impl_._values_cached_byte_size_.Get();
+            if (byte_size > 0) {
+              target = stream->WriteUInt32Packed(
+                  1, this_._internal_values(), byte_size, target);
+            }
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t AsnPredicate_AsnList::ByteSizeLong(const MessageLite& base) {
+          const AsnPredicate_AsnList& this_ = static_cast<const AsnPredicate_AsnList&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t AsnPredicate_AsnList::ByteSizeLong() const {
+          const AsnPredicate_AsnList& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // repeated uint32 values = 1 [json_name = "values"];
+            {
+              total_size +=
+                  ::_pbi::WireFormatLite::UInt32SizeWithPackedTagSize(
+                      this_._internal_values(), 1,
+                      this_._impl_._values_cached_byte_size_);
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void AsnPredicate_AsnList::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<AsnPredicate_AsnList*>(&to_msg);
+  auto& from = static_cast<const AsnPredicate_AsnList&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_internal_mutable_values()->MergeFrom(from._internal_values());
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void AsnPredicate_AsnList::CopyFrom(const AsnPredicate_AsnList& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kentik.alerting.context.v202602.AsnPredicate.AsnList)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void AsnPredicate_AsnList::InternalSwap(AsnPredicate_AsnList* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.values_.InternalSwap(&other->_impl_.values_);
+}
+
+::google::protobuf::Metadata AsnPredicate_AsnList::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class AsnPredicate::_Internal {
+ public:
+  static constexpr ::int32_t kOneofCaseOffset =
+      PROTOBUF_FIELD_OFFSET(::kentik::alerting::context::v202602::AsnPredicate, _impl_._oneof_case_);
+};
+
+void AsnPredicate::set_allocated_in(::kentik::alerting::context::v202602::AsnPredicate_AsnList* in) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  clear_operator();
+  if (in) {
+    ::google::protobuf::Arena* submessage_arena = in->GetArena();
+    if (message_arena != submessage_arena) {
+      in = ::google::protobuf::internal::GetOwnedMessage(message_arena, in, submessage_arena);
+    }
+    set_has_in();
+    _impl_.operator_.in_ = in;
+  }
+  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.context.v202602.AsnPredicate.in)
+}
+AsnPredicate::AsnPredicate(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:kentik.alerting.context.v202602.AsnPredicate)
+}
+inline PROTOBUF_NDEBUG_INLINE AsnPredicate::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::kentik::alerting::context::v202602::AsnPredicate& from_msg)
+      : operator_{},
+        _cached_size_{0},
+        _oneof_case_{from._oneof_case_[0]} {}
+
+AsnPredicate::AsnPredicate(
+    ::google::protobuf::Arena* arena,
+    const AsnPredicate& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  AsnPredicate* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.not__ = from._impl_.not__;
+  switch (operator_case()) {
+    case OPERATOR_NOT_SET:
+      break;
+      case kEquals:
+        _impl_.operator_.equals_ = from._impl_.operator_.equals_;
+        break;
+      case kIn:
+        _impl_.operator_.in_ = ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::AsnPredicate_AsnList>(arena, *from._impl_.operator_.in_);
+        break;
+  }
+
+  // @@protoc_insertion_point(copy_constructor:kentik.alerting.context.v202602.AsnPredicate)
+}
+inline PROTOBUF_NDEBUG_INLINE AsnPredicate::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : operator_{},
+        _cached_size_{0},
+        _oneof_case_{} {}
+
+inline void AsnPredicate::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.not__ = {};
+}
+AsnPredicate::~AsnPredicate() {
+  // @@protoc_insertion_point(destructor:kentik.alerting.context.v202602.AsnPredicate)
+  SharedDtor(*this);
+}
+inline void AsnPredicate::SharedDtor(MessageLite& self) {
+  AsnPredicate& this_ = static_cast<AsnPredicate&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  if (this_.has_operator()) {
+    this_.clear_operator();
+  }
+  this_._impl_.~Impl_();
+}
+
+void AsnPredicate::clear_operator() {
+// @@protoc_insertion_point(one_of_clear_start:kentik.alerting.context.v202602.AsnPredicate)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  switch (operator_case()) {
+    case kEquals: {
+      // No need to clear
+      break;
+    }
+    case kIn: {
+      if (GetArena() == nullptr) {
+        delete _impl_.operator_.in_;
+      } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+        ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.operator_.in_);
+      }
+      break;
+    }
+    case OPERATOR_NOT_SET: {
+      break;
+    }
+  }
+  _impl_._oneof_case_[0] = OPERATOR_NOT_SET;
+}
+
+
+inline void* AsnPredicate::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) AsnPredicate(arena);
+}
+constexpr auto AsnPredicate::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(AsnPredicate),
+                                            alignof(AsnPredicate));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull AsnPredicate::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_AsnPredicate_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &AsnPredicate::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<AsnPredicate>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &AsnPredicate::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<AsnPredicate>(), &AsnPredicate::ByteSizeLong,
+            &AsnPredicate::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(AsnPredicate, _impl_._cached_size_),
+        false,
+    },
+    &AsnPredicate::kDescriptorMethods,
+    &descriptor_table_kentik_2falerting_2fcontext_2fv202602_2ffilter_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* AsnPredicate::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 3, 1, 0, 2> AsnPredicate::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    3, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::AsnPredicate>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // bool not = 1 [json_name = "not"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(AsnPredicate, _impl_.not__), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(AsnPredicate, _impl_.not__)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // bool not = 1 [json_name = "not"];
+    {PROTOBUF_FIELD_OFFSET(AsnPredicate, _impl_.not__), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kBool)},
+    // uint32 equals = 2 [json_name = "equals", (.kentik.core.v202303.display_name) = "Equals"];
+    {PROTOBUF_FIELD_OFFSET(AsnPredicate, _impl_.operator_.equals_), _Internal::kOneofCaseOffset + 0, 0,
+    (0 | ::_fl::kFcOneof | ::_fl::kUInt32)},
+    // .kentik.alerting.context.v202602.AsnPredicate.AsnList in = 3 [json_name = "in", (.kentik.core.v202303.display_name) = "In"];
+    {PROTOBUF_FIELD_OFFSET(AsnPredicate, _impl_.operator_.in_), _Internal::kOneofCaseOffset + 0, 0,
+    (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+  }}, {{
+    {::_pbi::TcParser::GetTable<::kentik::alerting::context::v202602::AsnPredicate_AsnList>()},
+  }}, {{
+  }},
+};
+
+PROTOBUF_NOINLINE void AsnPredicate::Clear() {
+// @@protoc_insertion_point(message_clear_start:kentik.alerting.context.v202602.AsnPredicate)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.not__ = false;
+  clear_operator();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* AsnPredicate::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const AsnPredicate& this_ = static_cast<const AsnPredicate&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* AsnPredicate::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const AsnPredicate& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:kentik.alerting.context.v202602.AsnPredicate)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // bool not = 1 [json_name = "not"];
+          if (this_._internal_not_() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteBoolToArray(
+                1, this_._internal_not_(), target);
+          }
+
+          switch (this_.operator_case()) {
+            case kEquals: {
+              target = stream->EnsureSpace(target);
+              target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                  2, this_._internal_equals(), target);
+              break;
+            }
+            case kIn: {
+              target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                  3, *this_._impl_.operator_.in_, this_._impl_.operator_.in_->GetCachedSize(), target,
+                  stream);
+              break;
+            }
+            default:
+              break;
+          }
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:kentik.alerting.context.v202602.AsnPredicate)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t AsnPredicate::ByteSizeLong(const MessageLite& base) {
+          const AsnPredicate& this_ = static_cast<const AsnPredicate&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t AsnPredicate::ByteSizeLong() const {
+          const AsnPredicate& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:kentik.alerting.context.v202602.AsnPredicate)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+           {
+            // bool not = 1 [json_name = "not"];
+            if (this_._internal_not_() != 0) {
+              total_size += 2;
+            }
+          }
+          switch (this_.operator_case()) {
+            // uint32 equals = 2 [json_name = "equals", (.kentik.core.v202303.display_name) = "Equals"];
+            case kEquals: {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_equals());
+              break;
+            }
+            // .kentik.alerting.context.v202602.AsnPredicate.AsnList in = 3 [json_name = "in", (.kentik.core.v202303.display_name) = "In"];
+            case kIn: {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.operator_.in_);
+              break;
+            }
+            case OPERATOR_NOT_SET: {
+              break;
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void AsnPredicate::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<AsnPredicate*>(&to_msg);
+  auto& from = static_cast<const AsnPredicate&>(from_msg);
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:kentik.alerting.context.v202602.AsnPredicate)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_not_() != 0) {
+    _this->_impl_.not__ = from._impl_.not__;
+  }
+  if (const uint32_t oneof_from_case = from._impl_._oneof_case_[0]) {
+    const uint32_t oneof_to_case = _this->_impl_._oneof_case_[0];
+    const bool oneof_needs_init = oneof_to_case != oneof_from_case;
+    if (oneof_needs_init) {
+      if (oneof_to_case != 0) {
+        _this->clear_operator();
+      }
+      _this->_impl_._oneof_case_[0] = oneof_from_case;
+    }
+
+    switch (oneof_from_case) {
+      case kEquals: {
+        _this->_impl_.operator_.equals_ = from._impl_.operator_.equals_;
+        break;
+      }
+      case kIn: {
+        if (oneof_needs_init) {
+          _this->_impl_.operator_.in_ =
+              ::google::protobuf::Message::CopyConstruct<::kentik::alerting::context::v202602::AsnPredicate_AsnList>(arena, *from._impl_.operator_.in_);
+        } else {
+          _this->_impl_.operator_.in_->MergeFrom(from._internal_in());
+        }
+        break;
+      }
+      case OPERATOR_NOT_SET:
+        break;
+    }
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void AsnPredicate::CopyFrom(const AsnPredicate& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kentik.alerting.context.v202602.AsnPredicate)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void AsnPredicate::InternalSwap(AsnPredicate* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+        swap(_impl_.not__, other->_impl_.not__);
+  swap(_impl_.operator_, other->_impl_.operator_);
+  swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
+}
+
+::google::protobuf::Metadata AsnPredicate::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================

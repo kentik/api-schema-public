@@ -391,6 +391,159 @@ void   kentik__alerting__context__v202602__tag_predicate__free_unpacked
   assert(message->base.descriptor == &kentik__alerting__context__v202602__tag_predicate__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
+void   kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__init
+                     (Kentik__Alerting__Context__V202602__ConnectivityTypePredicate__ConnectivityTypeList         *message)
+{
+  static const Kentik__Alerting__Context__V202602__ConnectivityTypePredicate__ConnectivityTypeList init_value = KENTIK__ALERTING__CONTEXT__V202602__CONNECTIVITY_TYPE_PREDICATE__CONNECTIVITY_TYPE_LIST__INIT;
+  *message = init_value;
+}
+void   kentik__alerting__context__v202602__connectivity_type_predicate__init
+                     (Kentik__Alerting__Context__V202602__ConnectivityTypePredicate         *message)
+{
+  static const Kentik__Alerting__Context__V202602__ConnectivityTypePredicate init_value = KENTIK__ALERTING__CONTEXT__V202602__CONNECTIVITY_TYPE_PREDICATE__INIT;
+  *message = init_value;
+}
+size_t kentik__alerting__context__v202602__connectivity_type_predicate__get_packed_size
+                     (const Kentik__Alerting__Context__V202602__ConnectivityTypePredicate *message)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__connectivity_type_predicate__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t kentik__alerting__context__v202602__connectivity_type_predicate__pack
+                     (const Kentik__Alerting__Context__V202602__ConnectivityTypePredicate *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__connectivity_type_predicate__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t kentik__alerting__context__v202602__connectivity_type_predicate__pack_to_buffer
+                     (const Kentik__Alerting__Context__V202602__ConnectivityTypePredicate *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__connectivity_type_predicate__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+Kentik__Alerting__Context__V202602__ConnectivityTypePredicate *
+       kentik__alerting__context__v202602__connectivity_type_predicate__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (Kentik__Alerting__Context__V202602__ConnectivityTypePredicate *)
+     protobuf_c_message_unpack (&kentik__alerting__context__v202602__connectivity_type_predicate__descriptor,
+                                allocator, len, data);
+}
+void   kentik__alerting__context__v202602__connectivity_type_predicate__free_unpacked
+                     (Kentik__Alerting__Context__V202602__ConnectivityTypePredicate *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__connectivity_type_predicate__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+void   kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__init
+                     (Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate__NetworkBoundaryList         *message)
+{
+  static const Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate__NetworkBoundaryList init_value = KENTIK__ALERTING__CONTEXT__V202602__NETWORK_BOUNDARY_PREDICATE__NETWORK_BOUNDARY_LIST__INIT;
+  *message = init_value;
+}
+void   kentik__alerting__context__v202602__network_boundary_predicate__init
+                     (Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate         *message)
+{
+  static const Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate init_value = KENTIK__ALERTING__CONTEXT__V202602__NETWORK_BOUNDARY_PREDICATE__INIT;
+  *message = init_value;
+}
+size_t kentik__alerting__context__v202602__network_boundary_predicate__get_packed_size
+                     (const Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate *message)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__network_boundary_predicate__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t kentik__alerting__context__v202602__network_boundary_predicate__pack
+                     (const Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__network_boundary_predicate__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t kentik__alerting__context__v202602__network_boundary_predicate__pack_to_buffer
+                     (const Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__network_boundary_predicate__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate *
+       kentik__alerting__context__v202602__network_boundary_predicate__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate *)
+     protobuf_c_message_unpack (&kentik__alerting__context__v202602__network_boundary_predicate__descriptor,
+                                allocator, len, data);
+}
+void   kentik__alerting__context__v202602__network_boundary_predicate__free_unpacked
+                     (Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__network_boundary_predicate__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+void   kentik__alerting__context__v202602__asn_predicate__asn_list__init
+                     (Kentik__Alerting__Context__V202602__AsnPredicate__AsnList         *message)
+{
+  static const Kentik__Alerting__Context__V202602__AsnPredicate__AsnList init_value = KENTIK__ALERTING__CONTEXT__V202602__ASN_PREDICATE__ASN_LIST__INIT;
+  *message = init_value;
+}
+void   kentik__alerting__context__v202602__asn_predicate__init
+                     (Kentik__Alerting__Context__V202602__AsnPredicate         *message)
+{
+  static const Kentik__Alerting__Context__V202602__AsnPredicate init_value = KENTIK__ALERTING__CONTEXT__V202602__ASN_PREDICATE__INIT;
+  *message = init_value;
+}
+size_t kentik__alerting__context__v202602__asn_predicate__get_packed_size
+                     (const Kentik__Alerting__Context__V202602__AsnPredicate *message)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__asn_predicate__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t kentik__alerting__context__v202602__asn_predicate__pack
+                     (const Kentik__Alerting__Context__V202602__AsnPredicate *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__asn_predicate__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t kentik__alerting__context__v202602__asn_predicate__pack_to_buffer
+                     (const Kentik__Alerting__Context__V202602__AsnPredicate *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__asn_predicate__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+Kentik__Alerting__Context__V202602__AsnPredicate *
+       kentik__alerting__context__v202602__asn_predicate__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (Kentik__Alerting__Context__V202602__AsnPredicate *)
+     protobuf_c_message_unpack (&kentik__alerting__context__v202602__asn_predicate__descriptor,
+                                allocator, len, data);
+}
+void   kentik__alerting__context__v202602__asn_predicate__free_unpacked
+                     (Kentik__Alerting__Context__V202602__AsnPredicate *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &kentik__alerting__context__v202602__asn_predicate__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
 void   kentik__alerting__context__v202602__ip_predicate__string_list__init
                      (Kentik__Alerting__Context__V202602__IpPredicate__StringList         *message)
 {
@@ -646,7 +799,7 @@ const ProtobufCMessageDescriptor kentik__alerting__context__v202602__producer_pr
   (ProtobufCMessageInit) kentik__alerting__context__v202602__producer_predicates__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__subject_predicates__field_descriptors[11] =
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__subject_predicates__field_descriptors[16] =
 {
   {
     "device_id",
@@ -682,6 +835,18 @@ static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__subjec
     &kentik__alerting__context__v202602__label_predicate__descriptor,
     NULL,
     PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "device_tags",
+    4,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, n_device_tags),
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, device_tags),
+    &kentik__alerting__context__v202602__tag_predicate__descriptor,
+    NULL,
+    0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -757,6 +922,42 @@ static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__subjec
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
+    "interface_connectivity_type",
+    24,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, _interface_connectivity_type_case),
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, interface_connectivity_type),
+    &kentik__alerting__context__v202602__connectivity_type_predicate__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "interface_network_boundary",
+    25,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, _interface_network_boundary_case),
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, interface_network_boundary),
+    &kentik__alerting__context__v202602__network_boundary_predicate__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "interface_provider",
+    26,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, _interface_provider_case),
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, interface_provider),
+    &kentik__alerting__context__v202602__string_predicate__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
     "ip_address",
     40,
     PROTOBUF_C_LABEL_NONE,
@@ -780,27 +981,44 @@ static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__subjec
     PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "asn",
+    42,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, _asn_case),
+    offsetof(Kentik__Alerting__Context__V202602__SubjectPredicates, asn),
+    &kentik__alerting__context__v202602__asn_predicate__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__alerting__context__v202602__subject_predicates__field_indices_by_name[] = {
+  15,   /* field[15] = asn */
   0,   /* field[0] = device_id */
   2,   /* field[2] = device_labels */
   1,   /* field[1] = device_name */
-  8,   /* field[8] = interface_description */
-  5,   /* field[5] = interface_id */
-  6,   /* field[6] = interface_index */
-  7,   /* field[7] = interface_name */
-  9,   /* field[9] = ip_address */
-  10,   /* field[10] = mac_address */
-  3,   /* field[3] = site_id */
-  4,   /* field[4] = site_name */
+  3,   /* field[3] = device_tags */
+  10,   /* field[10] = interface_connectivity_type */
+  9,   /* field[9] = interface_description */
+  6,   /* field[6] = interface_id */
+  7,   /* field[7] = interface_index */
+  8,   /* field[8] = interface_name */
+  11,   /* field[11] = interface_network_boundary */
+  12,   /* field[12] = interface_provider */
+  13,   /* field[13] = ip_address */
+  14,   /* field[14] = mac_address */
+  4,   /* field[4] = site_id */
+  5,   /* field[5] = site_name */
 };
 static const ProtobufCIntRange kentik__alerting__context__v202602__subject_predicates__number_ranges[4 + 1] =
 {
   { 1, 0 },
-  { 10, 3 },
-  { 20, 5 },
-  { 40, 9 },
-  { 0, 11 }
+  { 10, 4 },
+  { 20, 6 },
+  { 40, 13 },
+  { 0, 16 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__context__v202602__subject_predicates__descriptor =
 {
@@ -810,7 +1028,7 @@ const ProtobufCMessageDescriptor kentik__alerting__context__v202602__subject_pre
   "Kentik__Alerting__Context__V202602__SubjectPredicates",
   "kentik.alerting.context.v202602",
   sizeof(Kentik__Alerting__Context__V202602__SubjectPredicates),
-  11,
+  16,
   kentik__alerting__context__v202602__subject_predicates__field_descriptors,
   kentik__alerting__context__v202602__subject_predicates__field_indices_by_name,
   4,  kentik__alerting__context__v202602__subject_predicates__number_ranges,
@@ -1189,7 +1407,7 @@ const ProtobufCMessageDescriptor kentik__alerting__context__v202602__label_predi
   (ProtobufCMessageInit) kentik__alerting__context__v202602__label_predicate__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__tag_predicate__field_descriptors[2] =
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__tag_predicate__field_descriptors[3] =
 {
   {
     "key",
@@ -1215,15 +1433,28 @@ static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__tag_pr
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "not",
+    3,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_BOOL,
+    0,   /* quantifier_offset */
+    offsetof(Kentik__Alerting__Context__V202602__TagPredicate, not_),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__alerting__context__v202602__tag_predicate__field_indices_by_name[] = {
   0,   /* field[0] = key */
+  2,   /* field[2] = not */
   1,   /* field[1] = value */
 };
 static const ProtobufCIntRange kentik__alerting__context__v202602__tag_predicate__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 2 }
+  { 0, 3 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__context__v202602__tag_predicate__descriptor =
 {
@@ -1233,11 +1464,317 @@ const ProtobufCMessageDescriptor kentik__alerting__context__v202602__tag_predica
   "Kentik__Alerting__Context__V202602__TagPredicate",
   "kentik.alerting.context.v202602",
   sizeof(Kentik__Alerting__Context__V202602__TagPredicate),
-  2,
+  3,
   kentik__alerting__context__v202602__tag_predicate__field_descriptors,
   kentik__alerting__context__v202602__tag_predicate__field_indices_by_name,
   1,  kentik__alerting__context__v202602__tag_predicate__number_ranges,
   (ProtobufCMessageInit) kentik__alerting__context__v202602__tag_predicate__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__field_descriptors[1] =
+{
+  {
+    "values",
+    1,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate__ConnectivityTypeList, n_values),
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate__ConnectivityTypeList, values),
+    &kentik__interface__v202108alpha1__connectivity_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__field_indices_by_name[] = {
+  0,   /* field[0] = values */
+};
+static const ProtobufCIntRange kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 1 }
+};
+const ProtobufCMessageDescriptor kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "kentik.alerting.context.v202602.ConnectivityTypePredicate.ConnectivityTypeList",
+  "ConnectivityTypeList",
+  "Kentik__Alerting__Context__V202602__ConnectivityTypePredicate__ConnectivityTypeList",
+  "kentik.alerting.context.v202602",
+  sizeof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate__ConnectivityTypeList),
+  1,
+  kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__field_descriptors,
+  kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__field_indices_by_name,
+  1,  kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__number_ranges,
+  (ProtobufCMessageInit) kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__connectivity_type_predicate__field_descriptors[3] =
+{
+  {
+    "not",
+    1,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_BOOL,
+    0,   /* quantifier_offset */
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate, not_),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "equals",
+    2,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate, operator_case),
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate, equals),
+    &kentik__interface__v202108alpha1__connectivity_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "in",
+    3,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate, operator_case),
+    offsetof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate, in),
+    &kentik__alerting__context__v202602__connectivity_type_predicate__connectivity_type_list__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned kentik__alerting__context__v202602__connectivity_type_predicate__field_indices_by_name[] = {
+  1,   /* field[1] = equals */
+  2,   /* field[2] = in */
+  0,   /* field[0] = not */
+};
+static const ProtobufCIntRange kentik__alerting__context__v202602__connectivity_type_predicate__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 3 }
+};
+const ProtobufCMessageDescriptor kentik__alerting__context__v202602__connectivity_type_predicate__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "kentik.alerting.context.v202602.ConnectivityTypePredicate",
+  "ConnectivityTypePredicate",
+  "Kentik__Alerting__Context__V202602__ConnectivityTypePredicate",
+  "kentik.alerting.context.v202602",
+  sizeof(Kentik__Alerting__Context__V202602__ConnectivityTypePredicate),
+  3,
+  kentik__alerting__context__v202602__connectivity_type_predicate__field_descriptors,
+  kentik__alerting__context__v202602__connectivity_type_predicate__field_indices_by_name,
+  1,  kentik__alerting__context__v202602__connectivity_type_predicate__number_ranges,
+  (ProtobufCMessageInit) kentik__alerting__context__v202602__connectivity_type_predicate__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__field_descriptors[1] =
+{
+  {
+    "values",
+    1,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate__NetworkBoundaryList, n_values),
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate__NetworkBoundaryList, values),
+    &kentik__interface__v202108alpha1__network_boundary__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__field_indices_by_name[] = {
+  0,   /* field[0] = values */
+};
+static const ProtobufCIntRange kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 1 }
+};
+const ProtobufCMessageDescriptor kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "kentik.alerting.context.v202602.NetworkBoundaryPredicate.NetworkBoundaryList",
+  "NetworkBoundaryList",
+  "Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate__NetworkBoundaryList",
+  "kentik.alerting.context.v202602",
+  sizeof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate__NetworkBoundaryList),
+  1,
+  kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__field_descriptors,
+  kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__field_indices_by_name,
+  1,  kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__number_ranges,
+  (ProtobufCMessageInit) kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__network_boundary_predicate__field_descriptors[3] =
+{
+  {
+    "not",
+    1,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_BOOL,
+    0,   /* quantifier_offset */
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate, not_),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "equals",
+    2,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate, operator_case),
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate, equals),
+    &kentik__interface__v202108alpha1__network_boundary__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "in",
+    3,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate, operator_case),
+    offsetof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate, in),
+    &kentik__alerting__context__v202602__network_boundary_predicate__network_boundary_list__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned kentik__alerting__context__v202602__network_boundary_predicate__field_indices_by_name[] = {
+  1,   /* field[1] = equals */
+  2,   /* field[2] = in */
+  0,   /* field[0] = not */
+};
+static const ProtobufCIntRange kentik__alerting__context__v202602__network_boundary_predicate__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 3 }
+};
+const ProtobufCMessageDescriptor kentik__alerting__context__v202602__network_boundary_predicate__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "kentik.alerting.context.v202602.NetworkBoundaryPredicate",
+  "NetworkBoundaryPredicate",
+  "Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate",
+  "kentik.alerting.context.v202602",
+  sizeof(Kentik__Alerting__Context__V202602__NetworkBoundaryPredicate),
+  3,
+  kentik__alerting__context__v202602__network_boundary_predicate__field_descriptors,
+  kentik__alerting__context__v202602__network_boundary_predicate__field_indices_by_name,
+  1,  kentik__alerting__context__v202602__network_boundary_predicate__number_ranges,
+  (ProtobufCMessageInit) kentik__alerting__context__v202602__network_boundary_predicate__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__asn_predicate__asn_list__field_descriptors[1] =
+{
+  {
+    "values",
+    1,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate__AsnList, n_values),
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate__AsnList, values),
+    NULL,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned kentik__alerting__context__v202602__asn_predicate__asn_list__field_indices_by_name[] = {
+  0,   /* field[0] = values */
+};
+static const ProtobufCIntRange kentik__alerting__context__v202602__asn_predicate__asn_list__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 1 }
+};
+const ProtobufCMessageDescriptor kentik__alerting__context__v202602__asn_predicate__asn_list__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "kentik.alerting.context.v202602.AsnPredicate.AsnList",
+  "AsnList",
+  "Kentik__Alerting__Context__V202602__AsnPredicate__AsnList",
+  "kentik.alerting.context.v202602",
+  sizeof(Kentik__Alerting__Context__V202602__AsnPredicate__AsnList),
+  1,
+  kentik__alerting__context__v202602__asn_predicate__asn_list__field_descriptors,
+  kentik__alerting__context__v202602__asn_predicate__asn_list__field_indices_by_name,
+  1,  kentik__alerting__context__v202602__asn_predicate__asn_list__number_ranges,
+  (ProtobufCMessageInit) kentik__alerting__context__v202602__asn_predicate__asn_list__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__asn_predicate__field_descriptors[3] =
+{
+  {
+    "not",
+    1,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_BOOL,
+    0,   /* quantifier_offset */
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate, not_),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "equals",
+    2,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate, operator_case),
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate, equals),
+    NULL,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "in",
+    3,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate, operator_case),
+    offsetof(Kentik__Alerting__Context__V202602__AsnPredicate, in),
+    &kentik__alerting__context__v202602__asn_predicate__asn_list__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_ONEOF,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned kentik__alerting__context__v202602__asn_predicate__field_indices_by_name[] = {
+  1,   /* field[1] = equals */
+  2,   /* field[2] = in */
+  0,   /* field[0] = not */
+};
+static const ProtobufCIntRange kentik__alerting__context__v202602__asn_predicate__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 3 }
+};
+const ProtobufCMessageDescriptor kentik__alerting__context__v202602__asn_predicate__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "kentik.alerting.context.v202602.AsnPredicate",
+  "AsnPredicate",
+  "Kentik__Alerting__Context__V202602__AsnPredicate",
+  "kentik.alerting.context.v202602",
+  sizeof(Kentik__Alerting__Context__V202602__AsnPredicate),
+  3,
+  kentik__alerting__context__v202602__asn_predicate__field_descriptors,
+  kentik__alerting__context__v202602__asn_predicate__field_indices_by_name,
+  1,  kentik__alerting__context__v202602__asn_predicate__number_ranges,
+  (ProtobufCMessageInit) kentik__alerting__context__v202602__asn_predicate__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
 static const ProtobufCFieldDescriptor kentik__alerting__context__v202602__ip_predicate__string_list__field_descriptors[1] =
