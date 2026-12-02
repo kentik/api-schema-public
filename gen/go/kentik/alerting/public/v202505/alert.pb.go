@@ -527,6 +527,7 @@ type AlertFilters struct {
 	state                  protoimpl.MessageState        `protogen:"open.v1"`
 	Severities             []v202303.Severity            `protobuf:"varint,1,rep,packed,name=severities,proto3,enum=kentik.alerting.types.v202303.Severity" json:"severities,omitempty"`
 	AlertIds               []string                      `protobuf:"bytes,2,rep,name=alert_ids,json=alertIds,proto3" json:"alert_ids,omitempty"`
+	SourceTypes            []SourceType                  `protobuf:"varint,3,rep,packed,name=source_types,json=sourceTypes,proto3,enum=kentik.alerting.public.v202505.SourceType" json:"source_types,omitempty"`
 	Sources                []*Source                     `protobuf:"bytes,4,rep,name=sources,proto3" json:"sources,omitempty"`
 	Keys                   *v202303.MultiAttributeFilter `protobuf:"bytes,5,opt,name=keys,proto3" json:"keys,omitempty"`
 	States                 []AlertState                  `protobuf:"varint,6,rep,packed,name=states,proto3,enum=kentik.alerting.public.v202505.AlertState" json:"states,omitempty"`
@@ -583,6 +584,13 @@ func (x *AlertFilters) GetSeverities() []v202303.Severity {
 func (x *AlertFilters) GetAlertIds() []string {
 	if x != nil {
 		return x.AlertIds
+	}
+	return nil
+}
+
+func (x *AlertFilters) GetSourceTypes() []SourceType {
+	if x != nil {
+		return x.SourceTypes
 	}
 	return nil
 }
@@ -2488,12 +2496,13 @@ const file_kentik_alerting_public_v202505_alert_proto_rawDesc = "" +
 	"pagination\x18\x01 \x01(\v2/.kentik.alerting.types.v202506.PaginationConfigBs\x92Am20The pagination configuration for the alert list.:9{\"limit\": 100, \"offset\": 0, \"include_total_count\": false}\xe0A\x01R\n" +
 	"pagination\x12\xc1\x01\n" +
 	"\asorting\x18\x02 \x01(\v2,.kentik.alerting.types.v202506.SortingConfigBy\x92As2-The sorting configuration for the alert list.:B{\"fields\": [{\"by\": \"BY_START_TIME\", \"order\": \"ORDER_DESCENDING\"}]}\xe0A\x01R\asorting\x12\xc2\x01\n" +
-	"\afilters\x18\x03 \x01(\v2,.kentik.alerting.public.v202505.AlertFiltersBz\x92At2nThe filter criteria required to match alerts for listing. All provided filters are combined with AND operator.:\x02{}\xe0A\x01R\afilters\"\xb9\x0f\n" +
+	"\afilters\x18\x03 \x01(\v2,.kentik.alerting.public.v202505.AlertFiltersBz\x92At2nThe filter criteria required to match alerts for listing. All provided filters are combined with AND operator.:\x02{}\xe0A\x01R\afilters\"\xbd\x10\n" +
 	"\fAlertFilters\x12z\n" +
 	"\n" +
 	"severities\x18\x01 \x03(\x0e2'.kentik.alerting.types.v202303.SeverityB1\x92A+2%The severities of the alerts to list.:\x02[]\xe0A\x01R\n" +
 	"severities\x12G\n" +
-	"\talert_ids\x18\x02 \x03(\tB*\x92A$2\x1eThe IDs of the alerts to list.:\x02[]\xe0A\x01R\balertIds\x12x\n" +
+	"\talert_ids\x18\x02 \x03(\tB*\x92A$2\x1eThe IDs of the alerts to list.:\x02[]\xe0A\x01R\balertIds\x12\x87\x01\n" +
+	"\fsource_types\x18\x03 \x03(\x0e2*.kentik.alerting.public.v202505.SourceTypeB8\x92A22,The source types of the alerts to filter by.:\x02[]\xe0A\x01R\vsourceTypes\x12x\n" +
 	"\asources\x18\x04 \x03(\v2&.kentik.alerting.public.v202505.SourceB6\x92A02*The source policies of the alerts to list.:\x02[]\xe0A\x01R\asources\x12|\n" +
 	"\x04keys\x18\x05 \x01(\v23.kentik.alerting.types.v202303.MultiAttributeFilterB3\x92A-2'The keys filters of the alerts to list.:\x02{}\xe0A\x01R\x04keys\x12q\n" +
 	"\x06states\x18\x06 \x03(\x0e2*.kentik.alerting.public.v202505.AlertStateB-\x92A'2!The states of the alerts to list.:\x02[]\xe0A\x01R\x06states\x12\x8e\x01\n" +
@@ -2508,7 +2517,7 @@ const file_kentik_alerting_public_v202505_alert_proto_rawDesc = "" +
 	"\tactive_at\x18\f \x01(\v2(.kentik.alerting.types.v202303.TimeRangeBF\x92A@2:The time range of alert active time of the alerts to list.:\x02{}\xe0A\x01R\bactiveAt\x12p\n" +
 	"\x11acked_by_user_ids\x18\r \x03(\tBE\x92A?29The IDs of the users who acknowledged the alerts to list.:\x02[]\xe0A\x01R\x0eackedByUserIds\x12\xcd\x01\n" +
 	"\x18include_removed_policies\x18\x0e \x01(\bB\x92\x01\x92A\x8b\x012\x81\x01Whether to include removed policies in the response. If true, the response will include alerts from source that has been removed.:\x05false\xe0A\x01R\x16includeRemovedPolicies\x12\x9d\x01\n" +
-	"\x0econtext_search\x18\x0f \x03(\tBv\x92Ap2jThe context search terms (e.g. device name, interface name, site name, labels etc.) of the alerts to list.:\x02[]\xe0A\x01R\rcontextSearchJ\x04\b\x03\x10\x04\"\x81\x02\n" +
+	"\x0econtext_search\x18\x0f \x03(\tBv\x92Ap2jThe context search terms (e.g. device name, interface name, site name, labels etc.) of the alerts to list.:\x02[]\xe0A\x01R\rcontextSearch\"\x81\x02\n" +
 	"\x18AlertServiceListResponse\x12\x85\x01\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2-.kentik.alerting.types.v202506.PaginationInfoB6\x92A02.The pagination information for the alert list.\xe0A\x03R\n" +
@@ -2787,11 +2796,12 @@ var file_kentik_alerting_public_v202505_alert_proto_goTypes = []any{
 	(*timestamppb.Timestamp)(nil),                  // 48: google.protobuf.Timestamp
 	(*v202506.PaginationConfig)(nil),               // 49: kentik.alerting.types.v202506.PaginationConfig
 	(*v202506.SortingConfig)(nil),                  // 50: kentik.alerting.types.v202506.SortingConfig
-	(*Source)(nil),                                 // 51: kentik.alerting.public.v202505.Source
-	(*v202303.MultiAttributeFilter)(nil),           // 52: kentik.alerting.types.v202303.MultiAttributeFilter
-	(*v202303.TimeRange)(nil),                      // 53: kentik.alerting.types.v202303.TimeRange
-	(*v202506.PaginationInfo)(nil),                 // 54: kentik.alerting.types.v202506.PaginationInfo
-	(*NmsActivateOrClearConditions)(nil),           // 55: kentik.alerting.public.v202505.NmsActivateOrClearConditions
+	(SourceType)(0),                                // 51: kentik.alerting.public.v202505.SourceType
+	(*Source)(nil),                                 // 52: kentik.alerting.public.v202505.Source
+	(*v202303.MultiAttributeFilter)(nil),           // 53: kentik.alerting.types.v202303.MultiAttributeFilter
+	(*v202303.TimeRange)(nil),                      // 54: kentik.alerting.types.v202303.TimeRange
+	(*v202506.PaginationInfo)(nil),                 // 55: kentik.alerting.types.v202506.PaginationInfo
+	(*NmsActivateOrClearConditions)(nil),           // 56: kentik.alerting.public.v202505.NmsActivateOrClearConditions
 }
 var file_kentik_alerting_public_v202505_alert_proto_depIdxs = []int32{
 	20, // 0: kentik.alerting.public.v202505.AlertServiceGetResponse.alert:type_name -> kentik.alerting.public.v202505.Alert
@@ -2806,81 +2816,82 @@ var file_kentik_alerting_public_v202505_alert_proto_depIdxs = []int32{
 	50, // 9: kentik.alerting.public.v202505.AlertServiceListRequest.sorting:type_name -> kentik.alerting.types.v202506.SortingConfig
 	7,  // 10: kentik.alerting.public.v202505.AlertServiceListRequest.filters:type_name -> kentik.alerting.public.v202505.AlertFilters
 	47, // 11: kentik.alerting.public.v202505.AlertFilters.severities:type_name -> kentik.alerting.types.v202303.Severity
-	51, // 12: kentik.alerting.public.v202505.AlertFilters.sources:type_name -> kentik.alerting.public.v202505.Source
-	52, // 13: kentik.alerting.public.v202505.AlertFilters.keys:type_name -> kentik.alerting.types.v202303.MultiAttributeFilter
-	0,  // 14: kentik.alerting.public.v202505.AlertFilters.states:type_name -> kentik.alerting.public.v202505.AlertState
-	53, // 15: kentik.alerting.public.v202505.AlertFilters.started_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	53, // 16: kentik.alerting.public.v202505.AlertFilters.ended_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	47, // 17: kentik.alerting.public.v202505.AlertFilters.highest_severities:type_name -> kentik.alerting.types.v202303.Severity
-	47, // 18: kentik.alerting.public.v202505.AlertFilters.recent_severities:type_name -> kentik.alerting.types.v202303.Severity
-	1,  // 19: kentik.alerting.public.v202505.AlertFilters.ack_states:type_name -> kentik.alerting.public.v202505.AlertAcknowledgement
-	53, // 20: kentik.alerting.public.v202505.AlertFilters.active_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	54, // 21: kentik.alerting.public.v202505.AlertServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
-	20, // 22: kentik.alerting.public.v202505.AlertServiceListResponse.alerts:type_name -> kentik.alerting.public.v202505.Alert
-	20, // 23: kentik.alerting.public.v202505.AlertServiceAckResponse.alert:type_name -> kentik.alerting.public.v202505.Alert
-	20, // 24: kentik.alerting.public.v202505.AlertServiceUnAckResponse.alert:type_name -> kentik.alerting.public.v202505.Alert
-	15, // 25: kentik.alerting.public.v202505.ExternalContext.servicenow:type_name -> kentik.alerting.public.v202505.ServiceNowContext
-	16, // 26: kentik.alerting.public.v202505.ExternalContext.jira_cloud:type_name -> kentik.alerting.public.v202505.JiraCloudContext
-	17, // 27: kentik.alerting.public.v202505.AlertServiceSetExternalContextRequest.context:type_name -> kentik.alerting.public.v202505.ExternalContext
-	48, // 28: kentik.alerting.public.v202505.AlertServiceSetExternalContextResponse.updated_at:type_name -> google.protobuf.Timestamp
-	51, // 29: kentik.alerting.public.v202505.Alert.source:type_name -> kentik.alerting.public.v202505.Source
-	48, // 30: kentik.alerting.public.v202505.Alert.start_time_at:type_name -> google.protobuf.Timestamp
-	48, // 31: kentik.alerting.public.v202505.Alert.end_time_at:type_name -> google.protobuf.Timestamp
-	0,  // 32: kentik.alerting.public.v202505.Alert.state:type_name -> kentik.alerting.public.v202505.AlertState
-	47, // 33: kentik.alerting.public.v202505.Alert.severity:type_name -> kentik.alerting.types.v202303.Severity
-	47, // 34: kentik.alerting.public.v202505.Alert.highest_severity:type_name -> kentik.alerting.types.v202303.Severity
-	27, // 35: kentik.alerting.public.v202505.Alert.acknowledgement:type_name -> kentik.alerting.public.v202505.Alert.Acknowledgement
-	48, // 36: kentik.alerting.public.v202505.Alert.event_start_time_at:type_name -> google.protobuf.Timestamp
-	21, // 37: kentik.alerting.public.v202505.Alert.flow:type_name -> kentik.alerting.public.v202505.FlowContext
-	22, // 38: kentik.alerting.public.v202505.Alert.nms:type_name -> kentik.alerting.public.v202505.NmsContext
-	17, // 39: kentik.alerting.public.v202505.Alert.external_contexts:type_name -> kentik.alerting.public.v202505.ExternalContext
-	29, // 40: kentik.alerting.public.v202505.FlowContext.metric_values:type_name -> kentik.alerting.public.v202505.FlowContext.MetricValue
-	2,  // 41: kentik.alerting.public.v202505.FlowContext.activation_status:type_name -> kentik.alerting.public.v202505.FlowContext.ActivationStatus
-	28, // 42: kentik.alerting.public.v202505.FlowContext.alert_key_details:type_name -> kentik.alerting.public.v202505.FlowContext.AlertKeyDetailsEntry
-	39, // 43: kentik.alerting.public.v202505.NmsContext.activation_info:type_name -> kentik.alerting.public.v202505.NmsContext.ActivationInfo
-	40, // 44: kentik.alerting.public.v202505.NmsContext.dataset_info:type_name -> kentik.alerting.public.v202505.NmsContext.DatasetInfo
-	34, // 45: kentik.alerting.public.v202505.NmsContext.targets:type_name -> kentik.alerting.public.v202505.NmsContext.TargetsEntry
-	35, // 46: kentik.alerting.public.v202505.NmsContext.metric_values:type_name -> kentik.alerting.public.v202505.NmsContext.MetricValuesEntry
-	36, // 47: kentik.alerting.public.v202505.NmsContext.previous_metric_values:type_name -> kentik.alerting.public.v202505.NmsContext.PreviousMetricValuesEntry
-	37, // 48: kentik.alerting.public.v202505.NmsContext.device:type_name -> kentik.alerting.public.v202505.NmsContext.DeviceEntry
-	38, // 49: kentik.alerting.public.v202505.NmsContext.group_key:type_name -> kentik.alerting.public.v202505.NmsContext.GroupKeyEntry
-	46, // 50: kentik.alerting.public.v202505.AlertServiceAddCommentResponse.comment:type_name -> kentik.alerting.public.v202505.Comment
-	46, // 51: kentik.alerting.public.v202505.AlertServiceListCommentsResponse.comments:type_name -> kentik.alerting.public.v202505.Comment
-	1,  // 52: kentik.alerting.public.v202505.Alert.Acknowledgement.state:type_name -> kentik.alerting.public.v202505.AlertAcknowledgement
-	48, // 53: kentik.alerting.public.v202505.Alert.Acknowledgement.acked_at:type_name -> google.protobuf.Timestamp
-	30, // 54: kentik.alerting.public.v202505.FlowContext.AlertKeyDetailsEntry.value:type_name -> kentik.alerting.public.v202505.FlowContext.AlertKeyDetails
-	31, // 55: kentik.alerting.public.v202505.FlowContext.AlertKeyDetails.device:type_name -> kentik.alerting.public.v202505.FlowContext.DeviceDetails
-	32, // 56: kentik.alerting.public.v202505.FlowContext.AlertKeyDetails.interface:type_name -> kentik.alerting.public.v202505.FlowContext.InterfaceDetails
-	33, // 57: kentik.alerting.public.v202505.FlowContext.AlertKeyDetails.site:type_name -> kentik.alerting.public.v202505.FlowContext.SiteDetails
-	41, // 58: kentik.alerting.public.v202505.NmsContext.TargetsEntry.value:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmTarget
-	42, // 59: kentik.alerting.public.v202505.NmsContext.MetricValuesEntry.value:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmMetricMap
-	42, // 60: kentik.alerting.public.v202505.NmsContext.PreviousMetricValuesEntry.value:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmMetricMap
-	55, // 61: kentik.alerting.public.v202505.NmsContext.ActivationInfo.activate:type_name -> kentik.alerting.public.v202505.NmsActivateOrClearConditions
-	47, // 62: kentik.alerting.public.v202505.NmsContext.ActivationInfo.severity:type_name -> kentik.alerting.types.v202303.Severity
-	43, // 63: kentik.alerting.public.v202505.NmsContext.AlarmTarget.fields:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmTarget.FieldsEntry
-	44, // 64: kentik.alerting.public.v202505.NmsContext.AlarmTarget.tags:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmTarget.TagsEntry
-	45, // 65: kentik.alerting.public.v202505.NmsContext.AlarmMetricMap.metrics:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmMetricMap.MetricsEntry
-	3,  // 66: kentik.alerting.public.v202505.AlertService.Get:input_type -> kentik.alerting.public.v202505.AlertServiceGetRequest
-	6,  // 67: kentik.alerting.public.v202505.AlertService.List:input_type -> kentik.alerting.public.v202505.AlertServiceListRequest
-	9,  // 68: kentik.alerting.public.v202505.AlertService.Ack:input_type -> kentik.alerting.public.v202505.AlertServiceAckRequest
-	11, // 69: kentik.alerting.public.v202505.AlertService.UnAck:input_type -> kentik.alerting.public.v202505.AlertServiceUnAckRequest
-	13, // 70: kentik.alerting.public.v202505.AlertService.Clear:input_type -> kentik.alerting.public.v202505.AlertServiceClearRequest
-	23, // 71: kentik.alerting.public.v202505.AlertService.AddComment:input_type -> kentik.alerting.public.v202505.AlertServiceAddCommentRequest
-	25, // 72: kentik.alerting.public.v202505.AlertService.ListComments:input_type -> kentik.alerting.public.v202505.AlertServiceListCommentsRequest
-	18, // 73: kentik.alerting.public.v202505.AlertService.SetExternalContext:input_type -> kentik.alerting.public.v202505.AlertServiceSetExternalContextRequest
-	4,  // 74: kentik.alerting.public.v202505.AlertService.Get:output_type -> kentik.alerting.public.v202505.AlertServiceGetResponse
-	8,  // 75: kentik.alerting.public.v202505.AlertService.List:output_type -> kentik.alerting.public.v202505.AlertServiceListResponse
-	10, // 76: kentik.alerting.public.v202505.AlertService.Ack:output_type -> kentik.alerting.public.v202505.AlertServiceAckResponse
-	12, // 77: kentik.alerting.public.v202505.AlertService.UnAck:output_type -> kentik.alerting.public.v202505.AlertServiceUnAckResponse
-	14, // 78: kentik.alerting.public.v202505.AlertService.Clear:output_type -> kentik.alerting.public.v202505.AlertServiceClearResponse
-	24, // 79: kentik.alerting.public.v202505.AlertService.AddComment:output_type -> kentik.alerting.public.v202505.AlertServiceAddCommentResponse
-	26, // 80: kentik.alerting.public.v202505.AlertService.ListComments:output_type -> kentik.alerting.public.v202505.AlertServiceListCommentsResponse
-	19, // 81: kentik.alerting.public.v202505.AlertService.SetExternalContext:output_type -> kentik.alerting.public.v202505.AlertServiceSetExternalContextResponse
-	74, // [74:82] is the sub-list for method output_type
-	66, // [66:74] is the sub-list for method input_type
-	66, // [66:66] is the sub-list for extension type_name
-	66, // [66:66] is the sub-list for extension extendee
-	0,  // [0:66] is the sub-list for field type_name
+	51, // 12: kentik.alerting.public.v202505.AlertFilters.source_types:type_name -> kentik.alerting.public.v202505.SourceType
+	52, // 13: kentik.alerting.public.v202505.AlertFilters.sources:type_name -> kentik.alerting.public.v202505.Source
+	53, // 14: kentik.alerting.public.v202505.AlertFilters.keys:type_name -> kentik.alerting.types.v202303.MultiAttributeFilter
+	0,  // 15: kentik.alerting.public.v202505.AlertFilters.states:type_name -> kentik.alerting.public.v202505.AlertState
+	54, // 16: kentik.alerting.public.v202505.AlertFilters.started_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	54, // 17: kentik.alerting.public.v202505.AlertFilters.ended_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	47, // 18: kentik.alerting.public.v202505.AlertFilters.highest_severities:type_name -> kentik.alerting.types.v202303.Severity
+	47, // 19: kentik.alerting.public.v202505.AlertFilters.recent_severities:type_name -> kentik.alerting.types.v202303.Severity
+	1,  // 20: kentik.alerting.public.v202505.AlertFilters.ack_states:type_name -> kentik.alerting.public.v202505.AlertAcknowledgement
+	54, // 21: kentik.alerting.public.v202505.AlertFilters.active_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	55, // 22: kentik.alerting.public.v202505.AlertServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
+	20, // 23: kentik.alerting.public.v202505.AlertServiceListResponse.alerts:type_name -> kentik.alerting.public.v202505.Alert
+	20, // 24: kentik.alerting.public.v202505.AlertServiceAckResponse.alert:type_name -> kentik.alerting.public.v202505.Alert
+	20, // 25: kentik.alerting.public.v202505.AlertServiceUnAckResponse.alert:type_name -> kentik.alerting.public.v202505.Alert
+	15, // 26: kentik.alerting.public.v202505.ExternalContext.servicenow:type_name -> kentik.alerting.public.v202505.ServiceNowContext
+	16, // 27: kentik.alerting.public.v202505.ExternalContext.jira_cloud:type_name -> kentik.alerting.public.v202505.JiraCloudContext
+	17, // 28: kentik.alerting.public.v202505.AlertServiceSetExternalContextRequest.context:type_name -> kentik.alerting.public.v202505.ExternalContext
+	48, // 29: kentik.alerting.public.v202505.AlertServiceSetExternalContextResponse.updated_at:type_name -> google.protobuf.Timestamp
+	52, // 30: kentik.alerting.public.v202505.Alert.source:type_name -> kentik.alerting.public.v202505.Source
+	48, // 31: kentik.alerting.public.v202505.Alert.start_time_at:type_name -> google.protobuf.Timestamp
+	48, // 32: kentik.alerting.public.v202505.Alert.end_time_at:type_name -> google.protobuf.Timestamp
+	0,  // 33: kentik.alerting.public.v202505.Alert.state:type_name -> kentik.alerting.public.v202505.AlertState
+	47, // 34: kentik.alerting.public.v202505.Alert.severity:type_name -> kentik.alerting.types.v202303.Severity
+	47, // 35: kentik.alerting.public.v202505.Alert.highest_severity:type_name -> kentik.alerting.types.v202303.Severity
+	27, // 36: kentik.alerting.public.v202505.Alert.acknowledgement:type_name -> kentik.alerting.public.v202505.Alert.Acknowledgement
+	48, // 37: kentik.alerting.public.v202505.Alert.event_start_time_at:type_name -> google.protobuf.Timestamp
+	21, // 38: kentik.alerting.public.v202505.Alert.flow:type_name -> kentik.alerting.public.v202505.FlowContext
+	22, // 39: kentik.alerting.public.v202505.Alert.nms:type_name -> kentik.alerting.public.v202505.NmsContext
+	17, // 40: kentik.alerting.public.v202505.Alert.external_contexts:type_name -> kentik.alerting.public.v202505.ExternalContext
+	29, // 41: kentik.alerting.public.v202505.FlowContext.metric_values:type_name -> kentik.alerting.public.v202505.FlowContext.MetricValue
+	2,  // 42: kentik.alerting.public.v202505.FlowContext.activation_status:type_name -> kentik.alerting.public.v202505.FlowContext.ActivationStatus
+	28, // 43: kentik.alerting.public.v202505.FlowContext.alert_key_details:type_name -> kentik.alerting.public.v202505.FlowContext.AlertKeyDetailsEntry
+	39, // 44: kentik.alerting.public.v202505.NmsContext.activation_info:type_name -> kentik.alerting.public.v202505.NmsContext.ActivationInfo
+	40, // 45: kentik.alerting.public.v202505.NmsContext.dataset_info:type_name -> kentik.alerting.public.v202505.NmsContext.DatasetInfo
+	34, // 46: kentik.alerting.public.v202505.NmsContext.targets:type_name -> kentik.alerting.public.v202505.NmsContext.TargetsEntry
+	35, // 47: kentik.alerting.public.v202505.NmsContext.metric_values:type_name -> kentik.alerting.public.v202505.NmsContext.MetricValuesEntry
+	36, // 48: kentik.alerting.public.v202505.NmsContext.previous_metric_values:type_name -> kentik.alerting.public.v202505.NmsContext.PreviousMetricValuesEntry
+	37, // 49: kentik.alerting.public.v202505.NmsContext.device:type_name -> kentik.alerting.public.v202505.NmsContext.DeviceEntry
+	38, // 50: kentik.alerting.public.v202505.NmsContext.group_key:type_name -> kentik.alerting.public.v202505.NmsContext.GroupKeyEntry
+	46, // 51: kentik.alerting.public.v202505.AlertServiceAddCommentResponse.comment:type_name -> kentik.alerting.public.v202505.Comment
+	46, // 52: kentik.alerting.public.v202505.AlertServiceListCommentsResponse.comments:type_name -> kentik.alerting.public.v202505.Comment
+	1,  // 53: kentik.alerting.public.v202505.Alert.Acknowledgement.state:type_name -> kentik.alerting.public.v202505.AlertAcknowledgement
+	48, // 54: kentik.alerting.public.v202505.Alert.Acknowledgement.acked_at:type_name -> google.protobuf.Timestamp
+	30, // 55: kentik.alerting.public.v202505.FlowContext.AlertKeyDetailsEntry.value:type_name -> kentik.alerting.public.v202505.FlowContext.AlertKeyDetails
+	31, // 56: kentik.alerting.public.v202505.FlowContext.AlertKeyDetails.device:type_name -> kentik.alerting.public.v202505.FlowContext.DeviceDetails
+	32, // 57: kentik.alerting.public.v202505.FlowContext.AlertKeyDetails.interface:type_name -> kentik.alerting.public.v202505.FlowContext.InterfaceDetails
+	33, // 58: kentik.alerting.public.v202505.FlowContext.AlertKeyDetails.site:type_name -> kentik.alerting.public.v202505.FlowContext.SiteDetails
+	41, // 59: kentik.alerting.public.v202505.NmsContext.TargetsEntry.value:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmTarget
+	42, // 60: kentik.alerting.public.v202505.NmsContext.MetricValuesEntry.value:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmMetricMap
+	42, // 61: kentik.alerting.public.v202505.NmsContext.PreviousMetricValuesEntry.value:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmMetricMap
+	56, // 62: kentik.alerting.public.v202505.NmsContext.ActivationInfo.activate:type_name -> kentik.alerting.public.v202505.NmsActivateOrClearConditions
+	47, // 63: kentik.alerting.public.v202505.NmsContext.ActivationInfo.severity:type_name -> kentik.alerting.types.v202303.Severity
+	43, // 64: kentik.alerting.public.v202505.NmsContext.AlarmTarget.fields:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmTarget.FieldsEntry
+	44, // 65: kentik.alerting.public.v202505.NmsContext.AlarmTarget.tags:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmTarget.TagsEntry
+	45, // 66: kentik.alerting.public.v202505.NmsContext.AlarmMetricMap.metrics:type_name -> kentik.alerting.public.v202505.NmsContext.AlarmMetricMap.MetricsEntry
+	3,  // 67: kentik.alerting.public.v202505.AlertService.Get:input_type -> kentik.alerting.public.v202505.AlertServiceGetRequest
+	6,  // 68: kentik.alerting.public.v202505.AlertService.List:input_type -> kentik.alerting.public.v202505.AlertServiceListRequest
+	9,  // 69: kentik.alerting.public.v202505.AlertService.Ack:input_type -> kentik.alerting.public.v202505.AlertServiceAckRequest
+	11, // 70: kentik.alerting.public.v202505.AlertService.UnAck:input_type -> kentik.alerting.public.v202505.AlertServiceUnAckRequest
+	13, // 71: kentik.alerting.public.v202505.AlertService.Clear:input_type -> kentik.alerting.public.v202505.AlertServiceClearRequest
+	23, // 72: kentik.alerting.public.v202505.AlertService.AddComment:input_type -> kentik.alerting.public.v202505.AlertServiceAddCommentRequest
+	25, // 73: kentik.alerting.public.v202505.AlertService.ListComments:input_type -> kentik.alerting.public.v202505.AlertServiceListCommentsRequest
+	18, // 74: kentik.alerting.public.v202505.AlertService.SetExternalContext:input_type -> kentik.alerting.public.v202505.AlertServiceSetExternalContextRequest
+	4,  // 75: kentik.alerting.public.v202505.AlertService.Get:output_type -> kentik.alerting.public.v202505.AlertServiceGetResponse
+	8,  // 76: kentik.alerting.public.v202505.AlertService.List:output_type -> kentik.alerting.public.v202505.AlertServiceListResponse
+	10, // 77: kentik.alerting.public.v202505.AlertService.Ack:output_type -> kentik.alerting.public.v202505.AlertServiceAckResponse
+	12, // 78: kentik.alerting.public.v202505.AlertService.UnAck:output_type -> kentik.alerting.public.v202505.AlertServiceUnAckResponse
+	14, // 79: kentik.alerting.public.v202505.AlertService.Clear:output_type -> kentik.alerting.public.v202505.AlertServiceClearResponse
+	24, // 80: kentik.alerting.public.v202505.AlertService.AddComment:output_type -> kentik.alerting.public.v202505.AlertServiceAddCommentResponse
+	26, // 81: kentik.alerting.public.v202505.AlertService.ListComments:output_type -> kentik.alerting.public.v202505.AlertServiceListCommentsResponse
+	19, // 82: kentik.alerting.public.v202505.AlertService.SetExternalContext:output_type -> kentik.alerting.public.v202505.AlertServiceSetExternalContextResponse
+	75, // [75:83] is the sub-list for method output_type
+	67, // [67:75] is the sub-list for method input_type
+	67, // [67:67] is the sub-list for extension type_name
+	67, // [67:67] is the sub-list for extension extendee
+	0,  // [0:67] is the sub-list for field type_name
 }
 
 func init() { file_kentik_alerting_public_v202505_alert_proto_init() }

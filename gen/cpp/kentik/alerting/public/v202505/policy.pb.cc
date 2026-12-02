@@ -145,6 +145,8 @@ inline constexpr PolicyListFilters::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
         sources_{},
+        source_types_{},
+        _source_types_cached_byte_size_{0},
         user_ids_{},
         created_at_{nullptr},
         modified_at_{nullptr} {}
@@ -428,9 +430,11 @@ const ::uint32_t
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::PolicyListFilters, _impl_.sources_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::PolicyListFilters, _impl_.source_types_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::PolicyListFilters, _impl_.user_ids_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::PolicyListFilters, _impl_.created_at_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::PolicyListFilters, _impl_.modified_at_),
+        ~0u,
         ~0u,
         ~0u,
         0,
@@ -561,15 +565,15 @@ static const ::_pbi::MigrationSchema
         {0, -1, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceGetRequest)},
         {10, 19, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceGetResponse)},
         {20, 31, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceListRequest)},
-        {34, 46, -1, sizeof(::kentik::alerting::public_::v202505::PolicyListFilters)},
-        {50, 60, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceListResponse)},
-        {62, -1, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceDisableRequest)},
-        {72, 81, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceDisableResponse)},
-        {82, -1, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceEnableRequest)},
-        {92, 101, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceEnableResponse)},
-        {102, 112, -1, sizeof(::kentik::alerting::public_::v202505::Policy_PolicyErrorInfo)},
-        {114, -1, -1, sizeof(::kentik::alerting::public_::v202505::Policy_PolicyLevel)},
-        {130, 154, -1, sizeof(::kentik::alerting::public_::v202505::Policy)},
+        {34, 47, -1, sizeof(::kentik::alerting::public_::v202505::PolicyListFilters)},
+        {52, 62, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceListResponse)},
+        {64, -1, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceDisableRequest)},
+        {74, 83, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceDisableResponse)},
+        {84, -1, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceEnableRequest)},
+        {94, 103, -1, sizeof(::kentik::alerting::public_::v202505::PolicyServiceEnableResponse)},
+        {104, 114, -1, sizeof(::kentik::alerting::public_::v202505::Policy_PolicyErrorInfo)},
+        {116, -1, -1, sizeof(::kentik::alerting::public_::v202505::Policy_PolicyLevel)},
+        {132, 156, -1, sizeof(::kentik::alerting::public_::v202505::Policy)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::alerting::public_::v202505::_PolicyServiceGetRequest_default_instance_._instance,
@@ -624,155 +628,159 @@ const char descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2fpoli
     "\007sorting\022}\n\007filters\030\003 \001(\01321.kentik.alert"
     "ing.public.v202505.PolicyListFiltersB0\222A"
     "*2(The policy filters for the list reque"
-    "st.\340A\001R\007filters\"\364\003\n\021PolicyListFilters\022f\n"
+    "st.\340A\001R\007filters\"\366\004\n\021PolicyListFilters\022f\n"
     "\007sources\030\001 \003(\0132&.kentik.alerting.public."
     "v202505.SourceB$\222A\0362\034The source policies"
-    " to list.\340A\001R\007sources\022^\n\010user_ids\030\003 \003(\tB"
-    "C\222A=2;The IDs of the users who created t"
-    "he policies to filter by.\340A\001R\007userIds\022\205\001"
-    "\n\ncreated_at\030\004 \001(\0132(.kentik.alerting.typ"
-    "es.v202303.TimeRangeB<\222A624The time rang"
-    "e for the created time of the policies.\340"
-    "A\001R\tcreatedAt\022\210\001\n\013modified_at\030\005 \001(\0132(.ke"
-    "ntik.alerting.types.v202303.TimeRangeB=\222"
-    "A725The time range for the modified time"
-    " of the policies.\340A\001R\nmodifiedAtJ\004\010\002\020\003\"\260"
-    "\002\n\031PolicyServiceListResponse\022\210\001\n\npaginat"
-    "ion\030\001 \001(\0132-.kentik.alerting.types.v20250"
-    "6.PaginationInfoB9\222A321The pagination in"
-    "formation for the list response.\340A\003R\npag"
-    "ination\022\207\001\n\010policies\030\002 \003(\0132&.kentik.aler"
-    "ting.public.v202505.PolicyBC\222A=2;The ale"
-    "rting policies that were found matching "
-    "the filters.\340A\003R\010policies\"\314\001\n\033PolicyServ"
-    "iceDisableRequest\022s\n\013policy_type\030\001 \001(\0162*"
-    ".kentik.alerting.public.v202505.PolicyTy"
-    "peB&\222A 2\036The type of policy to disable.\340"
-    "A\002R\npolicyType\0228\n\002id\030\002 \001(\tB(\222A\"2 The ID "
-    "of the policy to disable.\340A\002R\002id\"\221\001\n\034Pol"
-    "icyServiceDisableResponse\022q\n\006policy\030\001 \001("
-    "\0132&.kentik.alerting.public.v202505.Polic"
-    "yB1\222A+2)The alerting policy after being "
-    "disabled.\340A\003R\006policy\"\311\001\n\032PolicyServiceEn"
-    "ableRequest\022r\n\013policy_type\030\001 \001(\0162*.kenti"
-    "k.alerting.public.v202505.PolicyTypeB%\222A"
-    "\0372\035The type of policy to enable.\340A\002R\npol"
-    "icyType\0227\n\002id\030\002 \001(\tB\'\222A!2\037The ID of the "
-    "policy to enable.\340A\002R\002id\"\217\001\n\033PolicyServi"
-    "ceEnableResponse\022p\n\006policy\030\001 \001(\0132&.kenti"
-    "k.alerting.public.v202505.PolicyB0\222A*2(T"
-    "he alerting policy after being enabled.\340"
-    "A\003R\006policy\"\313\025\n\006Policy\022x\n\006source\030\001 \001(\0132&."
-    "kentik.alerting.public.v202505.SourceB8\222"
-    "A220The source (type and ID) of the aler"
-    "ting policy.\340A\003R\006source\022h\n\ncreated_at\030\002 "
-    "\001(\0132\032.google.protobuf.TimestampB-\222A\'2%Th"
-    "e time when the policy was created.\340A\003R\t"
-    "createdAt\022p\n\013modified_at\030\003 \001(\0132\032.google."
-    "protobuf.TimestampB3\222A-2+The time when t"
-    "he policy was last modified.\340A\003R\nmodifie"
-    "dAt\022G\n\ncreated_by\030\004 \001(\tB(\222A\"2 The user w"
-    "ho created the policy.\340A\003R\tcreatedBy\022O\n\013"
-    "modified_by\030\005 \001(\tB.\222A(2&The user who las"
-    "t modified the policy.\340A\003R\nmodifiedBy\0223\n"
-    "\004name\030\006 \001(\tB\037\222A\0312\027The name of the policy"
-    ".\340A\003R\004name\022H\n\013description\030\007 \001(\tB&\222A 2\036Th"
-    "e description of the policy.\340A\003R\013descrip"
-    "tion\022E\n\007enabled\030\010 \001(\010B&\222A 2\036Whether the "
-    "policy is enabled.\340A\003H\001R\007enabled\210\001\001\022t\n\006l"
-    "evels\030\n \003(\01322.kentik.alerting.public.v20"
-    "2505.Policy.PolicyLevelB(\222A\"2 The policy"
-    " levels configuration.\340A\003R\006levels\022d\n\004flo"
-    "w\030\013 \001(\01322.kentik.alerting.public.v202505"
-    ".FlowPolicySettingsB\032\222A\0272\025Flow policy se"
-    "ttings.H\000R\004flow\022`\n\003nms\030\014 \001(\01321.kentik.al"
-    "erting.public.v202505.NmsPolicySettingsB"
-    "\031\222A\0262\024NMS policy settings.H\000R\003nms\022h\n\005eve"
-    "nt\030\r \001(\01323.kentik.alerting.public.v20250"
-    "5.EventPolicySettingsB\033\222A\0302\026Event policy"
-    " settings.H\000R\005event\022U\n\nhas_errors\030\016 \001(\010B"
-    "6\222A02.Whether the policy has errors in t"
-    "he run-time.\340A\003R\thasErrors\022\236\001\n\nlast_erro"
-    "r\030\017 \001(\01326.kentik.alerting.public.v202505"
-    ".Policy.PolicyErrorInfoBG\222AA2\?Informatio"
-    "n about the last error that occurred wit"
-    "h the policy.\340A\003R\tlastError\022\234\001\n\013expire_d"
-    "ate\030\020 \001(\0132\032.google.protobuf.TimestampB_\222"
-    "AY2WIndicates when the policy that was m"
-    "ade from a query should expire and becom"
-    "e disabled.\340A\003R\nexpireDate\032\276\001\n\017PolicyErr"
-    "orInfo\022e\n\ttimestamp\030\001 \001(\0132\032.google.proto"
-    "buf.TimestampB+\222A(2&The timestamp when t"
-    "he error occurred.R\ttimestamp\022D\n\013descrip"
-    "tion\030\002 \001(\tB\"\222A\0372\035The description of the "
-    "error.R\013description\032\362\007\n\013PolicyLevel\022\263\001\n\010"
-    "severity\030\001 \001(\0162\'.kentik.alerting.types.v"
-    "202303.SeverityBn\222Ak2iThe severity of th"
-    "e policy level. When level conditions ar"
-    "e met, the alert is triggered at this se"
-    "verity.R\010severity\022K\n\013description\030\002 \001(\tB)"
-    "\222A&2$The description of the policy level"
-    ".R\013description\022s\n\014ack_required\030\003 \001(\010BP\222A"
-    "M2KWhether acknowledgment is required fo"
-    "r alerts that match this policy level.R\013"
-    "ackRequired\022k\n\003nms\030\004 \001(\01326.kentik.alerti"
-    "ng.public.v202505.NmsPolicyLevelSettings"
-    "B\037\222A\0342\032NMS policy level settings.H\000R\003nms"
-    "\022o\n\004flow\030\005 \001(\01327.kentik.alerting.public."
-    "v202505.FlowPolicyLevelSettingsB \222A\0352\033Fl"
-    "ow policy level settings.H\000R\004flow\022s\n\005eve"
-    "nt\030\006 \001(\01328.kentik.alerting.public.v20250"
-    "5.EventPolicyLevelSettingsB!\222A\0362\034Event p"
-    "olicy level settings.H\000R\005event\022\213\002\n\rnotif"
-    "ications\030\007 \003(\0132>.kentik.alerting.public."
-    "v202505.NotificationChannelAssociationB\244"
-    "\001\222A\240\0012\235\001The notification channel associa"
-    "tions for this policy level. When the al"
-    "ert is triggered at this level, the chan"
-    "nels are used to send the alert notifica"
-    "tion.R\rnotificationsB\n\n\010settingsB\n\n\010sett"
-    "ingsB\n\n\010_enabled2\303\010\n\rPolicyService\022\356\001\n\003G"
-    "et\0227.kentik.alerting.public.v202505.Poli"
-    "cyServiceGetRequest\0328.kentik.alerting.pu"
-    "blic.v202505.PolicyServiceGetResponse\"t\222"
-    "A.\022\nGet Policy\032\033Returns an alerting poli"
-    "cy.*\003Get\362\327\002\023admin.alerting:read\202\323\344\223\002&\022$/"
-    "v202505/policies/{policy_type}/{id}\022\363\001\n\004"
-    "List\0228.kentik.alerting.public.v202505.Po"
-    "licyServiceListRequest\0329.kentik.alerting"
-    ".public.v202505.PolicyServiceListRespons"
-    "e\"v\222A;\022\rList Policies\032$Returns a list of"
-    " alerting policies.*\004List\362\327\002\023admin.alert"
-    "ing:read\202\323\344\223\002\033\"\026/v202505/policies/list:\001"
-    "*\022\220\002\n\007Disable\022;.kentik.alerting.public.v"
-    "202505.PolicyServiceDisableRequest\032<.ken"
-    "tik.alerting.public.v202505.PolicyServic"
-    "eDisableResponse\"\211\001\222A7\022\016Disable Policy\032\034"
-    "Disables an alerting policy.*\007Disable\362\327\002"
-    "\024admin.alerting:write\202\323\344\223\0021\",/v202505/po"
-    "licies/{policy_type}/{id}/disable:\001*\022\211\002\n"
-    "\006Enable\022:.kentik.alerting.public.v202505"
-    ".PolicyServiceEnableRequest\032;.kentik.ale"
-    "rting.public.v202505.PolicyServiceEnable"
-    "Response\"\205\001\222A4\022\rEnable Policy\032\033Enables a"
-    "n alerting policy.*\006Enable\362\327\002\024admin.aler"
-    "ting:write\202\323\344\223\0020\"+/v202505/policies/{pol"
-    "icy_type}/{id}/enable:\001*\032,\312A\023grpc.api.ke"
-    "ntik.com\352\327\002\016admin.alerting\220\330\002\003B\251\004ZIgithu"
-    "b.com/kentik/api-schema-public/gen/go/ke"
-    "ntik/alerting/public/v202505\222A\332\003\022\216\002\n\025Ale"
-    "rting Policies API\022\244\001# Overview\nThe Aler"
-    "ting Policies API provides programmatic "
-    "access to Kentik\'s configuration of the "
-    "policies that define how, when, and to w"
-    "hom alerts are triggered.\"E\n\026Kentik API "
-    "Engineering\022+https://github.com/kentik/a"
-    "pi-schema-public2\007v202505*\001\0022\020applicatio"
-    "n/json:\020application/jsonZD\n\036\n\005email\022\025\010\002\032"
-    "\017X-CH-Auth-Email \002\n\"\n\005token\022\031\010\002\032\023X-CH-Au"
-    "th-API-Token \002b\026\n\t\n\005email\022\000\n\t\n\005token\022\000rB"
-    "\n\033Kentik Alerts documentation\022#https://k"
-    "b.kentik.com/docs/alertingb\006proto3"
+    " to list.\340A\001R\007sources\022\205\001\n\014source_types\030\002"
+    " \003(\0162*.kentik.alerting.public.v202505.So"
+    "urceTypeB6\222A02.The source types of the p"
+    "olicies to filter by.\340A\001R\013sourceTypes\022^\n"
+    "\010user_ids\030\003 \003(\tBC\222A=2;The IDs of the use"
+    "rs who created the policies to filter by"
+    ".\340A\001R\007userIds\022\205\001\n\ncreated_at\030\004 \001(\0132(.ken"
+    "tik.alerting.types.v202303.TimeRangeB<\222A"
+    "624The time range for the created time o"
+    "f the policies.\340A\001R\tcreatedAt\022\210\001\n\013modifi"
+    "ed_at\030\005 \001(\0132(.kentik.alerting.types.v202"
+    "303.TimeRangeB=\222A725The time range for t"
+    "he modified time of the policies.\340A\001R\nmo"
+    "difiedAt\"\260\002\n\031PolicyServiceListResponse\022\210"
+    "\001\n\npagination\030\001 \001(\0132-.kentik.alerting.ty"
+    "pes.v202506.PaginationInfoB9\222A321The pag"
+    "ination information for the list respons"
+    "e.\340A\003R\npagination\022\207\001\n\010policies\030\002 \003(\0132&.k"
+    "entik.alerting.public.v202505.PolicyBC\222A"
+    "=2;The alerting policies that were found"
+    " matching the filters.\340A\003R\010policies\"\314\001\n\033"
+    "PolicyServiceDisableRequest\022s\n\013policy_ty"
+    "pe\030\001 \001(\0162*.kentik.alerting.public.v20250"
+    "5.PolicyTypeB&\222A 2\036The type of policy to"
+    " disable.\340A\002R\npolicyType\0228\n\002id\030\002 \001(\tB(\222A"
+    "\"2 The ID of the policy to disable.\340A\002R\002"
+    "id\"\221\001\n\034PolicyServiceDisableResponse\022q\n\006p"
+    "olicy\030\001 \001(\0132&.kentik.alerting.public.v20"
+    "2505.PolicyB1\222A+2)The alerting policy af"
+    "ter being disabled.\340A\003R\006policy\"\311\001\n\032Polic"
+    "yServiceEnableRequest\022r\n\013policy_type\030\001 \001"
+    "(\0162*.kentik.alerting.public.v202505.Poli"
+    "cyTypeB%\222A\0372\035The type of policy to enabl"
+    "e.\340A\002R\npolicyType\0227\n\002id\030\002 \001(\tB\'\222A!2\037The "
+    "ID of the policy to enable.\340A\002R\002id\"\217\001\n\033P"
+    "olicyServiceEnableResponse\022p\n\006policy\030\001 \001"
+    "(\0132&.kentik.alerting.public.v202505.Poli"
+    "cyB0\222A*2(The alerting policy after being"
+    " enabled.\340A\003R\006policy\"\313\025\n\006Policy\022x\n\006sourc"
+    "e\030\001 \001(\0132&.kentik.alerting.public.v202505"
+    ".SourceB8\222A220The source (type and ID) o"
+    "f the alerting policy.\340A\003R\006source\022h\n\ncre"
+    "ated_at\030\002 \001(\0132\032.google.protobuf.Timestam"
+    "pB-\222A\'2%The time when the policy was cre"
+    "ated.\340A\003R\tcreatedAt\022p\n\013modified_at\030\003 \001(\013"
+    "2\032.google.protobuf.TimestampB3\222A-2+The t"
+    "ime when the policy was last modified.\340A"
+    "\003R\nmodifiedAt\022G\n\ncreated_by\030\004 \001(\tB(\222A\"2 "
+    "The user who created the policy.\340A\003R\tcre"
+    "atedBy\022O\n\013modified_by\030\005 \001(\tB.\222A(2&The us"
+    "er who last modified the policy.\340A\003R\nmod"
+    "ifiedBy\0223\n\004name\030\006 \001(\tB\037\222A\0312\027The name of "
+    "the policy.\340A\003R\004name\022H\n\013description\030\007 \001("
+    "\tB&\222A 2\036The description of the policy.\340A"
+    "\003R\013description\022E\n\007enabled\030\010 \001(\010B&\222A 2\036Wh"
+    "ether the policy is enabled.\340A\003H\001R\007enabl"
+    "ed\210\001\001\022t\n\006levels\030\n \003(\01322.kentik.alerting."
+    "public.v202505.Policy.PolicyLevelB(\222A\"2 "
+    "The policy levels configuration.\340A\003R\006lev"
+    "els\022d\n\004flow\030\013 \001(\01322.kentik.alerting.publ"
+    "ic.v202505.FlowPolicySettingsB\032\222A\0272\025Flow"
+    " policy settings.H\000R\004flow\022`\n\003nms\030\014 \001(\01321"
+    ".kentik.alerting.public.v202505.NmsPolic"
+    "ySettingsB\031\222A\0262\024NMS policy settings.H\000R\003"
+    "nms\022h\n\005event\030\r \001(\01323.kentik.alerting.pub"
+    "lic.v202505.EventPolicySettingsB\033\222A\0302\026Ev"
+    "ent policy settings.H\000R\005event\022U\n\nhas_err"
+    "ors\030\016 \001(\010B6\222A02.Whether the policy has e"
+    "rrors in the run-time.\340A\003R\thasErrors\022\236\001\n"
+    "\nlast_error\030\017 \001(\01326.kentik.alerting.publ"
+    "ic.v202505.Policy.PolicyErrorInfoBG\222AA2\?"
+    "Information about the last error that oc"
+    "curred with the policy.\340A\003R\tlastError\022\234\001"
+    "\n\013expire_date\030\020 \001(\0132\032.google.protobuf.Ti"
+    "mestampB_\222AY2WIndicates when the policy "
+    "that was made from a query should expire"
+    " and become disabled.\340A\003R\nexpireDate\032\276\001\n"
+    "\017PolicyErrorInfo\022e\n\ttimestamp\030\001 \001(\0132\032.go"
+    "ogle.protobuf.TimestampB+\222A(2&The timest"
+    "amp when the error occurred.R\ttimestamp\022"
+    "D\n\013description\030\002 \001(\tB\"\222A\0372\035The descripti"
+    "on of the error.R\013description\032\362\007\n\013Policy"
+    "Level\022\263\001\n\010severity\030\001 \001(\0162\'.kentik.alerti"
+    "ng.types.v202303.SeverityBn\222Ak2iThe seve"
+    "rity of the policy level. When level con"
+    "ditions are met, the alert is triggered "
+    "at this severity.R\010severity\022K\n\013descripti"
+    "on\030\002 \001(\tB)\222A&2$The description of the po"
+    "licy level.R\013description\022s\n\014ack_required"
+    "\030\003 \001(\010BP\222AM2KWhether acknowledgment is r"
+    "equired for alerts that match this polic"
+    "y level.R\013ackRequired\022k\n\003nms\030\004 \001(\01326.ken"
+    "tik.alerting.public.v202505.NmsPolicyLev"
+    "elSettingsB\037\222A\0342\032NMS policy level settin"
+    "gs.H\000R\003nms\022o\n\004flow\030\005 \001(\01327.kentik.alerti"
+    "ng.public.v202505.FlowPolicyLevelSetting"
+    "sB \222A\0352\033Flow policy level settings.H\000R\004f"
+    "low\022s\n\005event\030\006 \001(\01328.kentik.alerting.pub"
+    "lic.v202505.EventPolicyLevelSettingsB!\222A"
+    "\0362\034Event policy level settings.H\000R\005event"
+    "\022\213\002\n\rnotifications\030\007 \003(\0132>.kentik.alerti"
+    "ng.public.v202505.NotificationChannelAss"
+    "ociationB\244\001\222A\240\0012\235\001The notification chann"
+    "el associations for this policy level. W"
+    "hen the alert is triggered at this level"
+    ", the channels are used to send the aler"
+    "t notification.R\rnotificationsB\n\n\010settin"
+    "gsB\n\n\010settingsB\n\n\010_enabled2\303\010\n\rPolicySer"
+    "vice\022\356\001\n\003Get\0227.kentik.alerting.public.v2"
+    "02505.PolicyServiceGetRequest\0328.kentik.a"
+    "lerting.public.v202505.PolicyServiceGetR"
+    "esponse\"t\222A.\022\nGet Policy\032\033Returns an ale"
+    "rting policy.*\003Get\362\327\002\023admin.alerting:rea"
+    "d\202\323\344\223\002&\022$/v202505/policies/{policy_type}"
+    "/{id}\022\363\001\n\004List\0228.kentik.alerting.public."
+    "v202505.PolicyServiceListRequest\0329.kenti"
+    "k.alerting.public.v202505.PolicyServiceL"
+    "istResponse\"v\222A;\022\rList Policies\032$Returns"
+    " a list of alerting policies.*\004List\362\327\002\023a"
+    "dmin.alerting:read\202\323\344\223\002\033\"\026/v202505/polic"
+    "ies/list:\001*\022\220\002\n\007Disable\022;.kentik.alertin"
+    "g.public.v202505.PolicyServiceDisableReq"
+    "uest\032<.kentik.alerting.public.v202505.Po"
+    "licyServiceDisableResponse\"\211\001\222A7\022\016Disabl"
+    "e Policy\032\034Disables an alerting policy.*\007"
+    "Disable\362\327\002\024admin.alerting:write\202\323\344\223\0021\",/"
+    "v202505/policies/{policy_type}/{id}/disa"
+    "ble:\001*\022\211\002\n\006Enable\022:.kentik.alerting.publ"
+    "ic.v202505.PolicyServiceEnableRequest\032;."
+    "kentik.alerting.public.v202505.PolicySer"
+    "viceEnableResponse\"\205\001\222A4\022\rEnable Policy\032"
+    "\033Enables an alerting policy.*\006Enable\362\327\002\024"
+    "admin.alerting:write\202\323\344\223\0020\"+/v202505/pol"
+    "icies/{policy_type}/{id}/enable:\001*\032,\312A\023g"
+    "rpc.api.kentik.com\352\327\002\016admin.alerting\220\330\002\003"
+    "B\251\004ZIgithub.com/kentik/api-schema-public"
+    "/gen/go/kentik/alerting/public/v202505\222A"
+    "\332\003\022\216\002\n\025Alerting Policies API\022\244\001# Overvie"
+    "w\nThe Alerting Policies API provides pro"
+    "grammatic access to Kentik\'s configurati"
+    "on of the policies that define how, when"
+    ", and to whom alerts are triggered.\"E\n\026K"
+    "entik API Engineering\022+https://github.co"
+    "m/kentik/api-schema-public2\007v202505*\001\0022\020"
+    "application/json:\020application/jsonZD\n\036\n\005"
+    "email\022\025\010\002\032\017X-CH-Auth-Email \002\n\"\n\005token\022\031\010"
+    "\002\032\023X-CH-Auth-API-Token \002b\026\n\t\n\005email\022\000\n\t\n"
+    "\005token\022\000rB\n\033Kentik Alerts documentation\022"
+    "#https://kb.kentik.com/docs/alertingb\006pr"
+    "oto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fpolicy_2eproto_deps[16] =
     {
@@ -797,7 +805,7 @@ static ::absl::once_flag descriptor_table_kentik_2falerting_2fpublic_2fv202505_2
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fpolicy_2eproto = {
     false,
     false,
-    7434,
+    7564,
     descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2fpolicy_2eproto,
     "kentik/alerting/public/v202505/policy.proto",
     &descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fpolicy_2eproto_once,
@@ -1708,6 +1716,8 @@ inline PROTOBUF_NDEBUG_INLINE PolicyListFilters::Impl_::Impl_(
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
         sources_{visibility, arena, from.sources_},
+        source_types_{visibility, arena, from.source_types_},
+        _source_types_cached_byte_size_{0},
         user_ids_{visibility, arena, from.user_ids_} {}
 
 PolicyListFilters::PolicyListFilters(
@@ -1738,6 +1748,8 @@ inline PROTOBUF_NDEBUG_INLINE PolicyListFilters::Impl_::Impl_(
     ::google::protobuf::Arena* arena)
       : _cached_size_{0},
         sources_{visibility, arena},
+        source_types_{visibility, arena},
+        _source_types_cached_byte_size_{0},
         user_ids_{visibility, arena} {}
 
 inline void PolicyListFilters::SharedCtor(::_pb::Arena* arena) {
@@ -1770,6 +1782,10 @@ constexpr auto PolicyListFilters::InternalNewImpl_() {
   constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
       PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.sources_) +
           decltype(PolicyListFilters::_impl_.sources_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.source_types_) +
+          decltype(PolicyListFilters::_impl_.source_types_)::
               InternalGetArenaOffset(
                   ::google::protobuf::Message::internal_visibility()),
       PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.user_ids_) +
@@ -1814,15 +1830,15 @@ const ::google::protobuf::internal::ClassData* PolicyListFilters::GetClassData()
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 4, 3, 65, 2> PolicyListFilters::_table_ = {
+const ::_pbi::TcParseTable<3, 5, 3, 65, 2> PolicyListFilters::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_._has_bits_),
     0, // no _extensions_
     5, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967266,  // skipmap
+    4294967264,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    4,  // num_field_entries
+    5,  // num_field_entries
     3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -1836,7 +1852,9 @@ const ::_pbi::TcParseTable<3, 4, 3, 65, 2> PolicyListFilters::_table_ = {
     // repeated .kentik.alerting.public.v202505.Source sources = 1 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {::_pbi::TcParser::FastMtR1,
      {10, 63, 0, PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.sources_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+    {::_pbi::TcParser::FastV32P1,
+     {18, 63, 0, PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.source_types_)}},
     // repeated string user_ids = 3 [json_name = "userIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {::_pbi::TcParser::FastUR1,
      {26, 63, 0, PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.user_ids_)}},
@@ -1854,6 +1872,9 @@ const ::_pbi::TcParseTable<3, 4, 3, 65, 2> PolicyListFilters::_table_ = {
     // repeated .kentik.alerting.public.v202505.Source sources = 1 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.sources_), -1, 0,
     (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+    {PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.source_types_), -1, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kPackedOpenEnum)},
     // repeated string user_ids = 3 [json_name = "userIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.user_ids_), -1, 0,
     (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
@@ -1868,7 +1889,7 @@ const ::_pbi::TcParseTable<3, 4, 3, 65, 2> PolicyListFilters::_table_ = {
     {::_pbi::TcParser::GetTable<::kentik::alerting::types::v202303::TimeRange>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::types::v202303::TimeRange>()},
   }}, {{
-    "\60\0\10\0\0\0\0\0"
+    "\60\0\0\10\0\0\0\0"
     "kentik.alerting.public.v202505.PolicyListFilters"
     "user_ids"
   }},
@@ -1882,6 +1903,7 @@ PROTOBUF_NOINLINE void PolicyListFilters::Clear() {
   (void) cached_has_bits;
 
   _impl_.sources_.Clear();
+  _impl_.source_types_.Clear();
   _impl_.user_ids_.Clear();
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x00000003u) {
@@ -1922,6 +1944,16 @@ PROTOBUF_NOINLINE void PolicyListFilters::Clear() {
                 ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
                     1, repfield, repfield.GetCachedSize(),
                     target, stream);
+          }
+
+          // repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+          {
+            std::size_t byte_size =
+                                              this_._impl_._source_types_cached_byte_size_.Get();
+            if (byte_size > 0) {
+              target = stream->WriteEnumPacked(
+                  2, this_._internal_source_types(), byte_size, target);
+            }
           }
 
           // repeated string user_ids = 3 [json_name = "userIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
@@ -1979,6 +2011,11 @@ PROTOBUF_NOINLINE void PolicyListFilters::Clear() {
                 total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
               }
             }
+            // repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+            {
+              total_size += ::_pbi::WireFormatLite::EnumSizeWithPackedTagSize(
+                  this_._internal_source_types(), 1, this_._impl_._source_types_cached_byte_size_);
+            }
             // repeated string user_ids = 3 [json_name = "userIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
             {
               total_size +=
@@ -2017,6 +2054,7 @@ void PolicyListFilters::MergeImpl(::google::protobuf::MessageLite& to_msg, const
 
   _this->_internal_mutable_sources()->MergeFrom(
       from._internal_sources());
+  _this->_internal_mutable_source_types()->MergeFrom(from._internal_source_types());
   _this->_internal_mutable_user_ids()->MergeFrom(from._internal_user_ids());
   cached_has_bits = from._impl_._has_bits_[0];
   if (cached_has_bits & 0x00000003u) {
@@ -2056,6 +2094,7 @@ void PolicyListFilters::InternalSwap(PolicyListFilters* PROTOBUF_RESTRICT other)
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.sources_.InternalSwap(&other->_impl_.sources_);
+  _impl_.source_types_.InternalSwap(&other->_impl_.source_types_);
   _impl_.user_ids_.InternalSwap(&other->_impl_.user_ids_);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(PolicyListFilters, _impl_.modified_at_)

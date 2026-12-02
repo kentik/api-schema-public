@@ -93,6 +93,7 @@ type Suppression struct {
 	Comment       string                        `protobuf:"bytes,3,opt,name=comment,proto3" json:"comment,omitempty"`
 	ContextFilter *v202602.ContextFilter        `protobuf:"bytes,4,opt,name=context_filter,json=contextFilter,proto3" json:"context_filter,omitempty"`
 	Sources       []*v202505.Source             `protobuf:"bytes,5,rep,name=sources,proto3" json:"sources,omitempty"`
+	SourceTypes   []v202505.SourceType          `protobuf:"varint,6,rep,packed,name=source_types,json=sourceTypes,proto3,enum=kentik.alerting.public.v202505.SourceType" json:"source_types,omitempty"`
 	Severities    []v202303.Severity            `protobuf:"varint,7,rep,packed,name=severities,proto3,enum=kentik.alerting.types.v202303.Severity" json:"severities,omitempty"`
 	KeyFilter     *v202303.MultiAttributeFilter `protobuf:"bytes,8,opt,name=key_filter,json=keyFilter,proto3" json:"key_filter,omitempty"`
 	StartTimeAt   *timestamppb.Timestamp        `protobuf:"bytes,9,opt,name=start_time_at,json=startTimeAt,proto3" json:"start_time_at,omitempty"`
@@ -166,6 +167,13 @@ func (x *Suppression) GetContextFilter() *v202602.ContextFilter {
 func (x *Suppression) GetSources() []*v202505.Source {
 	if x != nil {
 		return x.Sources
+	}
+	return nil
+}
+
+func (x *Suppression) GetSourceTypes() []v202505.SourceType {
+	if x != nil {
+		return x.SourceTypes
 	}
 	return nil
 }
@@ -778,13 +786,14 @@ var File_kentik_alerting_public_v202611_suppressions_proto protoreflect.FileDesc
 
 const file_kentik_alerting_public_v202611_suppressions_proto_rawDesc = "" +
 	"\n" +
-	"1kentik/alerting/public/v202611/suppressions.proto\x12\x1ekentik.alerting.public.v202611\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a,kentik/alerting/context/v202602/filter.proto\x1a+kentik/alerting/public/v202505/common.proto\x1a)kentik/alerting/types/v202303/types.proto\x1a.kentik/alerting/types/v202506/pagination.proto\x1a+kentik/alerting/types/v202506/sorting.proto\x1a%kentik/core/v202303/annotations.proto\x1a.protoc-gen-openapiv2/options/annotations.proto\"\xf6\x1b\n" +
+	"1kentik/alerting/public/v202611/suppressions.proto\x12\x1ekentik.alerting.public.v202611\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a,kentik/alerting/context/v202602/filter.proto\x1a+kentik/alerting/public/v202505/common.proto\x1a)kentik/alerting/types/v202303/types.proto\x1a.kentik/alerting/types/v202506/pagination.proto\x1a+kentik/alerting/types/v202506/sorting.proto\x1a%kentik/core/v202303/annotations.proto\x1a.protoc-gen-openapiv2/options/annotations.proto\"\xf9\x1c\n" +
 	"\vSuppression\x12\x9f\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\x8e\x01\x92A\x87\x012\x84\x01The ID of the suppression configuration. Required to identify the existing suppression on Replace; assigned by the server on Create.\xe0A\bR\x02id\x12z\n" +
 	"\fdisplay_name\x18\x02 \x01(\tBW\x92AQ2OThe name of the suppression configuration. Omission on Replace clears the name.\xe0A\x01R\vdisplayName\x12x\n" +
 	"\acomment\x18\x03 \x01(\tB^\x92AX2VThe comment for the suppression configuration. Omission on Replace clears the comment.\xe0A\x01R\acomment\x12\xdf\x03\n" +
 	"\x0econtext_filter\x18\x04 \x01(\v2..kentik.alerting.context.v202602.ContextFilterB\x87\x03\x92A\x80\x032\xfd\x02Preferred structured filter on context recorded with the alert, not live inventory. Conjunctions are ORed; subject clauses and producer predicates within a conjunction are ANDed. Missing context does not match configured predicates, including negated predicates. If key_filter is also configured, both filters must match. Omission or an empty filter removes the context constraint.\xe0A\x01R\rcontextFilter\x12\xa9\x02\n" +
-	"\asources\x18\x05 \x03(\v2&.kentik.alerting.public.v202505.SourceB\xe6\x01\x92A\xdf\x012\xdc\x01The source policies whose alerts may be suppressed. IDs are public policy IDs, not internal Alert Manager rule IDs. Any listed source may match. Empty means all source policies, subject to the other matching constraints.\xe0A\x01R\asources\x12\xea\x01\n" +
+	"\asources\x18\x05 \x03(\v2&.kentik.alerting.public.v202505.SourceB\xe6\x01\x92A\xdf\x012\xdc\x01The source policies whose alerts may be suppressed. IDs are public policy IDs, not internal Alert Manager rule IDs. Any listed source may match. Empty means all source policies, subject to the other matching constraints.\xe0A\x01R\asources\x12\x86\x01\n" +
+	"\fsource_types\x18\x06 \x03(\x0e2*.kentik.alerting.public.v202505.SourceTypeB7\x92A12/The source types the suppression is applied to.\xe0A\x01R\vsourceTypes\x12\xea\x01\n" +
 	"\n" +
 	"severities\x18\a \x03(\x0e2'.kentik.alerting.types.v202303.SeverityB\xa0\x01\x92A\x99\x012\x96\x01The alarm severities the suppression applies to. Any listed severity may match. Empty means all severities, subject to the other matching constraints.\xe0A\x01R\n" +
 	"severities\x12\xef\x02\n" +
@@ -798,7 +807,7 @@ const file_kentik_alerting_public_v202611_suppressions_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampB@\x92A:28The time when the suppression configuration was created.\xe0A\x03R\tcreatedAt\x12\x83\x01\n" +
 	"\vmodified_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampBF\x92A@2>The time when the suppression configuration was last modified.\xe0A\x03R\n" +
-	"modifiedAtJ\x04\b\x06\x10\a\"\xa2\x01\n" +
+	"modifiedAt\"\xa2\x01\n" +
 	"\x1fSuppressionServiceCreateRequest\x12\x7f\n" +
 	"\vsuppression\x18\x01 \x01(\v2+.kentik.alerting.public.v202611.SuppressionB0\x92A*2(The suppression configuration to create.\xe0A\x02R\vsuppression\"\xdb\x01\n" +
 	" SuppressionServiceCreateResponse\x12\xb6\x01\n" +
@@ -888,55 +897,57 @@ var file_kentik_alerting_public_v202611_suppressions_proto_goTypes = []any{
 	(*SuppressionServiceDeleteResponse)(nil),  // 12: kentik.alerting.public.v202611.SuppressionServiceDeleteResponse
 	(*v202602.ContextFilter)(nil),             // 13: kentik.alerting.context.v202602.ContextFilter
 	(*v202505.Source)(nil),                    // 14: kentik.alerting.public.v202505.Source
-	(v202303.Severity)(0),                     // 15: kentik.alerting.types.v202303.Severity
-	(*v202303.MultiAttributeFilter)(nil),      // 16: kentik.alerting.types.v202303.MultiAttributeFilter
-	(*timestamppb.Timestamp)(nil),             // 17: google.protobuf.Timestamp
-	(*v202506.PaginationConfig)(nil),          // 18: kentik.alerting.types.v202506.PaginationConfig
-	(*v202506.SortingConfig)(nil),             // 19: kentik.alerting.types.v202506.SortingConfig
-	(*v202303.TimeRange)(nil),                 // 20: kentik.alerting.types.v202303.TimeRange
-	(*v202506.PaginationInfo)(nil),            // 21: kentik.alerting.types.v202506.PaginationInfo
+	(v202505.SourceType)(0),                   // 15: kentik.alerting.public.v202505.SourceType
+	(v202303.Severity)(0),                     // 16: kentik.alerting.types.v202303.Severity
+	(*v202303.MultiAttributeFilter)(nil),      // 17: kentik.alerting.types.v202303.MultiAttributeFilter
+	(*timestamppb.Timestamp)(nil),             // 18: google.protobuf.Timestamp
+	(*v202506.PaginationConfig)(nil),          // 19: kentik.alerting.types.v202506.PaginationConfig
+	(*v202506.SortingConfig)(nil),             // 20: kentik.alerting.types.v202506.SortingConfig
+	(*v202303.TimeRange)(nil),                 // 21: kentik.alerting.types.v202303.TimeRange
+	(*v202506.PaginationInfo)(nil),            // 22: kentik.alerting.types.v202506.PaginationInfo
 }
 var file_kentik_alerting_public_v202611_suppressions_proto_depIdxs = []int32{
 	13, // 0: kentik.alerting.public.v202611.Suppression.context_filter:type_name -> kentik.alerting.context.v202602.ContextFilter
 	14, // 1: kentik.alerting.public.v202611.Suppression.sources:type_name -> kentik.alerting.public.v202505.Source
-	15, // 2: kentik.alerting.public.v202611.Suppression.severities:type_name -> kentik.alerting.types.v202303.Severity
-	16, // 3: kentik.alerting.public.v202611.Suppression.key_filter:type_name -> kentik.alerting.types.v202303.MultiAttributeFilter
-	17, // 4: kentik.alerting.public.v202611.Suppression.start_time_at:type_name -> google.protobuf.Timestamp
-	0,  // 5: kentik.alerting.public.v202611.Suppression.start_time_code:type_name -> kentik.alerting.public.v202611.TimestampSetting
-	17, // 6: kentik.alerting.public.v202611.Suppression.end_time_at:type_name -> google.protobuf.Timestamp
-	0,  // 7: kentik.alerting.public.v202611.Suppression.end_time_code:type_name -> kentik.alerting.public.v202611.TimestampSetting
-	17, // 8: kentik.alerting.public.v202611.Suppression.created_at:type_name -> google.protobuf.Timestamp
-	17, // 9: kentik.alerting.public.v202611.Suppression.modified_at:type_name -> google.protobuf.Timestamp
-	1,  // 10: kentik.alerting.public.v202611.SuppressionServiceCreateRequest.suppression:type_name -> kentik.alerting.public.v202611.Suppression
-	1,  // 11: kentik.alerting.public.v202611.SuppressionServiceCreateResponse.suppression:type_name -> kentik.alerting.public.v202611.Suppression
-	1,  // 12: kentik.alerting.public.v202611.SuppressionServiceGetResponse.suppression:type_name -> kentik.alerting.public.v202611.Suppression
-	18, // 13: kentik.alerting.public.v202611.SuppressionServiceListRequest.pagination:type_name -> kentik.alerting.types.v202506.PaginationConfig
-	19, // 14: kentik.alerting.public.v202611.SuppressionServiceListRequest.sorting:type_name -> kentik.alerting.types.v202506.SortingConfig
-	7,  // 15: kentik.alerting.public.v202611.SuppressionServiceListRequest.filters:type_name -> kentik.alerting.public.v202611.SuppressionFilters
-	14, // 16: kentik.alerting.public.v202611.SuppressionFilters.sources:type_name -> kentik.alerting.public.v202505.Source
-	20, // 17: kentik.alerting.public.v202611.SuppressionFilters.created_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	20, // 18: kentik.alerting.public.v202611.SuppressionFilters.modified_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	20, // 19: kentik.alerting.public.v202611.SuppressionFilters.start_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	20, // 20: kentik.alerting.public.v202611.SuppressionFilters.end_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	21, // 21: kentik.alerting.public.v202611.SuppressionServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
-	1,  // 22: kentik.alerting.public.v202611.SuppressionServiceListResponse.suppressions:type_name -> kentik.alerting.public.v202611.Suppression
-	1,  // 23: kentik.alerting.public.v202611.SuppressionServiceReplaceRequest.suppression:type_name -> kentik.alerting.public.v202611.Suppression
-	1,  // 24: kentik.alerting.public.v202611.SuppressionServiceReplaceResponse.suppression:type_name -> kentik.alerting.public.v202611.Suppression
-	2,  // 25: kentik.alerting.public.v202611.SuppressionService.Create:input_type -> kentik.alerting.public.v202611.SuppressionServiceCreateRequest
-	4,  // 26: kentik.alerting.public.v202611.SuppressionService.Get:input_type -> kentik.alerting.public.v202611.SuppressionServiceGetRequest
-	6,  // 27: kentik.alerting.public.v202611.SuppressionService.List:input_type -> kentik.alerting.public.v202611.SuppressionServiceListRequest
-	9,  // 28: kentik.alerting.public.v202611.SuppressionService.Replace:input_type -> kentik.alerting.public.v202611.SuppressionServiceReplaceRequest
-	11, // 29: kentik.alerting.public.v202611.SuppressionService.Delete:input_type -> kentik.alerting.public.v202611.SuppressionServiceDeleteRequest
-	3,  // 30: kentik.alerting.public.v202611.SuppressionService.Create:output_type -> kentik.alerting.public.v202611.SuppressionServiceCreateResponse
-	5,  // 31: kentik.alerting.public.v202611.SuppressionService.Get:output_type -> kentik.alerting.public.v202611.SuppressionServiceGetResponse
-	8,  // 32: kentik.alerting.public.v202611.SuppressionService.List:output_type -> kentik.alerting.public.v202611.SuppressionServiceListResponse
-	10, // 33: kentik.alerting.public.v202611.SuppressionService.Replace:output_type -> kentik.alerting.public.v202611.SuppressionServiceReplaceResponse
-	12, // 34: kentik.alerting.public.v202611.SuppressionService.Delete:output_type -> kentik.alerting.public.v202611.SuppressionServiceDeleteResponse
-	30, // [30:35] is the sub-list for method output_type
-	25, // [25:30] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	15, // 2: kentik.alerting.public.v202611.Suppression.source_types:type_name -> kentik.alerting.public.v202505.SourceType
+	16, // 3: kentik.alerting.public.v202611.Suppression.severities:type_name -> kentik.alerting.types.v202303.Severity
+	17, // 4: kentik.alerting.public.v202611.Suppression.key_filter:type_name -> kentik.alerting.types.v202303.MultiAttributeFilter
+	18, // 5: kentik.alerting.public.v202611.Suppression.start_time_at:type_name -> google.protobuf.Timestamp
+	0,  // 6: kentik.alerting.public.v202611.Suppression.start_time_code:type_name -> kentik.alerting.public.v202611.TimestampSetting
+	18, // 7: kentik.alerting.public.v202611.Suppression.end_time_at:type_name -> google.protobuf.Timestamp
+	0,  // 8: kentik.alerting.public.v202611.Suppression.end_time_code:type_name -> kentik.alerting.public.v202611.TimestampSetting
+	18, // 9: kentik.alerting.public.v202611.Suppression.created_at:type_name -> google.protobuf.Timestamp
+	18, // 10: kentik.alerting.public.v202611.Suppression.modified_at:type_name -> google.protobuf.Timestamp
+	1,  // 11: kentik.alerting.public.v202611.SuppressionServiceCreateRequest.suppression:type_name -> kentik.alerting.public.v202611.Suppression
+	1,  // 12: kentik.alerting.public.v202611.SuppressionServiceCreateResponse.suppression:type_name -> kentik.alerting.public.v202611.Suppression
+	1,  // 13: kentik.alerting.public.v202611.SuppressionServiceGetResponse.suppression:type_name -> kentik.alerting.public.v202611.Suppression
+	19, // 14: kentik.alerting.public.v202611.SuppressionServiceListRequest.pagination:type_name -> kentik.alerting.types.v202506.PaginationConfig
+	20, // 15: kentik.alerting.public.v202611.SuppressionServiceListRequest.sorting:type_name -> kentik.alerting.types.v202506.SortingConfig
+	7,  // 16: kentik.alerting.public.v202611.SuppressionServiceListRequest.filters:type_name -> kentik.alerting.public.v202611.SuppressionFilters
+	14, // 17: kentik.alerting.public.v202611.SuppressionFilters.sources:type_name -> kentik.alerting.public.v202505.Source
+	21, // 18: kentik.alerting.public.v202611.SuppressionFilters.created_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	21, // 19: kentik.alerting.public.v202611.SuppressionFilters.modified_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	21, // 20: kentik.alerting.public.v202611.SuppressionFilters.start_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	21, // 21: kentik.alerting.public.v202611.SuppressionFilters.end_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	22, // 22: kentik.alerting.public.v202611.SuppressionServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
+	1,  // 23: kentik.alerting.public.v202611.SuppressionServiceListResponse.suppressions:type_name -> kentik.alerting.public.v202611.Suppression
+	1,  // 24: kentik.alerting.public.v202611.SuppressionServiceReplaceRequest.suppression:type_name -> kentik.alerting.public.v202611.Suppression
+	1,  // 25: kentik.alerting.public.v202611.SuppressionServiceReplaceResponse.suppression:type_name -> kentik.alerting.public.v202611.Suppression
+	2,  // 26: kentik.alerting.public.v202611.SuppressionService.Create:input_type -> kentik.alerting.public.v202611.SuppressionServiceCreateRequest
+	4,  // 27: kentik.alerting.public.v202611.SuppressionService.Get:input_type -> kentik.alerting.public.v202611.SuppressionServiceGetRequest
+	6,  // 28: kentik.alerting.public.v202611.SuppressionService.List:input_type -> kentik.alerting.public.v202611.SuppressionServiceListRequest
+	9,  // 29: kentik.alerting.public.v202611.SuppressionService.Replace:input_type -> kentik.alerting.public.v202611.SuppressionServiceReplaceRequest
+	11, // 30: kentik.alerting.public.v202611.SuppressionService.Delete:input_type -> kentik.alerting.public.v202611.SuppressionServiceDeleteRequest
+	3,  // 31: kentik.alerting.public.v202611.SuppressionService.Create:output_type -> kentik.alerting.public.v202611.SuppressionServiceCreateResponse
+	5,  // 32: kentik.alerting.public.v202611.SuppressionService.Get:output_type -> kentik.alerting.public.v202611.SuppressionServiceGetResponse
+	8,  // 33: kentik.alerting.public.v202611.SuppressionService.List:output_type -> kentik.alerting.public.v202611.SuppressionServiceListResponse
+	10, // 34: kentik.alerting.public.v202611.SuppressionService.Replace:output_type -> kentik.alerting.public.v202611.SuppressionServiceReplaceResponse
+	12, // 35: kentik.alerting.public.v202611.SuppressionService.Delete:output_type -> kentik.alerting.public.v202611.SuppressionServiceDeleteResponse
+	31, // [31:36] is the sub-list for method output_type
+	26, // [26:31] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_kentik_alerting_public_v202611_suppressions_proto_init() }

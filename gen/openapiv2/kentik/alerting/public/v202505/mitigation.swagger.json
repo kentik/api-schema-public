@@ -1115,10 +1115,11 @@
         "POLICY_TYPE_CLOUD",
         "POLICY_TYPE_PROTECT",
         "POLICY_TYPE_TRAFFIC",
-        "POLICY_TYPE_KMETRICS"
+        "POLICY_TYPE_KMETRICS",
+        "POLICY_TYPE_INVALID_MAPPING"
       ],
       "default": "POLICY_TYPE_UNSPECIFIED",
-      "title": "- POLICY_TYPE_AGENT: NMS Agent Policy\n - POLICY_TYPE_COMPONENT: NMS Component Policy\n - POLICY_TYPE_DEVICE: NMS Device Policy\n - POLICY_TYPE_EVENT: NMS Event Policy\n - POLICY_TYPE_INTERFACE: NMS Interface Policy\n - POLICY_TYPE_CUSTOM: NMS Custom Policy\n - POLICY_TYPE_CLOUD: Flow Alerting Cloud Policy\n - POLICY_TYPE_PROTECT: Flow Alerting Protect Policy\n - POLICY_TYPE_TRAFFIC: Flow Alerting Traffic Policy\n - POLICY_TYPE_KMETRICS: Flow Alerting KMetrics Policy"
+      "description": " - POLICY_TYPE_AGENT: NMS Agent Policy\n - POLICY_TYPE_COMPONENT: NMS Component Policy\n - POLICY_TYPE_DEVICE: NMS Device Policy\n - POLICY_TYPE_EVENT: NMS Event Policy\n - POLICY_TYPE_INTERFACE: NMS Interface Policy\n - POLICY_TYPE_CUSTOM: NMS Custom Policy\n - POLICY_TYPE_CLOUD: Flow Alerting Cloud Policy\n - POLICY_TYPE_PROTECT: Flow Alerting Protect Policy\n - POLICY_TYPE_TRAFFIC: Flow Alerting Traffic Policy\n - POLICY_TYPE_KMETRICS: Flow Alerting KMetrics Policy\n - POLICY_TYPE_INVALID_MAPPING: Invalid mapping for policy type indicates the policy type could not be determined\n(e.g. policy has been deleted and cannot be resolved)."
     },
     "v202505Source": {
       "type": "object",

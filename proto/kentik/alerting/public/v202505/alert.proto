@@ -284,7 +284,13 @@ message AlertFilters {
       default: "[]"
     }
   ];
-  reserved 3; // PolicyTypes filter placeholder here for future
+  repeated SourceType source_types = 3[
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The source types of the alerts to filter by.",
+      default: "[]"
+    }
+  ];
   repeated Source sources = 4[
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {

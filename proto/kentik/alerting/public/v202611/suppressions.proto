@@ -160,7 +160,12 @@ message Suppression {
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The source policies whose alerts may be suppressed. IDs are public policy IDs, not internal Alert Manager rule IDs. Any listed source may match. Empty means all source policies, subject to the other matching constraints."}
   ];
-  reserved 6; // Placeholder for Policy Types
+  repeated kentik.alerting.public.v202505.SourceType source_types = 6 [
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The source types the suppression is applied to."
+    }
+  ];
   repeated kentik.alerting.types.v202303.Severity severities = 7 [
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The alarm severities the suppression applies to. Any listed severity may match. Empty means all severities, subject to the other matching constraints."}

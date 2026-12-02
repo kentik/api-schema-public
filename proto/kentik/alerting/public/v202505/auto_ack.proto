@@ -250,7 +250,12 @@ message AlertAutoAckFilters {
       description: "The IDs of the auto-ack configurations to list."
     }
   ];
-  reserved 2; // PolicyTypes filter placeholder here for future
+  repeated SourceType source_types = 2[
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The source types of the auto-ack configurations to filter by."
+    }
+  ];
   repeated Source sources = 3[
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {

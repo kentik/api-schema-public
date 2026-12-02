@@ -381,6 +381,13 @@
                                 },
                                 "description": "The source policies whose alerts may be suppressed. IDs are public policy IDs, not internal Alert Manager rule IDs. Any listed source may match. Empty means all source policies, subject to the other matching constraints."
                             },
+                            "sourceTypes": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/v202505SourceType"
+                                },
+                                "description": "The source types the suppression is applied to."
+                            },
                             "severities": {
                                 "type": "array",
                                 "items": {
@@ -695,10 +702,11 @@
                     "POLICY_TYPE_CLOUD",
                     "POLICY_TYPE_PROTECT",
                     "POLICY_TYPE_TRAFFIC",
-                    "POLICY_TYPE_KMETRICS"
+                    "POLICY_TYPE_KMETRICS",
+                    "POLICY_TYPE_INVALID_MAPPING"
                 ],
                 "default": "POLICY_TYPE_UNSPECIFIED",
-                "title": "- POLICY_TYPE_AGENT: NMS Agent Policy\n - POLICY_TYPE_COMPONENT: NMS Component Policy\n - POLICY_TYPE_DEVICE: NMS Device Policy\n - POLICY_TYPE_EVENT: NMS Event Policy\n - POLICY_TYPE_INTERFACE: NMS Interface Policy\n - POLICY_TYPE_CUSTOM: NMS Custom Policy\n - POLICY_TYPE_CLOUD: Flow Alerting Cloud Policy\n - POLICY_TYPE_PROTECT: Flow Alerting Protect Policy\n - POLICY_TYPE_TRAFFIC: Flow Alerting Traffic Policy\n - POLICY_TYPE_KMETRICS: Flow Alerting KMetrics Policy"
+                "description": " - POLICY_TYPE_AGENT: NMS Agent Policy\n - POLICY_TYPE_COMPONENT: NMS Component Policy\n - POLICY_TYPE_DEVICE: NMS Device Policy\n - POLICY_TYPE_EVENT: NMS Event Policy\n - POLICY_TYPE_INTERFACE: NMS Interface Policy\n - POLICY_TYPE_CUSTOM: NMS Custom Policy\n - POLICY_TYPE_CLOUD: Flow Alerting Cloud Policy\n - POLICY_TYPE_PROTECT: Flow Alerting Protect Policy\n - POLICY_TYPE_TRAFFIC: Flow Alerting Traffic Policy\n - POLICY_TYPE_KMETRICS: Flow Alerting KMetrics Policy\n - POLICY_TYPE_INVALID_MAPPING: Invalid mapping for policy type indicates the policy type could not be determined\n(e.g. policy has been deleted and cannot be resolved)."
             },
             "v202505Source": {
                 "type": "object",
@@ -715,6 +723,21 @@
                     "policyType",
                     "id"
                 ]
+            },
+            "v202505SourceType": {
+                "type": "string",
+                "enum": [
+                    "SOURCE_TYPE_UNSPECIFIED",
+                    "SOURCE_TYPE_NMS",
+                    "SOURCE_TYPE_EVENT",
+                    "SOURCE_TYPE_CLOUD",
+                    "SOURCE_TYPE_PROTECT",
+                    "SOURCE_TYPE_TRAFFIC",
+                    "SOURCE_TYPE_KMETRICS",
+                    "SOURCE_TYPE_SYNTHETICS"
+                ],
+                "default": "SOURCE_TYPE_UNSPECIFIED",
+                "title": "- SOURCE_TYPE_NMS: NMS Native policies (Agent, Component, Device, Interface, Custom)\n - SOURCE_TYPE_EVENT: Event policies\n - SOURCE_TYPE_CLOUD: Flow Alerting Cloud policies\n - SOURCE_TYPE_PROTECT: Flow Alerting Protect policies\n - SOURCE_TYPE_TRAFFIC: Flow Alerting Traffic policies\n - SOURCE_TYPE_KMETRICS: Flow Alerting KMetrics policies\n - SOURCE_TYPE_SYNTHETICS: Synthetic Tests"
             },
             "v202602AsnPredicate": {
                 "type": "object",
@@ -1029,6 +1052,13 @@
                             "$ref": "#/components/schemas/v202505Source"
                         },
                         "description": "The source policies whose alerts may be suppressed. IDs are public policy IDs, not internal Alert Manager rule IDs. Any listed source may match. Empty means all source policies, subject to the other matching constraints."
+                    },
+                    "sourceTypes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/v202505SourceType"
+                        },
+                        "description": "The source types the suppression is applied to."
                     },
                     "severities": {
                         "type": "array",

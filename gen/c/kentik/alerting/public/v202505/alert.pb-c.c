@@ -1457,7 +1457,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__alert_servic
   (ProtobufCMessageInit) kentik__alerting__public__v202505__alert_service_list_request__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_filters__field_descriptors[14] =
+static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_filters__field_descriptors[15] =
 {
   {
     "severities",
@@ -1481,6 +1481,18 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_f
     NULL,
     &protobuf_c_empty_string,
     0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "source_types",
+    3,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Public__V202505__AlertFilters, n_source_types),
+    offsetof(Kentik__Alerting__Public__V202505__AlertFilters, source_types),
+    &kentik__alerting__public__v202505__source_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -1629,26 +1641,26 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_f
   },
 };
 static const unsigned kentik__alerting__public__v202505__alert_filters__field_indices_by_name[] = {
-  9,   /* field[9] = ack_states */
-  11,   /* field[11] = acked_by_user_ids */
-  10,   /* field[10] = active_at */
+  10,   /* field[10] = ack_states */
+  12,   /* field[12] = acked_by_user_ids */
+  11,   /* field[11] = active_at */
   1,   /* field[1] = alert_ids */
-  13,   /* field[13] = context_search */
-  6,   /* field[6] = ended_at */
-  7,   /* field[7] = highest_severities */
-  12,   /* field[12] = include_removed_policies */
-  3,   /* field[3] = keys */
-  8,   /* field[8] = recent_severities */
+  14,   /* field[14] = context_search */
+  7,   /* field[7] = ended_at */
+  8,   /* field[8] = highest_severities */
+  13,   /* field[13] = include_removed_policies */
+  4,   /* field[4] = keys */
+  9,   /* field[9] = recent_severities */
   0,   /* field[0] = severities */
-  2,   /* field[2] = sources */
-  5,   /* field[5] = started_at */
-  4,   /* field[4] = states */
+  2,   /* field[2] = source_types */
+  3,   /* field[3] = sources */
+  6,   /* field[6] = started_at */
+  5,   /* field[5] = states */
 };
-static const ProtobufCIntRange kentik__alerting__public__v202505__alert_filters__number_ranges[2 + 1] =
+static const ProtobufCIntRange kentik__alerting__public__v202505__alert_filters__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 4, 2 },
-  { 0, 14 }
+  { 0, 15 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__public__v202505__alert_filters__descriptor =
 {
@@ -1658,10 +1670,10 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__alert_filter
   "Kentik__Alerting__Public__V202505__AlertFilters",
   "kentik.alerting.public.v202505",
   sizeof(Kentik__Alerting__Public__V202505__AlertFilters),
-  14,
+  15,
   kentik__alerting__public__v202505__alert_filters__field_descriptors,
   kentik__alerting__public__v202505__alert_filters__field_indices_by_name,
-  2,  kentik__alerting__public__v202505__alert_filters__number_ranges,
+  1,  kentik__alerting__public__v202505__alert_filters__number_ranges,
   (ProtobufCMessageInit) kentik__alerting__public__v202505__alert_filters__init,
   NULL,NULL,NULL    /* reserved[123] */
 };

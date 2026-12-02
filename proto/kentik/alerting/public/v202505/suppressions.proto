@@ -145,12 +145,31 @@ message Suppression {
     (google.api.field_behavior) = OUTPUT_ONLY,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
       description: "The ID of the user who most recently updated the suppression configuration."
+    },
+    deprecated = true
+  ];
+  string display_name = 11[
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The name of the suppression configuration."
+    }
+  ];
+  string comment = 6[
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The comment for the suppression configuration."
     }
   ];
   Source source = 3[
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
       description: "The source policy the suppression is applied to."
+    }
+  ];
+  repeated SourceType source_types = 13 [
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The source types the suppression is applied to."
     }
   ];
   kentik.alerting.types.v202303.MultiAttributeFilter key_filter = 4[
@@ -163,12 +182,13 @@ message Suppression {
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
       description: "Whether the suppression is strict (all alert key dimensions must have some filter applied and matching)."
-    }
+    },
+    deprecated = true
   ];
-  string comment = 6[
+  repeated kentik.alerting.types.v202303.Severity severities = 12[
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      description: "The comment for the suppression configuration."
+      description: "The alarm severities the suppression applies to."
     }
   ];
   google.protobuf.Timestamp start_time_at = 7[
@@ -193,18 +213,6 @@ message Suppression {
     (google.api.field_behavior) = OUTPUT_ONLY,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
       description: "The time when the suppression configuration was last modified."
-    }
-  ];
-  string display_name = 11[
-    (google.api.field_behavior) = OPTIONAL,
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      description: "The name of the suppression configuration."
-    }
-  ];
-  repeated kentik.alerting.types.v202303.Severity severities = 12[
-    (google.api.field_behavior) = OPTIONAL,
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      description: "The alarm severities the suppression applies to."
     }
   ];
 }
@@ -273,7 +281,12 @@ message SuppressionFilters {
       description: "The IDs of the suppression configurations to list."
     }
   ];
-  reserved 2; // PolicyTypes filter placeholder here for future
+  repeated SourceType source_types = 2[
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The source types of the suppression configurations to filter by."
+    }
+  ];
   repeated Source sources = 3[
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {

@@ -547,7 +547,7 @@ void   kentik__alerting__public__v202505__suppression_service_delete_response__f
   assert(message->base.descriptor == &kentik__alerting__public__v202505__suppression_service_delete_response__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
-static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppression__field_descriptors[12] =
+static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppression__field_descriptors[13] =
 {
   {
     "id",
@@ -570,7 +570,7 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppres
     offsetof(Kentik__Alerting__Public__V202505__Suppression, user_id),
     NULL,
     &protobuf_c_empty_string,
-    0,             /* flags */
+    PROTOBUF_C_FIELD_FLAG_DEPRECATED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -606,7 +606,7 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppres
     offsetof(Kentik__Alerting__Public__V202505__Suppression, strict),
     NULL,
     NULL,
-    0,             /* flags */
+    PROTOBUF_C_FIELD_FLAG_DEPRECATED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -693,6 +693,18 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppres
     PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "source_types",
+    13,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Public__V202505__Suppression, n_source_types),
+    offsetof(Kentik__Alerting__Public__V202505__Suppression, source_types),
+    &kentik__alerting__public__v202505__source_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__alerting__public__v202505__suppression__field_indices_by_name[] = {
   5,   /* field[5] = comment */
@@ -704,6 +716,7 @@ static const unsigned kentik__alerting__public__v202505__suppression__field_indi
   9,   /* field[9] = modified_at */
   11,   /* field[11] = severities */
   2,   /* field[2] = source */
+  12,   /* field[12] = source_types */
   6,   /* field[6] = start_time_at */
   4,   /* field[4] = strict */
   1,   /* field[1] = user_id */
@@ -711,7 +724,7 @@ static const unsigned kentik__alerting__public__v202505__suppression__field_indi
 static const ProtobufCIntRange kentik__alerting__public__v202505__suppression__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 12 }
+  { 0, 13 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__public__v202505__suppression__descriptor =
 {
@@ -721,7 +734,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__suppression_
   "Kentik__Alerting__Public__V202505__Suppression",
   "kentik.alerting.public.v202505",
   sizeof(Kentik__Alerting__Public__V202505__Suppression),
-  12,
+  13,
   kentik__alerting__public__v202505__suppression__field_descriptors,
   kentik__alerting__public__v202505__suppression__field_indices_by_name,
   1,  kentik__alerting__public__v202505__suppression__number_ranges,
@@ -944,7 +957,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__suppression_
   (ProtobufCMessageInit) kentik__alerting__public__v202505__suppression_service_list_request__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppression_filters__field_descriptors[7] =
+static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppression_filters__field_descriptors[8] =
 {
   {
     "suppression_ids",
@@ -956,6 +969,18 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppres
     NULL,
     &protobuf_c_empty_string,
     0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "source_types",
+    2,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Public__V202505__SuppressionFilters, n_source_types),
+    offsetof(Kentik__Alerting__Public__V202505__SuppressionFilters, source_types),
+    &kentik__alerting__public__v202505__source_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -1032,19 +1057,19 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__suppres
   },
 };
 static const unsigned kentik__alerting__public__v202505__suppression_filters__field_indices_by_name[] = {
-  3,   /* field[3] = created_at */
-  6,   /* field[6] = end_time_at */
-  4,   /* field[4] = modified_at */
-  1,   /* field[1] = sources */
-  5,   /* field[5] = start_time_at */
+  4,   /* field[4] = created_at */
+  7,   /* field[7] = end_time_at */
+  5,   /* field[5] = modified_at */
+  1,   /* field[1] = source_types */
+  2,   /* field[2] = sources */
+  6,   /* field[6] = start_time_at */
   0,   /* field[0] = suppression_ids */
-  2,   /* field[2] = user_ids */
+  3,   /* field[3] = user_ids */
 };
-static const ProtobufCIntRange kentik__alerting__public__v202505__suppression_filters__number_ranges[2 + 1] =
+static const ProtobufCIntRange kentik__alerting__public__v202505__suppression_filters__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 3, 1 },
-  { 0, 7 }
+  { 0, 8 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__public__v202505__suppression_filters__descriptor =
 {
@@ -1054,10 +1079,10 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__suppression_
   "Kentik__Alerting__Public__V202505__SuppressionFilters",
   "kentik.alerting.public.v202505",
   sizeof(Kentik__Alerting__Public__V202505__SuppressionFilters),
-  7,
+  8,
   kentik__alerting__public__v202505__suppression_filters__field_descriptors,
   kentik__alerting__public__v202505__suppression_filters__field_indices_by_name,
-  2,  kentik__alerting__public__v202505__suppression_filters__number_ranges,
+  1,  kentik__alerting__public__v202505__suppression_filters__number_ranges,
   (ProtobufCMessageInit) kentik__alerting__public__v202505__suppression_filters__init,
   NULL,NULL,NULL    /* reserved[123] */
 };

@@ -78,6 +78,8 @@ struct  Kentik__Alerting__Public__V202611__Suppression
   Kentik__Alerting__Context__V202602__ContextFilter *context_filter;
   size_t n_sources;
   Kentik__Alerting__Public__V202505__Source **sources;
+  size_t n_source_types;
+  Kentik__Alerting__Public__V202505__SourceType *source_types;
   size_t n_severities;
   Kentik__Alerting__Types__V202303__Severity *severities;
   Kentik__Alerting__Types__V202303__MultiAttributeFilter *key_filter;
@@ -90,7 +92,7 @@ struct  Kentik__Alerting__Public__V202611__Suppression
 };
 #define KENTIK__ALERTING__PUBLIC__V202611__SUPPRESSION__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__alerting__public__v202611__suppression__descriptor) \
-    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0,NULL, 0,NULL, NULL, NULL, KENTIK__ALERTING__PUBLIC__V202611__TIMESTAMP_SETTING__TIMESTAMP_SETTING_UNSPECIFIED, NULL, KENTIK__ALERTING__PUBLIC__V202611__TIMESTAMP_SETTING__TIMESTAMP_SETTING_UNSPECIFIED, NULL, NULL }
+    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0,NULL, 0,NULL, 0,NULL, NULL, NULL, KENTIK__ALERTING__PUBLIC__V202611__TIMESTAMP_SETTING__TIMESTAMP_SETTING_UNSPECIFIED, NULL, KENTIK__ALERTING__PUBLIC__V202611__TIMESTAMP_SETTING__TIMESTAMP_SETTING_UNSPECIFIED, NULL, NULL }
 
 
 struct  Kentik__Alerting__Public__V202611__SuppressionServiceCreateRequest

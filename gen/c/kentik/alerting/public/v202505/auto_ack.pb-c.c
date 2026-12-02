@@ -892,7 +892,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__alert_auto_a
   (ProtobufCMessageInit) kentik__alerting__public__v202505__alert_auto_ack_service_list_request__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_auto_ack_filters__field_descriptors[8] =
+static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_auto_ack_filters__field_descriptors[9] =
 {
   {
     "auto_ack_ids",
@@ -904,6 +904,18 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_a
     NULL,
     &protobuf_c_empty_string,
     0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "source_types",
+    2,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Public__V202505__AlertAutoAckFilters, n_source_types),
+    offsetof(Kentik__Alerting__Public__V202505__AlertAutoAckFilters, source_types),
+    &kentik__alerting__public__v202505__source_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -993,19 +1005,19 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__alert_a
 };
 static const unsigned kentik__alerting__public__v202505__alert_auto_ack_filters__field_indices_by_name[] = {
   0,   /* field[0] = auto_ack_ids */
-  4,   /* field[4] = created_at */
-  7,   /* field[7] = end_time_at */
-  2,   /* field[2] = keys */
-  5,   /* field[5] = modified_at */
-  1,   /* field[1] = sources */
-  6,   /* field[6] = start_time_at */
-  3,   /* field[3] = user_ids */
+  5,   /* field[5] = created_at */
+  8,   /* field[8] = end_time_at */
+  3,   /* field[3] = keys */
+  6,   /* field[6] = modified_at */
+  1,   /* field[1] = source_types */
+  2,   /* field[2] = sources */
+  7,   /* field[7] = start_time_at */
+  4,   /* field[4] = user_ids */
 };
-static const ProtobufCIntRange kentik__alerting__public__v202505__alert_auto_ack_filters__number_ranges[2 + 1] =
+static const ProtobufCIntRange kentik__alerting__public__v202505__alert_auto_ack_filters__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 3, 1 },
-  { 0, 8 }
+  { 0, 9 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__public__v202505__alert_auto_ack_filters__descriptor =
 {
@@ -1015,10 +1027,10 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__alert_auto_a
   "Kentik__Alerting__Public__V202505__AlertAutoAckFilters",
   "kentik.alerting.public.v202505",
   sizeof(Kentik__Alerting__Public__V202505__AlertAutoAckFilters),
-  8,
+  9,
   kentik__alerting__public__v202505__alert_auto_ack_filters__field_descriptors,
   kentik__alerting__public__v202505__alert_auto_ack_filters__field_indices_by_name,
-  2,  kentik__alerting__public__v202505__alert_auto_ack_filters__number_ranges,
+  1,  kentik__alerting__public__v202505__alert_auto_ack_filters__number_ranges,
   (ProtobufCMessageInit) kentik__alerting__public__v202505__alert_auto_ack_filters__init,
   NULL,NULL,NULL    /* reserved[123] */
 };

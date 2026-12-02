@@ -186,7 +186,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__notification
   (ProtobufCMessageInit) kentik__alerting__public__v202505__notification_channel_association__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCEnumValue kentik__alerting__public__v202505__policy_type__enum_values_by_number[11] =
+static const ProtobufCEnumValue kentik__alerting__public__v202505__policy_type__enum_values_by_number[12] =
 {
   { "POLICY_TYPE_UNSPECIFIED", "KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_UNSPECIFIED", 0 },
   { "POLICY_TYPE_AGENT", "KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_AGENT", 1 },
@@ -199,11 +199,12 @@ static const ProtobufCEnumValue kentik__alerting__public__v202505__policy_type__
   { "POLICY_TYPE_PROTECT", "KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_PROTECT", 9 },
   { "POLICY_TYPE_TRAFFIC", "KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_TRAFFIC", 10 },
   { "POLICY_TYPE_KMETRICS", "KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_KMETRICS", 11 },
+  { "POLICY_TYPE_INVALID_MAPPING", "KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_INVALID_MAPPING", 100 },
 };
 static const ProtobufCIntRange kentik__alerting__public__v202505__policy_type__value_ranges[] = {
-{0, 0},{4, 3},{0, 11}
+{0, 0},{4, 3},{100, 11},{0, 12}
 };
-static const ProtobufCEnumValueIndex kentik__alerting__public__v202505__policy_type__enum_values_by_name[11] =
+static const ProtobufCEnumValueIndex kentik__alerting__public__v202505__policy_type__enum_values_by_name[12] =
 {
   { "POLICY_TYPE_AGENT", 1 },
   { "POLICY_TYPE_CLOUD", 7 },
@@ -212,6 +213,7 @@ static const ProtobufCEnumValueIndex kentik__alerting__public__v202505__policy_t
   { "POLICY_TYPE_DEVICE", 3 },
   { "POLICY_TYPE_EVENT", 4 },
   { "POLICY_TYPE_INTERFACE", 5 },
+  { "POLICY_TYPE_INVALID_MAPPING", 11 },
   { "POLICY_TYPE_KMETRICS", 10 },
   { "POLICY_TYPE_PROTECT", 8 },
   { "POLICY_TYPE_TRAFFIC", 9 },
@@ -224,12 +226,52 @@ const ProtobufCEnumDescriptor kentik__alerting__public__v202505__policy_type__de
   "PolicyType",
   "Kentik__Alerting__Public__V202505__PolicyType",
   "kentik.alerting.public.v202505",
-  11,
+  12,
   kentik__alerting__public__v202505__policy_type__enum_values_by_number,
-  11,
+  12,
   kentik__alerting__public__v202505__policy_type__enum_values_by_name,
-  2,
+  3,
   kentik__alerting__public__v202505__policy_type__value_ranges,
+  NULL,NULL,NULL,NULL   /* reserved[1234] */
+};
+static const ProtobufCEnumValue kentik__alerting__public__v202505__source_type__enum_values_by_number[8] =
+{
+  { "SOURCE_TYPE_UNSPECIFIED", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_UNSPECIFIED", 0 },
+  { "SOURCE_TYPE_NMS", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_NMS", 1 },
+  { "SOURCE_TYPE_EVENT", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_EVENT", 2 },
+  { "SOURCE_TYPE_CLOUD", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_CLOUD", 3 },
+  { "SOURCE_TYPE_PROTECT", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_PROTECT", 4 },
+  { "SOURCE_TYPE_TRAFFIC", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_TRAFFIC", 5 },
+  { "SOURCE_TYPE_KMETRICS", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_KMETRICS", 6 },
+  { "SOURCE_TYPE_SYNTHETICS", "KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_SYNTHETICS", 7 },
+};
+static const ProtobufCIntRange kentik__alerting__public__v202505__source_type__value_ranges[] = {
+{0, 0},{0, 8}
+};
+static const ProtobufCEnumValueIndex kentik__alerting__public__v202505__source_type__enum_values_by_name[8] =
+{
+  { "SOURCE_TYPE_CLOUD", 3 },
+  { "SOURCE_TYPE_EVENT", 2 },
+  { "SOURCE_TYPE_KMETRICS", 6 },
+  { "SOURCE_TYPE_NMS", 1 },
+  { "SOURCE_TYPE_PROTECT", 4 },
+  { "SOURCE_TYPE_SYNTHETICS", 7 },
+  { "SOURCE_TYPE_TRAFFIC", 5 },
+  { "SOURCE_TYPE_UNSPECIFIED", 0 },
+};
+const ProtobufCEnumDescriptor kentik__alerting__public__v202505__source_type__descriptor =
+{
+  PROTOBUF_C__ENUM_DESCRIPTOR_MAGIC,
+  "kentik.alerting.public.v202505.SourceType",
+  "SourceType",
+  "Kentik__Alerting__Public__V202505__SourceType",
+  "kentik.alerting.public.v202505",
+  8,
+  kentik__alerting__public__v202505__source_type__enum_values_by_number,
+  8,
+  kentik__alerting__public__v202505__source_type__enum_values_by_name,
+  1,
+  kentik__alerting__public__v202505__source_type__value_ranges,
   NULL,NULL,NULL,NULL   /* reserved[1234] */
 };
 static const ProtobufCEnumValue kentik__alerting__public__v202505__activation_mode__enum_values_by_number[3] =

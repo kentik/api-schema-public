@@ -65,9 +65,46 @@ typedef enum _Kentik__Alerting__Public__V202505__PolicyType {
   /*
    * Flow Alerting KMetrics Policy
    */
-  KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_KMETRICS = 11
+  KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_KMETRICS = 11,
+  /*
+   * Invalid mapping for policy type indicates the policy type could not be determined
+   * (e.g. policy has been deleted and cannot be resolved).
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE__POLICY_TYPE_INVALID_MAPPING = 100
     PROTOBUF_C__FORCE_ENUM_TO_BE_INT_SIZE(KENTIK__ALERTING__PUBLIC__V202505__POLICY_TYPE)
 } Kentik__Alerting__Public__V202505__PolicyType;
+typedef enum _Kentik__Alerting__Public__V202505__SourceType {
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_UNSPECIFIED = 0,
+  /*
+   * NMS Native policies (Agent, Component, Device, Interface, Custom)
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_NMS = 1,
+  /*
+   * Event policies
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_EVENT = 2,
+  /*
+   * Flow Alerting Cloud policies
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_CLOUD = 3,
+  /*
+   * Flow Alerting Protect policies
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_PROTECT = 4,
+  /*
+   * Flow Alerting Traffic policies
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_TRAFFIC = 5,
+  /*
+   * Flow Alerting KMetrics policies
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_KMETRICS = 6,
+  /*
+   * Synthetic Tests
+   */
+  KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE__SOURCE_TYPE_SYNTHETICS = 7
+    PROTOBUF_C__FORCE_ENUM_TO_BE_INT_SIZE(KENTIK__ALERTING__PUBLIC__V202505__SOURCE_TYPE)
+} Kentik__Alerting__Public__V202505__SourceType;
 typedef enum _Kentik__Alerting__Public__V202505__ActivationMode {
   KENTIK__ALERTING__PUBLIC__V202505__ACTIVATION_MODE__ACTIVATION_MODE_UNSPECIFIED = 0,
   /*
@@ -246,6 +283,7 @@ typedef void (*Kentik__Alerting__Public__V202505__NotificationChannelAssociation
 /* --- descriptors --- */
 
 extern const ProtobufCEnumDescriptor    kentik__alerting__public__v202505__policy_type__descriptor;
+extern const ProtobufCEnumDescriptor    kentik__alerting__public__v202505__source_type__descriptor;
 extern const ProtobufCEnumDescriptor    kentik__alerting__public__v202505__activation_mode__descriptor;
 extern const ProtobufCEnumDescriptor    kentik__alerting__public__v202505__aggregation_type__descriptor;
 extern const ProtobufCEnumDescriptor    kentik__alerting__public__v202505__mitigation_type__descriptor;

@@ -1111,6 +1111,7 @@ class PolicyListFilters final : public ::google::protobuf::Message
   // accessors -------------------------------------------------------
   enum : int {
     kSourcesFieldNumber = 1,
+    kSourceTypesFieldNumber = 2,
     kUserIdsFieldNumber = 3,
     kCreatedAtFieldNumber = 4,
     kModifiedAtFieldNumber = 5,
@@ -1132,6 +1133,25 @@ class PolicyListFilters final : public ::google::protobuf::Message
   const ::kentik::alerting::public_::v202505::Source& sources(int index) const;
   ::kentik::alerting::public_::v202505::Source* add_sources();
   const ::google::protobuf::RepeatedPtrField<::kentik::alerting::public_::v202505::Source>& sources() const;
+  // repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+  int source_types_size() const;
+  private:
+  int _internal_source_types_size() const;
+
+  public:
+  void clear_source_types() ;
+  public:
+  ::kentik::alerting::public_::v202505::SourceType source_types(int index) const;
+  void set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value);
+  void add_source_types(::kentik::alerting::public_::v202505::SourceType value);
+  const ::google::protobuf::RepeatedField<int>& source_types() const;
+  ::google::protobuf::RepeatedField<int>* mutable_source_types();
+
+  private:
+  const ::google::protobuf::RepeatedField<int>& _internal_source_types() const;
+  ::google::protobuf::RepeatedField<int>* _internal_mutable_source_types();
+
+  public:
   // repeated string user_ids = 3 [json_name = "userIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
   int user_ids_size() const;
   private:
@@ -1189,7 +1209,7 @@ class PolicyListFilters final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      3, 4, 3,
+      3, 5, 3,
       65, 2>
       _table_;
 
@@ -1210,6 +1230,8 @@ class PolicyListFilters final : public ::google::protobuf::Message
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::kentik::alerting::public_::v202505::Source > sources_;
+    ::google::protobuf::RepeatedField<int> source_types_;
+    ::google::protobuf::internal::CachedSize _source_types_cached_byte_size_;
     ::google::protobuf::RepeatedPtrField<std::string> user_ids_;
     ::kentik::alerting::types::v202303::TimeRange* created_at_;
     ::kentik::alerting::types::v202303::TimeRange* modified_at_;
@@ -3550,6 +3572,51 @@ inline ::google::protobuf::RepeatedPtrField<::kentik::alerting::public_::v202505
 PolicyListFilters::_internal_mutable_sources() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.sources_;
+}
+
+// repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline int PolicyListFilters::_internal_source_types_size() const {
+  return _internal_source_types().size();
+}
+inline int PolicyListFilters::source_types_size() const {
+  return _internal_source_types_size();
+}
+inline void PolicyListFilters::clear_source_types() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.source_types_.Clear();
+}
+inline ::kentik::alerting::public_::v202505::SourceType PolicyListFilters::source_types(int index) const {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.PolicyListFilters.source_types)
+  return static_cast<::kentik::alerting::public_::v202505::SourceType>(_internal_source_types().Get(index));
+}
+inline void PolicyListFilters::set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value) {
+  _internal_mutable_source_types()->Set(index, value);
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.PolicyListFilters.source_types)
+}
+inline void PolicyListFilters::add_source_types(::kentik::alerting::public_::v202505::SourceType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_source_types()->Add(value);
+  // @@protoc_insertion_point(field_add:kentik.alerting.public.v202505.PolicyListFilters.source_types)
+}
+inline const ::google::protobuf::RepeatedField<int>& PolicyListFilters::source_types() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:kentik.alerting.public.v202505.PolicyListFilters.source_types)
+  return _internal_source_types();
+}
+inline ::google::protobuf::RepeatedField<int>* PolicyListFilters::mutable_source_types()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.alerting.public.v202505.PolicyListFilters.source_types)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_source_types();
+}
+inline const ::google::protobuf::RepeatedField<int>& PolicyListFilters::_internal_source_types()
+    const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.source_types_;
+}
+inline ::google::protobuf::RepeatedField<int>* PolicyListFilters::_internal_mutable_source_types() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.source_types_;
 }
 
 // repeated string user_ids = 3 [json_name = "userIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {

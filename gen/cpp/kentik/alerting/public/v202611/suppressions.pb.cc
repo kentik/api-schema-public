@@ -163,6 +163,8 @@ inline constexpr Suppression::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
         sources_{},
+        source_types_{},
+        _source_types_cached_byte_size_{0},
         severities_{},
         _severities_cached_byte_size_{0},
         id_(
@@ -376,6 +378,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.comment_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.context_filter_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.sources_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.source_types_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.severities_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.key_filter_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202611::Suppression, _impl_.start_time_at_),
@@ -388,6 +391,7 @@ const ::uint32_t
         ~0u,
         ~0u,
         0,
+        ~0u,
         ~0u,
         ~0u,
         1,
@@ -525,18 +529,18 @@ const ::uint32_t
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, 21, -1, sizeof(::kentik::alerting::public_::v202611::Suppression)},
-        {34, 43, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceCreateRequest)},
-        {44, 53, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceCreateResponse)},
-        {54, -1, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceGetRequest)},
-        {63, 72, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceGetResponse)},
-        {73, 84, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceListRequest)},
-        {87, 102, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionFilters)},
-        {109, 119, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceListResponse)},
-        {121, 130, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceReplaceRequest)},
-        {131, 140, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceReplaceResponse)},
-        {141, -1, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceDeleteRequest)},
-        {150, -1, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceDeleteResponse)},
+        {0, 22, -1, sizeof(::kentik::alerting::public_::v202611::Suppression)},
+        {36, 45, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceCreateRequest)},
+        {46, 55, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceCreateResponse)},
+        {56, -1, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceGetRequest)},
+        {65, 74, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceGetResponse)},
+        {75, 86, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceListRequest)},
+        {89, 104, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionFilters)},
+        {111, 121, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceListResponse)},
+        {123, 132, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceReplaceRequest)},
+        {133, 142, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceReplaceResponse)},
+        {143, -1, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceDeleteRequest)},
+        {152, -1, -1, sizeof(::kentik::alerting::public_::v202611::SuppressionServiceDeleteResponse)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::alerting::public_::v202611::_Suppression_default_instance_._instance,
@@ -566,8 +570,8 @@ const char descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202611_2fsupp
     "s/v202506/pagination.proto\032+kentik/alert"
     "ing/types/v202506/sorting.proto\032%kentik/"
     "core/v202303/annotations.proto\032.protoc-g"
-    "en-openapiv2/options/annotations.proto\"\366"
-    "\033\n\013Suppression\022\237\001\n\002id\030\001 \001(\tB\216\001\222A\207\0012\204\001The"
+    "en-openapiv2/options/annotations.proto\"\371"
+    "\034\n\013Suppression\022\237\001\n\002id\030\001 \001(\tB\216\001\222A\207\0012\204\001The"
     " ID of the suppression configuration. Re"
     "quired to identify the existing suppress"
     "ion on Replace; assigned by the server o"
@@ -597,225 +601,229 @@ const char descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202611_2fsupp
     "le IDs. Any listed source may match. Emp"
     "ty means all source policies, subject to"
     " the other matching constraints.\340A\001R\007sou"
-    "rces\022\352\001\n\nseverities\030\007 \003(\0162\'.kentik.alert"
-    "ing.types.v202303.SeverityB\240\001\222A\231\0012\226\001The "
-    "alarm severities the suppression applies"
-    " to. Any listed severity may match. Empt"
-    "y means all severities, subject to the o"
-    "ther matching constraints.\340A\001R\nseveritie"
-    "s\022\357\002\n\nkey_filter\030\010 \001(\01323.kentik.alerting"
-    ".types.v202303.MultiAttributeFilterB\232\002\222A"
-    "\223\0022\220\002Filters producer-specific alert gro"
-    "uping keys. Prefer context_filter for st"
-    "ructured filtering. If both filters are "
-    "supplied, both must match. Set key_filte"
-    "r.strict to require every grouping-key d"
-    "imension to match a filter; this strictn"
-    "ess does not apply to context_filter.\340A\001"
-    "R\tkeyFilter\022\336\002\n\rstart_time_at\030\t \001(\0132\032.go"
-    "ogle.protobuf.TimestampB\235\002\222A\226\0022\223\002The res"
-    "olved start time when suppression become"
-    "s active. On Create or Replace, omission"
-    " defaults to the earliest permitted star"
-    "t unless start_time_code overrides it. O"
-    "n Replace, use KEEP_UNCHANGED to retain "
-    "the existing start time. Worker propagat"
-    "ion may delay effectiveness.\340A\001R\013startTi"
-    "meAt\022\367\002\n\017start_time_code\030\n \001(\01620.kentik."
-    "alerting.public.v202611.TimestampSetting"
-    "B\234\002\222A\225\0022\222\002Input-only start-time command."
-    " A non-UNSPECIFIED command takes precede"
-    "nce over start_time_at. KEEP_UNCHANGED i"
-    "s valid only on Replace. ASAP requests t"
-    "he earliest permitted start, not immedia"
-    "te effectiveness. Responses omit this co"
-    "mmand and return the resolved start_time"
-    "_at.\340A\004R\rstartTimeCode\022\337\002\n\013end_time_at\030\013"
-    " \001(\0132\032.google.protobuf.TimestampB\242\002\222A\233\0022"
-    "\230\002The resolved time when suppression cea"
-    "ses to be active. Omission on Create or "
-    "Replace means no expiration unless end_t"
-    "ime_code overrides it. An explicit end m"
-    "ust be after the start and after the cur"
-    "rent time, satisfy the minimum suppressi"
-    "on window, and allow time for propagatio"
-    "n.\340A\001R\tendTimeAt\022\233\003\n\rend_time_code\030\014 \001(\016"
-    "20.kentik.alerting.public.v202611.Timest"
-    "ampSettingB\304\002\222A\275\0022\272\002Input-only end-time "
-    "command. A non-UNSPECIFIED command takes"
-    " precedence over end_time_at. KEEP_UNCHA"
-    "NGED and ASAP are valid only on Replace."
-    " ASAP requests the earliest permitted en"
-    "d but does not bypass minimum-window or "
-    "lifecycle validation. Responses omit thi"
-    "s command and return the resolved end_ti"
-    "me_at, if any.\340A\004R\013endTimeCode\022{\n\ncreate"
-    "d_at\030\r \001(\0132\032.google.protobuf.TimestampB@"
-    "\222A:28The time when the suppression confi"
-    "guration was created.\340A\003R\tcreatedAt\022\203\001\n\013"
-    "modified_at\030\016 \001(\0132\032.google.protobuf.Time"
-    "stampBF\222A@2>The time when the suppressio"
-    "n configuration was last modified.\340A\003R\nm"
-    "odifiedAtJ\004\010\006\020\007\"\242\001\n\037SuppressionServiceCr"
-    "eateRequest\022\177\n\013suppression\030\001 \001(\0132+.kenti"
-    "k.alerting.public.v202611.SuppressionB0\222"
-    "A*2(The suppression configuration to cre"
-    "ate.\340A\002R\013suppression\"\333\001\n SuppressionServ"
-    "iceCreateResponse\022\266\001\n\013suppression\030\001 \001(\0132"
-    "+.kentik.alerting.public.v202611.Suppres"
-    "sionBg\222Aa2_The created suppression confi"
-    "guration, with resolved timestamps and w"
-    "ithout timestamp commands.\340A\003R\013suppressi"
-    "on\"g\n\034SuppressionServiceGetRequest\022G\n\002id"
-    "\030\001 \001(\tB7\222A12/The ID of the suppression c"
-    "onfiguration to get.\340A\002R\002id\"\332\001\n\035Suppress"
-    "ionServiceGetResponse\022\270\001\n\013suppression\030\001 "
+    "rces\022\206\001\n\014source_types\030\006 \003(\0162*.kentik.ale"
+    "rting.public.v202505.SourceTypeB7\222A12/Th"
+    "e source types the suppression is applie"
+    "d to.\340A\001R\013sourceTypes\022\352\001\n\nseverities\030\007 \003"
+    "(\0162\'.kentik.alerting.types.v202303.Sever"
+    "ityB\240\001\222A\231\0012\226\001The alarm severities the su"
+    "ppression applies to. Any listed severit"
+    "y may match. Empty means all severities,"
+    " subject to the other matching constrain"
+    "ts.\340A\001R\nseverities\022\357\002\n\nkey_filter\030\010 \001(\0132"
+    "3.kentik.alerting.types.v202303.MultiAtt"
+    "ributeFilterB\232\002\222A\223\0022\220\002Filters producer-s"
+    "pecific alert grouping keys. Prefer cont"
+    "ext_filter for structured filtering. If "
+    "both filters are supplied, both must mat"
+    "ch. Set key_filter.strict to require eve"
+    "ry grouping-key dimension to match a fil"
+    "ter; this strictness does not apply to c"
+    "ontext_filter.\340A\001R\tkeyFilter\022\336\002\n\rstart_t"
+    "ime_at\030\t \001(\0132\032.google.protobuf.Timestamp"
+    "B\235\002\222A\226\0022\223\002The resolved start time when s"
+    "uppression becomes active. On Create or "
+    "Replace, omission defaults to the earlie"
+    "st permitted start unless start_time_cod"
+    "e overrides it. On Replace, use KEEP_UNC"
+    "HANGED to retain the existing start time"
+    ". Worker propagation may delay effective"
+    "ness.\340A\001R\013startTimeAt\022\367\002\n\017start_time_cod"
+    "e\030\n \001(\01620.kentik.alerting.public.v202611"
+    ".TimestampSettingB\234\002\222A\225\0022\222\002Input-only st"
+    "art-time command. A non-UNSPECIFIED comm"
+    "and takes precedence over start_time_at."
+    " KEEP_UNCHANGED is valid only on Replace"
+    ". ASAP requests the earliest permitted s"
+    "tart, not immediate effectiveness. Respo"
+    "nses omit this command and return the re"
+    "solved start_time_at.\340A\004R\rstartTimeCode\022"
+    "\337\002\n\013end_time_at\030\013 \001(\0132\032.google.protobuf."
+    "TimestampB\242\002\222A\233\0022\230\002The resolved time whe"
+    "n suppression ceases to be active. Omiss"
+    "ion on Create or Replace means no expira"
+    "tion unless end_time_code overrides it. "
+    "An explicit end must be after the start "
+    "and after the current time, satisfy the "
+    "minimum suppression window, and allow ti"
+    "me for propagation.\340A\001R\tendTimeAt\022\233\003\n\ren"
+    "d_time_code\030\014 \001(\01620.kentik.alerting.publ"
+    "ic.v202611.TimestampSettingB\304\002\222A\275\0022\272\002Inp"
+    "ut-only end-time command. A non-UNSPECIF"
+    "IED command takes precedence over end_ti"
+    "me_at. KEEP_UNCHANGED and ASAP are valid"
+    " only on Replace. ASAP requests the earl"
+    "iest permitted end but does not bypass m"
+    "inimum-window or lifecycle validation. R"
+    "esponses omit this command and return th"
+    "e resolved end_time_at, if any.\340A\004R\013endT"
+    "imeCode\022{\n\ncreated_at\030\r \001(\0132\032.google.pro"
+    "tobuf.TimestampB@\222A:28The time when the "
+    "suppression configuration was created.\340A"
+    "\003R\tcreatedAt\022\203\001\n\013modified_at\030\016 \001(\0132\032.goo"
+    "gle.protobuf.TimestampBF\222A@2>The time wh"
+    "en the suppression configuration was las"
+    "t modified.\340A\003R\nmodifiedAt\"\242\001\n\037Suppressi"
+    "onServiceCreateRequest\022\177\n\013suppression\030\001 "
     "\001(\0132+.kentik.alerting.public.v202611.Sup"
-    "pressionBi\222Ac2aThe retrieved suppression"
-    " configuration, with resolved timestamps"
-    " and without timestamp commands.\340A\003R\013sup"
-    "pression\"\337\003\n\035SuppressionServiceListReque"
-    "st\022\213\001\n\npagination\030\001 \001(\0132/.kentik.alertin"
-    "g.types.v202506.PaginationConfigB:\222A422T"
-    "he pagination configuration for the list"
-    " request.\340A\001R\npagination\022\177\n\007sorting\030\002 \001("
-    "\0132,.kentik.alerting.types.v202506.Sortin"
-    "gConfigB7\222A12/The sorting configuration "
-    "for the list request.\340A\001R\007sorting\022\256\001\n\007fi"
-    "lters\030\003 \001(\01322.kentik.alerting.public.v20"
-    "2611.SuppressionFiltersB`\222AZ2XFilters se"
-    "lecting stored suppression configuration"
-    "s, not conditions for matching alerts.\340A"
-    "\001R\007filters\"\302\007\n\022SuppressionFilters\022c\n\017sup"
-    "pression_ids\030\001 \003(\tB:\222A422The IDs of the "
-    "suppression configurations to list.\340A\001R\016"
-    "suppressionIds\022\226\001\n\007sources\030\002 \003(\0132&.kenti"
-    "k.alerting.public.v202505.SourceBT\222AN2LS"
-    "elect suppressions explicitly associated"
-    " with any of these source policies.\340A\001R\007"
-    "sources\022q\n\010user_ids\030\003 \003(\tBV\222AP2NThe IDs "
-    "of the users who most recently updated t"
-    "he suppression configurations.\340A\001R\007userI"
-    "ds\022\230\001\n\ncreated_at\030\004 \001(\0132(.kentik.alertin"
-    "g.types.v202303.TimeRangeBO\222AI2GThe time"
-    " range for the creation time of the supp"
-    "ression configurations.\340A\001R\tcreatedAt\022\236\001"
-    "\n\013modified_at\030\005 \001(\0132(.kentik.alerting.ty"
-    "pes.v202303.TimeRangeBS\222AM2KThe time ran"
-    "ge for the modification time of the supp"
-    "ression configurations.\340A\001R\nmodifiedAt\022\201"
-    "\001\n\rstart_time_at\030\006 \001(\0132(.kentik.alerting"
-    ".types.v202303.TimeRangeB3\222A-2+The time "
-    "range for suppression start times.\340A\001R\013s"
-    "tartTimeAt\022{\n\013end_time_at\030\007 \001(\0132(.kentik"
-    ".alerting.types.v202303.TimeRangeB1\222A+2)"
-    "The time range for suppression end times"
-    ".\340A\001R\tendTimeAt\"\350\002\n\036SuppressionServiceLi"
-    "stResponse\022\210\001\n\npagination\030\001 \001(\0132-.kentik"
-    ".alerting.types.v202506.PaginationInfoB9"
-    "\222A321The pagination information for the "
-    "list response.\340A\003R\npagination\022\272\001\n\014suppre"
-    "ssions\030\002 \003(\0132+.kentik.alerting.public.v2"
-    "02611.SuppressionBi\222Ac2aThe matching sup"
-    "pression configurations, with resolved t"
-    "imestamps and without timestamp commands"
-    ".\340A\003R\014suppressions\"\321\002\n SuppressionServic"
-    "eReplaceRequest\022\254\002\n\013suppression\030\001 \001(\0132+."
-    "kentik.alerting.public.v202611.Suppressi"
-    "onB\334\001\222A\325\0012\322\001The complete writable suppre"
-    "ssion configuration, including its exist"
-    "ing ID. Omitted matching constraints, di"
-    "splay name, and comment are cleared. Tim"
-    "estamp defaults apply unless overridden "
-    "by timestamp commands.\340A\002R\013suppression\"\346"
-    "\001\n!SuppressionServiceReplaceResponse\022\300\001\n"
-    "\013suppression\030\001 \001(\0132+.kentik.alerting.pub"
-    "lic.v202611.SuppressionBq\222Ak2iThe suppre"
-    "ssion configuration after replacement, w"
-    "ith resolved timestamps and without time"
-    "stamp commands.\340A\003R\013suppression\"m\n\037Suppr"
-    "essionServiceDeleteRequest\022J\n\002id\030\001 \001(\tB:"
-    "\222A422The ID of the suppression configura"
-    "tion to delete.\340A\002R\002id\"\"\n SuppressionSer"
-    "viceDeleteResponse*\206\001\n\020TimestampSetting\022"
-    "!\n\035TIMESTAMP_SETTING_UNSPECIFIED\020\000\022$\n TI"
-    "MESTAMP_SETTING_KEEP_UNCHANGED\020\001\022)\n%TIME"
-    "STAMP_SETTING_AS_SOON_AS_POSSIBLE\020\0022\344\021\n\022"
-    "SuppressionService\022\353\002\n\006Create\022\?.kentik.a"
-    "lerting.public.v202611.SuppressionServic"
-    "eCreateRequest\032@.kentik.alerting.public."
-    "v202611.SuppressionServiceCreateResponse"
-    "\"\335\001\222A\241\001\022\022Create Suppression\032\202\001Creates a "
-    "suppression configuration. At least one "
-    "source, severity, key filter condition, "
-    "or context filter condition is required."
-    "*\006Create\362\327\002\024admin.alerting:write\202\323\344\223\002\032\"\025"
-    "/v202611/suppressions:\001*\022\340\002\n\003Get\022<.kenti"
-    "k.alerting.public.v202611.SuppressionSer"
-    "viceGetRequest\032=.kentik.alerting.public."
-    "v202611.SuppressionServiceGetResponse\"\333\001"
-    "\222A\236\001\022\017Get Suppression\032\205\001Returns a suppre"
-    "ssion configuration, including all match"
-    "ing constraints and resolved timestamps."
-    " Timestamp commands are not returned.*\003G"
-    "et\362\327\002\023admin.alerting:read\202\323\344\223\002\034\022\032/v20261"
-    "1/suppressions/{id}\022\350\002\n\004List\022=.kentik.al"
-    "erting.public.v202611.SuppressionService"
-    "ListRequest\032>.kentik.alerting.public.v20"
-    "2611.SuppressionServiceListResponse\"\340\001\222A"
-    "\240\001\022\021List Suppressions\032\204\001Returns suppress"
-    "ion configurations, including all matchi"
-    "ng constraints and resolved timestamps. "
-    "Timestamp commands are not returned.*\004Li"
-    "st\362\327\002\023admin.alerting:read\202\323\344\223\002\037\"\032/v20261"
-    "1/suppressions/list:\001*\022\324\006\n\007Replace\022@.ken"
-    "tik.alerting.public.v202611.SuppressionS"
-    "erviceReplaceRequest\032A.kentik.alerting.p"
-    "ublic.v202611.SuppressionServiceReplaceR"
-    "esponse\"\303\005\222A\366\004\022\023Replace Suppression\032\325\004Re"
-    "places the complete writable suppression"
-    " configuration; this is not a partial up"
-    "date despite the PATCH HTTP method. Omit"
-    "ted matching constraints, display name, "
-    "and comment are cleared. Output-only fie"
-    "lds and server-managed metadata are not "
-    "replaced. Use timestamp commands to pres"
-    "erve existing start or end times. Once a"
-    "ctive or starting too soon for changes t"
-    "o propagate, a suppression\'s start time "
-    "and matching constraints cannot change; "
-    "its end time, display name, and comment "
-    "can change. Suppressions that have ended"
-    " or are ending too soon cannot be replac"
-    "ed. Timing constraints still apply.*\007Rep"
-    "lace\362\327\002\024admin.alerting:write\202\323\344\223\002+2&/v20"
-    "2611/suppressions/{suppression.id}:\001*\022\214\002"
-    "\n\006Delete\022\?.kentik.alerting.public.v20261"
-    "1.SuppressionServiceDeleteRequest\032@.kent"
-    "ik.alerting.public.v202611.SuppressionSe"
-    "rviceDeleteResponse\"\177\222AB\022\022Delete Suppres"
-    "sion\032$Deletes a suppression configuratio"
-    "n.*\006Delete\362\327\002\024admin.alerting:write\202\323\344\223\002\034"
-    "*\032/v202611/suppressions/{id}\032,\312A\023grpc.ap"
-    "i.kentik.com\352\327\002\016admin.alerting\220\330\002\003B\311\005ZIg"
-    "ithub.com/kentik/api-schema-public/gen/g"
-    "o/kentik/alerting/public/v202611\222A\372\004\022\256\003\n"
-    "\031Alerting Suppressions API\022\300\002# Overview\n"
-    "The Alerts Suppressions API configures a"
-    "lert suppressions, preventing alerts fro"
-    "m being activated. This version supports"
-    " multiple source policies, structured co"
-    "ntext filters, and timestamp commands. R"
-    "eplace requires the complete writable co"
-    "nfiguration; omitted matching constraint"
-    "s are cleared, not preserved.\"E\n\026Kentik "
-    "API Engineering\022+https://github.com/kent"
-    "ik/api-schema-public2\007v202611*\001\0022\020applic"
-    "ation/json:\020application/jsonZD\n\036\n\005email\022"
-    "\025\010\002\032\017X-CH-Auth-Email \002\n\"\n\005token\022\031\010\002\032\023X-C"
-    "H-Auth-API-Token \002b\026\n\t\n\005email\022\000\n\t\n\005token"
-    "\022\000rB\n\033Kentik Alerts documentation\022#https"
-    "://kb.kentik.com/docs/alertingb\006proto3"
+    "pressionB0\222A*2(The suppression configura"
+    "tion to create.\340A\002R\013suppression\"\333\001\n Supp"
+    "ressionServiceCreateResponse\022\266\001\n\013suppres"
+    "sion\030\001 \001(\0132+.kentik.alerting.public.v202"
+    "611.SuppressionBg\222Aa2_The created suppre"
+    "ssion configuration, with resolved times"
+    "tamps and without timestamp commands.\340A\003"
+    "R\013suppression\"g\n\034SuppressionServiceGetRe"
+    "quest\022G\n\002id\030\001 \001(\tB7\222A12/The ID of the su"
+    "ppression configuration to get.\340A\002R\002id\"\332"
+    "\001\n\035SuppressionServiceGetResponse\022\270\001\n\013sup"
+    "pression\030\001 \001(\0132+.kentik.alerting.public."
+    "v202611.SuppressionBi\222Ac2aThe retrieved "
+    "suppression configuration, with resolved"
+    " timestamps and without timestamp comman"
+    "ds.\340A\003R\013suppression\"\337\003\n\035SuppressionServi"
+    "ceListRequest\022\213\001\n\npagination\030\001 \001(\0132/.ken"
+    "tik.alerting.types.v202506.PaginationCon"
+    "figB:\222A422The pagination configuration f"
+    "or the list request.\340A\001R\npagination\022\177\n\007s"
+    "orting\030\002 \001(\0132,.kentik.alerting.types.v20"
+    "2506.SortingConfigB7\222A12/The sorting con"
+    "figuration for the list request.\340A\001R\007sor"
+    "ting\022\256\001\n\007filters\030\003 \001(\01322.kentik.alerting"
+    ".public.v202611.SuppressionFiltersB`\222AZ2"
+    "XFilters selecting stored suppression co"
+    "nfigurations, not conditions for matchin"
+    "g alerts.\340A\001R\007filters\"\302\007\n\022SuppressionFil"
+    "ters\022c\n\017suppression_ids\030\001 \003(\tB:\222A422The "
+    "IDs of the suppression configurations to"
+    " list.\340A\001R\016suppressionIds\022\226\001\n\007sources\030\002 "
+    "\003(\0132&.kentik.alerting.public.v202505.Sou"
+    "rceBT\222AN2LSelect suppressions explicitly"
+    " associated with any of these source pol"
+    "icies.\340A\001R\007sources\022q\n\010user_ids\030\003 \003(\tBV\222A"
+    "P2NThe IDs of the users who most recentl"
+    "y updated the suppression configurations"
+    ".\340A\001R\007userIds\022\230\001\n\ncreated_at\030\004 \001(\0132(.ken"
+    "tik.alerting.types.v202303.TimeRangeBO\222A"
+    "I2GThe time range for the creation time "
+    "of the suppression configurations.\340A\001R\tc"
+    "reatedAt\022\236\001\n\013modified_at\030\005 \001(\0132(.kentik."
+    "alerting.types.v202303.TimeRangeBS\222AM2KT"
+    "he time range for the modification time "
+    "of the suppression configurations.\340A\001R\nm"
+    "odifiedAt\022\201\001\n\rstart_time_at\030\006 \001(\0132(.kent"
+    "ik.alerting.types.v202303.TimeRangeB3\222A-"
+    "2+The time range for suppression start t"
+    "imes.\340A\001R\013startTimeAt\022{\n\013end_time_at\030\007 \001"
+    "(\0132(.kentik.alerting.types.v202303.TimeR"
+    "angeB1\222A+2)The time range for suppressio"
+    "n end times.\340A\001R\tendTimeAt\"\350\002\n\036Suppressi"
+    "onServiceListResponse\022\210\001\n\npagination\030\001 \001"
+    "(\0132-.kentik.alerting.types.v202506.Pagin"
+    "ationInfoB9\222A321The pagination informati"
+    "on for the list response.\340A\003R\npagination"
+    "\022\272\001\n\014suppressions\030\002 \003(\0132+.kentik.alertin"
+    "g.public.v202611.SuppressionBi\222Ac2aThe m"
+    "atching suppression configurations, with"
+    " resolved timestamps and without timesta"
+    "mp commands.\340A\003R\014suppressions\"\321\002\n Suppre"
+    "ssionServiceReplaceRequest\022\254\002\n\013suppressi"
+    "on\030\001 \001(\0132+.kentik.alerting.public.v20261"
+    "1.SuppressionB\334\001\222A\325\0012\322\001The complete writ"
+    "able suppression configuration, includin"
+    "g its existing ID. Omitted matching cons"
+    "traints, display name, and comment are c"
+    "leared. Timestamp defaults apply unless "
+    "overridden by timestamp commands.\340A\002R\013su"
+    "ppression\"\346\001\n!SuppressionServiceReplaceR"
+    "esponse\022\300\001\n\013suppression\030\001 \001(\0132+.kentik.a"
+    "lerting.public.v202611.SuppressionBq\222Ak2"
+    "iThe suppression configuration after rep"
+    "lacement, with resolved timestamps and w"
+    "ithout timestamp commands.\340A\003R\013suppressi"
+    "on\"m\n\037SuppressionServiceDeleteRequest\022J\n"
+    "\002id\030\001 \001(\tB:\222A422The ID of the suppressio"
+    "n configuration to delete.\340A\002R\002id\"\"\n Sup"
+    "pressionServiceDeleteResponse*\206\001\n\020Timest"
+    "ampSetting\022!\n\035TIMESTAMP_SETTING_UNSPECIF"
+    "IED\020\000\022$\n TIMESTAMP_SETTING_KEEP_UNCHANGE"
+    "D\020\001\022)\n%TIMESTAMP_SETTING_AS_SOON_AS_POSS"
+    "IBLE\020\0022\344\021\n\022SuppressionService\022\353\002\n\006Create"
+    "\022\?.kentik.alerting.public.v202611.Suppre"
+    "ssionServiceCreateRequest\032@.kentik.alert"
+    "ing.public.v202611.SuppressionServiceCre"
+    "ateResponse\"\335\001\222A\241\001\022\022Create Suppression\032\202"
+    "\001Creates a suppression configuration. At"
+    " least one source, severity, key filter "
+    "condition, or context filter condition i"
+    "s required.*\006Create\362\327\002\024admin.alerting:wr"
+    "ite\202\323\344\223\002\032\"\025/v202611/suppressions:\001*\022\340\002\n\003"
+    "Get\022<.kentik.alerting.public.v202611.Sup"
+    "pressionServiceGetRequest\032=.kentik.alert"
+    "ing.public.v202611.SuppressionServiceGet"
+    "Response\"\333\001\222A\236\001\022\017Get Suppression\032\205\001Retur"
+    "ns a suppression configuration, includin"
+    "g all matching constraints and resolved "
+    "timestamps. Timestamp commands are not r"
+    "eturned.*\003Get\362\327\002\023admin.alerting:read\202\323\344\223"
+    "\002\034\022\032/v202611/suppressions/{id}\022\350\002\n\004List\022"
+    "=.kentik.alerting.public.v202611.Suppres"
+    "sionServiceListRequest\032>.kentik.alerting"
+    ".public.v202611.SuppressionServiceListRe"
+    "sponse\"\340\001\222A\240\001\022\021List Suppressions\032\204\001Retur"
+    "ns suppression configurations, including"
+    " all matching constraints and resolved t"
+    "imestamps. Timestamp commands are not re"
+    "turned.*\004List\362\327\002\023admin.alerting:read\202\323\344\223"
+    "\002\037\"\032/v202611/suppressions/list:\001*\022\324\006\n\007Re"
+    "place\022@.kentik.alerting.public.v202611.S"
+    "uppressionServiceReplaceRequest\032A.kentik"
+    ".alerting.public.v202611.SuppressionServ"
+    "iceReplaceResponse\"\303\005\222A\366\004\022\023Replace Suppr"
+    "ession\032\325\004Replaces the complete writable "
+    "suppression configuration; this is not a"
+    " partial update despite the PATCH HTTP m"
+    "ethod. Omitted matching constraints, dis"
+    "play name, and comment are cleared. Outp"
+    "ut-only fields and server-managed metada"
+    "ta are not replaced. Use timestamp comma"
+    "nds to preserve existing start or end ti"
+    "mes. Once active or starting too soon fo"
+    "r changes to propagate, a suppression\'s "
+    "start time and matching constraints cann"
+    "ot change; its end time, display name, a"
+    "nd comment can change. Suppressions that"
+    " have ended or are ending too soon canno"
+    "t be replaced. Timing constraints still "
+    "apply.*\007Replace\362\327\002\024admin.alerting:write\202"
+    "\323\344\223\002+2&/v202611/suppressions/{suppressio"
+    "n.id}:\001*\022\214\002\n\006Delete\022\?.kentik.alerting.pu"
+    "blic.v202611.SuppressionServiceDeleteReq"
+    "uest\032@.kentik.alerting.public.v202611.Su"
+    "ppressionServiceDeleteResponse\"\177\222AB\022\022Del"
+    "ete Suppression\032$Deletes a suppression c"
+    "onfiguration.*\006Delete\362\327\002\024admin.alerting:"
+    "write\202\323\344\223\002\034*\032/v202611/suppressions/{id}\032"
+    ",\312A\023grpc.api.kentik.com\352\327\002\016admin.alertin"
+    "g\220\330\002\003B\311\005ZIgithub.com/kentik/api-schema-p"
+    "ublic/gen/go/kentik/alerting/public/v202"
+    "611\222A\372\004\022\256\003\n\031Alerting Suppressions API\022\300\002"
+    "# Overview\nThe Alerts Suppressions API c"
+    "onfigures alert suppressions, preventing"
+    " alerts from being activated. This versi"
+    "on supports multiple source policies, st"
+    "ructured context filters, and timestamp "
+    "commands. Replace requires the complete "
+    "writable configuration; omitted matching"
+    " constraints are cleared, not preserved."
+    "\"E\n\026Kentik API Engineering\022+https://gith"
+    "ub.com/kentik/api-schema-public2\007v202611"
+    "*\001\0022\020application/json:\020application/jsonZ"
+    "D\n\036\n\005email\022\025\010\002\032\017X-CH-Auth-Email \002\n\"\n\005tok"
+    "en\022\031\010\002\032\023X-CH-Auth-API-Token \002b\026\n\t\n\005email"
+    "\022\000\n\t\n\005token\022\000rB\n\033Kentik Alerts documenta"
+    "tion\022#https://kb.kentik.com/docs/alertin"
+    "gb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2falerting_2fpublic_2fv202611_2fsuppressions_2eproto_deps[11] =
     {
@@ -835,7 +843,7 @@ static ::absl::once_flag descriptor_table_kentik_2falerting_2fpublic_2fv202611_2
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2falerting_2fpublic_2fv202611_2fsuppressions_2eproto = {
     false,
     false,
-    10478,
+    10609,
     descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202611_2fsuppressions_2eproto,
     "kentik/alerting/public/v202611/suppressions.proto",
     &descriptor_table_kentik_2falerting_2fpublic_2fv202611_2fsuppressions_2eproto_once,
@@ -920,6 +928,8 @@ inline PROTOBUF_NDEBUG_INLINE Suppression::Impl_::Impl_(
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
         sources_{visibility, arena, from.sources_},
+        source_types_{visibility, arena, from.source_types_},
+        _source_types_cached_byte_size_{0},
         severities_{visibility, arena, from.severities_},
         _severities_cached_byte_size_{0},
         id_(arena, from.id_),
@@ -973,6 +983,8 @@ inline PROTOBUF_NDEBUG_INLINE Suppression::Impl_::Impl_(
     ::google::protobuf::Arena* arena)
       : _cached_size_{0},
         sources_{visibility, arena},
+        source_types_{visibility, arena},
+        _source_types_cached_byte_size_{0},
         severities_{visibility, arena},
         _severities_cached_byte_size_{0},
         id_(arena),
@@ -1018,6 +1030,10 @@ constexpr auto Suppression::InternalNewImpl_() {
           decltype(Suppression::_impl_.sources_)::
               InternalGetArenaOffset(
                   ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(Suppression, _impl_.source_types_) +
+          decltype(Suppression::_impl_.source_types_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
       PROTOBUF_FIELD_OFFSET(Suppression, _impl_.severities_) +
           decltype(Suppression::_impl_.severities_)::
               InternalGetArenaOffset(
@@ -1060,15 +1076,15 @@ const ::google::protobuf::internal::ClassData* Suppression::GetClassData() const
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 13, 7, 80, 2> Suppression::_table_ = {
+const ::_pbi::TcParseTable<4, 14, 7, 80, 2> Suppression::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Suppression, _impl_._has_bits_),
     0, // no _extensions_
     14, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294950944,  // skipmap
+    4294950912,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    13,  // num_field_entries
+    14,  // num_field_entries
     7,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -1094,7 +1110,9 @@ const ::_pbi::TcParseTable<4, 13, 7, 80, 2> Suppression::_table_ = {
     // repeated .kentik.alerting.public.v202505.Source sources = 5 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {::_pbi::TcParser::FastMtR1,
      {42, 63, 1, PROTOBUF_FIELD_OFFSET(Suppression, _impl_.sources_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // repeated .kentik.alerting.public.v202505.SourceType source_types = 6 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+    {::_pbi::TcParser::FastV32P1,
+     {50, 63, 0, PROTOBUF_FIELD_OFFSET(Suppression, _impl_.source_types_)}},
     // repeated .kentik.alerting.types.v202303.Severity severities = 7 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {::_pbi::TcParser::FastV32P1,
      {58, 63, 0, PROTOBUF_FIELD_OFFSET(Suppression, _impl_.severities_)}},
@@ -1138,6 +1156,9 @@ const ::_pbi::TcParseTable<4, 13, 7, 80, 2> Suppression::_table_ = {
     // repeated .kentik.alerting.public.v202505.Source sources = 5 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {PROTOBUF_FIELD_OFFSET(Suppression, _impl_.sources_), -1, 1,
     (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .kentik.alerting.public.v202505.SourceType source_types = 6 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+    {PROTOBUF_FIELD_OFFSET(Suppression, _impl_.source_types_), -1, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kPackedOpenEnum)},
     // repeated .kentik.alerting.types.v202303.Severity severities = 7 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {PROTOBUF_FIELD_OFFSET(Suppression, _impl_.severities_), -1, 0,
     (0 | ::_fl::kFcRepeated | ::_fl::kPackedOpenEnum)},
@@ -1187,6 +1208,7 @@ PROTOBUF_NOINLINE void Suppression::Clear() {
   (void) cached_has_bits;
 
   _impl_.sources_.Clear();
+  _impl_.source_types_.Clear();
   _impl_.severities_.Clear();
   _impl_.id_.ClearToEmpty();
   _impl_.display_name_.ClearToEmpty();
@@ -1283,6 +1305,16 @@ PROTOBUF_NOINLINE void Suppression::Clear() {
                     target, stream);
           }
 
+          // repeated .kentik.alerting.public.v202505.SourceType source_types = 6 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+          {
+            std::size_t byte_size =
+                                              this_._impl_._source_types_cached_byte_size_.Get();
+            if (byte_size > 0) {
+              target = stream->WriteEnumPacked(
+                  6, this_._internal_source_types(), byte_size, target);
+            }
+          }
+
           // repeated .kentik.alerting.types.v202303.Severity severities = 7 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
           {
             std::size_t byte_size =
@@ -1374,6 +1406,11 @@ PROTOBUF_NOINLINE void Suppression::Clear() {
                 total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
               }
             }
+            // repeated .kentik.alerting.public.v202505.SourceType source_types = 6 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+            {
+              total_size += ::_pbi::WireFormatLite::EnumSizeWithPackedTagSize(
+                  this_._internal_source_types(), 1, this_._impl_._source_types_cached_byte_size_);
+            }
             // repeated .kentik.alerting.types.v202303.Severity severities = 7 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
             {
               total_size += ::_pbi::WireFormatLite::EnumSizeWithPackedTagSize(
@@ -1457,6 +1494,7 @@ void Suppression::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::goo
 
   _this->_internal_mutable_sources()->MergeFrom(
       from._internal_sources());
+  _this->_internal_mutable_source_types()->MergeFrom(from._internal_source_types());
   _this->_internal_mutable_severities()->MergeFrom(from._internal_severities());
   if (!from._internal_id().empty()) {
     _this->_internal_set_id(from._internal_id());
@@ -1549,6 +1587,7 @@ void Suppression::InternalSwap(Suppression* PROTOBUF_RESTRICT other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.sources_.InternalSwap(&other->_impl_.sources_);
+  _impl_.source_types_.InternalSwap(&other->_impl_.source_types_);
   _impl_.severities_.InternalSwap(&other->_impl_.severities_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.id_, &other->_impl_.id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.display_name_, &other->_impl_.display_name_, arena);

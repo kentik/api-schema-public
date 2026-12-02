@@ -88,6 +88,8 @@ struct  Kentik__Alerting__Public__V202505__PolicyListFilters
   ProtobufCMessage base;
   size_t n_sources;
   Kentik__Alerting__Public__V202505__Source **sources;
+  size_t n_source_types;
+  Kentik__Alerting__Public__V202505__SourceType *source_types;
   size_t n_user_ids;
   char **user_ids;
   Kentik__Alerting__Types__V202303__TimeRange *created_at;
@@ -95,7 +97,7 @@ struct  Kentik__Alerting__Public__V202505__PolicyListFilters
 };
 #define KENTIK__ALERTING__PUBLIC__V202505__POLICY_LIST_FILTERS__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__alerting__public__v202505__policy_list_filters__descriptor) \
-    , 0,NULL, 0,NULL, NULL, NULL }
+    , 0,NULL, 0,NULL, 0,NULL, NULL, NULL }
 
 
 struct  Kentik__Alerting__Public__V202505__PolicyServiceListResponse

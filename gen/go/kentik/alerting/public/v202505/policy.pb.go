@@ -188,6 +188,7 @@ func (x *PolicyServiceListRequest) GetFilters() *PolicyListFilters {
 type PolicyListFilters struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Sources       []*Source              `protobuf:"bytes,1,rep,name=sources,proto3" json:"sources,omitempty"`
+	SourceTypes   []SourceType           `protobuf:"varint,2,rep,packed,name=source_types,json=sourceTypes,proto3,enum=kentik.alerting.public.v202505.SourceType" json:"source_types,omitempty"`
 	UserIds       []string               `protobuf:"bytes,3,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	CreatedAt     *v202303.TimeRange     `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	ModifiedAt    *v202303.TimeRange     `protobuf:"bytes,5,opt,name=modified_at,json=modifiedAt,proto3" json:"modified_at,omitempty"`
@@ -228,6 +229,13 @@ func (*PolicyListFilters) Descriptor() ([]byte, []int) {
 func (x *PolicyListFilters) GetSources() []*Source {
 	if x != nil {
 		return x.Sources
+	}
+	return nil
+}
+
+func (x *PolicyListFilters) GetSourceTypes() []SourceType {
+	if x != nil {
+		return x.SourceTypes
 	}
 	return nil
 }
@@ -889,14 +897,15 @@ const file_kentik_alerting_public_v202505_policy_proto_rawDesc = "" +
 	"pagination\x18\x01 \x01(\v2/.kentik.alerting.types.v202506.PaginationConfigB:\x92A422The pagination configuration for the list request.\xe0A\x01R\n" +
 	"pagination\x12\x7f\n" +
 	"\asorting\x18\x02 \x01(\v2,.kentik.alerting.types.v202506.SortingConfigB7\x92A12/The sorting configuration for the list request.\xe0A\x01R\asorting\x12}\n" +
-	"\afilters\x18\x03 \x01(\v21.kentik.alerting.public.v202505.PolicyListFiltersB0\x92A*2(The policy filters for the list request.\xe0A\x01R\afilters\"\xf4\x03\n" +
+	"\afilters\x18\x03 \x01(\v21.kentik.alerting.public.v202505.PolicyListFiltersB0\x92A*2(The policy filters for the list request.\xe0A\x01R\afilters\"\xf6\x04\n" +
 	"\x11PolicyListFilters\x12f\n" +
-	"\asources\x18\x01 \x03(\v2&.kentik.alerting.public.v202505.SourceB$\x92A\x1e2\x1cThe source policies to list.\xe0A\x01R\asources\x12^\n" +
+	"\asources\x18\x01 \x03(\v2&.kentik.alerting.public.v202505.SourceB$\x92A\x1e2\x1cThe source policies to list.\xe0A\x01R\asources\x12\x85\x01\n" +
+	"\fsource_types\x18\x02 \x03(\x0e2*.kentik.alerting.public.v202505.SourceTypeB6\x92A02.The source types of the policies to filter by.\xe0A\x01R\vsourceTypes\x12^\n" +
 	"\buser_ids\x18\x03 \x03(\tBC\x92A=2;The IDs of the users who created the policies to filter by.\xe0A\x01R\auserIds\x12\x85\x01\n" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2(.kentik.alerting.types.v202303.TimeRangeB<\x92A624The time range for the created time of the policies.\xe0A\x01R\tcreatedAt\x12\x88\x01\n" +
 	"\vmodified_at\x18\x05 \x01(\v2(.kentik.alerting.types.v202303.TimeRangeB=\x92A725The time range for the modified time of the policies.\xe0A\x01R\n" +
-	"modifiedAtJ\x04\b\x02\x10\x03\"\xb0\x02\n" +
+	"modifiedAt\"\xb0\x02\n" +
 	"\x19PolicyServiceListResponse\x12\x88\x01\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2-.kentik.alerting.types.v202506.PaginationInfoB9\x92A321The pagination information for the list response.\xe0A\x03R\n" +
@@ -1004,17 +1013,18 @@ var file_kentik_alerting_public_v202505_policy_proto_goTypes = []any{
 	(*v202506.PaginationConfig)(nil),       // 13: kentik.alerting.types.v202506.PaginationConfig
 	(*v202506.SortingConfig)(nil),          // 14: kentik.alerting.types.v202506.SortingConfig
 	(*Source)(nil),                         // 15: kentik.alerting.public.v202505.Source
-	(*v202303.TimeRange)(nil),              // 16: kentik.alerting.types.v202303.TimeRange
-	(*v202506.PaginationInfo)(nil),         // 17: kentik.alerting.types.v202506.PaginationInfo
-	(*timestamppb.Timestamp)(nil),          // 18: google.protobuf.Timestamp
-	(*FlowPolicySettings)(nil),             // 19: kentik.alerting.public.v202505.FlowPolicySettings
-	(*NmsPolicySettings)(nil),              // 20: kentik.alerting.public.v202505.NmsPolicySettings
-	(*EventPolicySettings)(nil),            // 21: kentik.alerting.public.v202505.EventPolicySettings
-	(v202303.Severity)(0),                  // 22: kentik.alerting.types.v202303.Severity
-	(*NmsPolicyLevelSettings)(nil),         // 23: kentik.alerting.public.v202505.NmsPolicyLevelSettings
-	(*FlowPolicyLevelSettings)(nil),        // 24: kentik.alerting.public.v202505.FlowPolicyLevelSettings
-	(*EventPolicyLevelSettings)(nil),       // 25: kentik.alerting.public.v202505.EventPolicyLevelSettings
-	(*NotificationChannelAssociation)(nil), // 26: kentik.alerting.public.v202505.NotificationChannelAssociation
+	(SourceType)(0),                        // 16: kentik.alerting.public.v202505.SourceType
+	(*v202303.TimeRange)(nil),              // 17: kentik.alerting.types.v202303.TimeRange
+	(*v202506.PaginationInfo)(nil),         // 18: kentik.alerting.types.v202506.PaginationInfo
+	(*timestamppb.Timestamp)(nil),          // 19: google.protobuf.Timestamp
+	(*FlowPolicySettings)(nil),             // 20: kentik.alerting.public.v202505.FlowPolicySettings
+	(*NmsPolicySettings)(nil),              // 21: kentik.alerting.public.v202505.NmsPolicySettings
+	(*EventPolicySettings)(nil),            // 22: kentik.alerting.public.v202505.EventPolicySettings
+	(v202303.Severity)(0),                  // 23: kentik.alerting.types.v202303.Severity
+	(*NmsPolicyLevelSettings)(nil),         // 24: kentik.alerting.public.v202505.NmsPolicyLevelSettings
+	(*FlowPolicyLevelSettings)(nil),        // 25: kentik.alerting.public.v202505.FlowPolicyLevelSettings
+	(*EventPolicyLevelSettings)(nil),       // 26: kentik.alerting.public.v202505.EventPolicyLevelSettings
+	(*NotificationChannelAssociation)(nil), // 27: kentik.alerting.public.v202505.NotificationChannelAssociation
 }
 var file_kentik_alerting_public_v202505_policy_proto_depIdxs = []int32{
 	12, // 0: kentik.alerting.public.v202505.PolicyServiceGetRequest.policy_type:type_name -> kentik.alerting.public.v202505.PolicyType
@@ -1023,42 +1033,43 @@ var file_kentik_alerting_public_v202505_policy_proto_depIdxs = []int32{
 	14, // 3: kentik.alerting.public.v202505.PolicyServiceListRequest.sorting:type_name -> kentik.alerting.types.v202506.SortingConfig
 	3,  // 4: kentik.alerting.public.v202505.PolicyServiceListRequest.filters:type_name -> kentik.alerting.public.v202505.PolicyListFilters
 	15, // 5: kentik.alerting.public.v202505.PolicyListFilters.sources:type_name -> kentik.alerting.public.v202505.Source
-	16, // 6: kentik.alerting.public.v202505.PolicyListFilters.created_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	16, // 7: kentik.alerting.public.v202505.PolicyListFilters.modified_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	17, // 8: kentik.alerting.public.v202505.PolicyServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
-	9,  // 9: kentik.alerting.public.v202505.PolicyServiceListResponse.policies:type_name -> kentik.alerting.public.v202505.Policy
-	12, // 10: kentik.alerting.public.v202505.PolicyServiceDisableRequest.policy_type:type_name -> kentik.alerting.public.v202505.PolicyType
-	9,  // 11: kentik.alerting.public.v202505.PolicyServiceDisableResponse.policy:type_name -> kentik.alerting.public.v202505.Policy
-	12, // 12: kentik.alerting.public.v202505.PolicyServiceEnableRequest.policy_type:type_name -> kentik.alerting.public.v202505.PolicyType
-	9,  // 13: kentik.alerting.public.v202505.PolicyServiceEnableResponse.policy:type_name -> kentik.alerting.public.v202505.Policy
-	15, // 14: kentik.alerting.public.v202505.Policy.source:type_name -> kentik.alerting.public.v202505.Source
-	18, // 15: kentik.alerting.public.v202505.Policy.created_at:type_name -> google.protobuf.Timestamp
-	18, // 16: kentik.alerting.public.v202505.Policy.modified_at:type_name -> google.protobuf.Timestamp
-	11, // 17: kentik.alerting.public.v202505.Policy.levels:type_name -> kentik.alerting.public.v202505.Policy.PolicyLevel
-	19, // 18: kentik.alerting.public.v202505.Policy.flow:type_name -> kentik.alerting.public.v202505.FlowPolicySettings
-	20, // 19: kentik.alerting.public.v202505.Policy.nms:type_name -> kentik.alerting.public.v202505.NmsPolicySettings
-	21, // 20: kentik.alerting.public.v202505.Policy.event:type_name -> kentik.alerting.public.v202505.EventPolicySettings
-	10, // 21: kentik.alerting.public.v202505.Policy.last_error:type_name -> kentik.alerting.public.v202505.Policy.PolicyErrorInfo
-	18, // 22: kentik.alerting.public.v202505.Policy.expire_date:type_name -> google.protobuf.Timestamp
-	18, // 23: kentik.alerting.public.v202505.Policy.PolicyErrorInfo.timestamp:type_name -> google.protobuf.Timestamp
-	22, // 24: kentik.alerting.public.v202505.Policy.PolicyLevel.severity:type_name -> kentik.alerting.types.v202303.Severity
-	23, // 25: kentik.alerting.public.v202505.Policy.PolicyLevel.nms:type_name -> kentik.alerting.public.v202505.NmsPolicyLevelSettings
-	24, // 26: kentik.alerting.public.v202505.Policy.PolicyLevel.flow:type_name -> kentik.alerting.public.v202505.FlowPolicyLevelSettings
-	25, // 27: kentik.alerting.public.v202505.Policy.PolicyLevel.event:type_name -> kentik.alerting.public.v202505.EventPolicyLevelSettings
-	26, // 28: kentik.alerting.public.v202505.Policy.PolicyLevel.notifications:type_name -> kentik.alerting.public.v202505.NotificationChannelAssociation
-	0,  // 29: kentik.alerting.public.v202505.PolicyService.Get:input_type -> kentik.alerting.public.v202505.PolicyServiceGetRequest
-	2,  // 30: kentik.alerting.public.v202505.PolicyService.List:input_type -> kentik.alerting.public.v202505.PolicyServiceListRequest
-	5,  // 31: kentik.alerting.public.v202505.PolicyService.Disable:input_type -> kentik.alerting.public.v202505.PolicyServiceDisableRequest
-	7,  // 32: kentik.alerting.public.v202505.PolicyService.Enable:input_type -> kentik.alerting.public.v202505.PolicyServiceEnableRequest
-	1,  // 33: kentik.alerting.public.v202505.PolicyService.Get:output_type -> kentik.alerting.public.v202505.PolicyServiceGetResponse
-	4,  // 34: kentik.alerting.public.v202505.PolicyService.List:output_type -> kentik.alerting.public.v202505.PolicyServiceListResponse
-	6,  // 35: kentik.alerting.public.v202505.PolicyService.Disable:output_type -> kentik.alerting.public.v202505.PolicyServiceDisableResponse
-	8,  // 36: kentik.alerting.public.v202505.PolicyService.Enable:output_type -> kentik.alerting.public.v202505.PolicyServiceEnableResponse
-	33, // [33:37] is the sub-list for method output_type
-	29, // [29:33] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	16, // 6: kentik.alerting.public.v202505.PolicyListFilters.source_types:type_name -> kentik.alerting.public.v202505.SourceType
+	17, // 7: kentik.alerting.public.v202505.PolicyListFilters.created_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	17, // 8: kentik.alerting.public.v202505.PolicyListFilters.modified_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	18, // 9: kentik.alerting.public.v202505.PolicyServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
+	9,  // 10: kentik.alerting.public.v202505.PolicyServiceListResponse.policies:type_name -> kentik.alerting.public.v202505.Policy
+	12, // 11: kentik.alerting.public.v202505.PolicyServiceDisableRequest.policy_type:type_name -> kentik.alerting.public.v202505.PolicyType
+	9,  // 12: kentik.alerting.public.v202505.PolicyServiceDisableResponse.policy:type_name -> kentik.alerting.public.v202505.Policy
+	12, // 13: kentik.alerting.public.v202505.PolicyServiceEnableRequest.policy_type:type_name -> kentik.alerting.public.v202505.PolicyType
+	9,  // 14: kentik.alerting.public.v202505.PolicyServiceEnableResponse.policy:type_name -> kentik.alerting.public.v202505.Policy
+	15, // 15: kentik.alerting.public.v202505.Policy.source:type_name -> kentik.alerting.public.v202505.Source
+	19, // 16: kentik.alerting.public.v202505.Policy.created_at:type_name -> google.protobuf.Timestamp
+	19, // 17: kentik.alerting.public.v202505.Policy.modified_at:type_name -> google.protobuf.Timestamp
+	11, // 18: kentik.alerting.public.v202505.Policy.levels:type_name -> kentik.alerting.public.v202505.Policy.PolicyLevel
+	20, // 19: kentik.alerting.public.v202505.Policy.flow:type_name -> kentik.alerting.public.v202505.FlowPolicySettings
+	21, // 20: kentik.alerting.public.v202505.Policy.nms:type_name -> kentik.alerting.public.v202505.NmsPolicySettings
+	22, // 21: kentik.alerting.public.v202505.Policy.event:type_name -> kentik.alerting.public.v202505.EventPolicySettings
+	10, // 22: kentik.alerting.public.v202505.Policy.last_error:type_name -> kentik.alerting.public.v202505.Policy.PolicyErrorInfo
+	19, // 23: kentik.alerting.public.v202505.Policy.expire_date:type_name -> google.protobuf.Timestamp
+	19, // 24: kentik.alerting.public.v202505.Policy.PolicyErrorInfo.timestamp:type_name -> google.protobuf.Timestamp
+	23, // 25: kentik.alerting.public.v202505.Policy.PolicyLevel.severity:type_name -> kentik.alerting.types.v202303.Severity
+	24, // 26: kentik.alerting.public.v202505.Policy.PolicyLevel.nms:type_name -> kentik.alerting.public.v202505.NmsPolicyLevelSettings
+	25, // 27: kentik.alerting.public.v202505.Policy.PolicyLevel.flow:type_name -> kentik.alerting.public.v202505.FlowPolicyLevelSettings
+	26, // 28: kentik.alerting.public.v202505.Policy.PolicyLevel.event:type_name -> kentik.alerting.public.v202505.EventPolicyLevelSettings
+	27, // 29: kentik.alerting.public.v202505.Policy.PolicyLevel.notifications:type_name -> kentik.alerting.public.v202505.NotificationChannelAssociation
+	0,  // 30: kentik.alerting.public.v202505.PolicyService.Get:input_type -> kentik.alerting.public.v202505.PolicyServiceGetRequest
+	2,  // 31: kentik.alerting.public.v202505.PolicyService.List:input_type -> kentik.alerting.public.v202505.PolicyServiceListRequest
+	5,  // 32: kentik.alerting.public.v202505.PolicyService.Disable:input_type -> kentik.alerting.public.v202505.PolicyServiceDisableRequest
+	7,  // 33: kentik.alerting.public.v202505.PolicyService.Enable:input_type -> kentik.alerting.public.v202505.PolicyServiceEnableRequest
+	1,  // 34: kentik.alerting.public.v202505.PolicyService.Get:output_type -> kentik.alerting.public.v202505.PolicyServiceGetResponse
+	4,  // 35: kentik.alerting.public.v202505.PolicyService.List:output_type -> kentik.alerting.public.v202505.PolicyServiceListResponse
+	6,  // 36: kentik.alerting.public.v202505.PolicyService.Disable:output_type -> kentik.alerting.public.v202505.PolicyServiceDisableResponse
+	8,  // 37: kentik.alerting.public.v202505.PolicyService.Enable:output_type -> kentik.alerting.public.v202505.PolicyServiceEnableResponse
+	34, // [34:38] is the sub-list for method output_type
+	30, // [30:34] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_kentik_alerting_public_v202505_policy_proto_init() }

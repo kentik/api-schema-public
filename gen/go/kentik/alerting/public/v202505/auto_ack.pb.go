@@ -367,6 +367,7 @@ func (x *AlertAutoAckServiceListRequest) GetFilters() *AlertAutoAckFilters {
 type AlertAutoAckFilters struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AutoAckIds    []string               `protobuf:"bytes,1,rep,name=auto_ack_ids,json=autoAckIds,proto3" json:"auto_ack_ids,omitempty"`
+	SourceTypes   []SourceType           `protobuf:"varint,2,rep,packed,name=source_types,json=sourceTypes,proto3,enum=kentik.alerting.public.v202505.SourceType" json:"source_types,omitempty"`
 	Sources       []*Source              `protobuf:"bytes,3,rep,name=sources,proto3" json:"sources,omitempty"`
 	Keys          []*v202303.KeyValue    `protobuf:"bytes,4,rep,name=keys,proto3" json:"keys,omitempty"`
 	UserIds       []string               `protobuf:"bytes,5,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
@@ -411,6 +412,13 @@ func (*AlertAutoAckFilters) Descriptor() ([]byte, []int) {
 func (x *AlertAutoAckFilters) GetAutoAckIds() []string {
 	if x != nil {
 		return x.AutoAckIds
+	}
+	return nil
+}
+
+func (x *AlertAutoAckFilters) GetSourceTypes() []SourceType {
+	if x != nil {
+		return x.SourceTypes
 	}
 	return nil
 }
@@ -713,10 +721,11 @@ const file_kentik_alerting_public_v202505_auto_ack_proto_rawDesc = "" +
 	"pagination\x18\x01 \x01(\v2/.kentik.alerting.types.v202506.PaginationConfigB:\x92A422The pagination configuration for the list request.\xe0A\x01R\n" +
 	"pagination\x12\x7f\n" +
 	"\asorting\x18\x02 \x01(\v2,.kentik.alerting.types.v202506.SortingConfigB7\x92A12/The sorting configuration for the list request.\xe0A\x01R\asorting\x12\x81\x01\n" +
-	"\afilters\x18\x03 \x01(\v23.kentik.alerting.public.v202505.AlertAutoAckFiltersB2\x92A,2*The auto-ack filters for the list request.\xe0A\x01R\afilters\"\xc4\b\n" +
+	"\afilters\x18\x03 \x01(\v23.kentik.alerting.public.v202505.AlertAutoAckFiltersB2\x92A,2*The auto-ack filters for the list request.\xe0A\x01R\afilters\"\xd5\t\n" +
 	"\x13AlertAutoAckFilters\x12Y\n" +
 	"\fauto_ack_ids\x18\x01 \x03(\tB7\x92A12/The IDs of the auto-ack configurations to list.\xe0A\x01R\n" +
-	"autoAckIds\x12\x89\x01\n" +
+	"autoAckIds\x12\x94\x01\n" +
+	"\fsource_types\x18\x02 \x03(\x0e2*.kentik.alerting.public.v202505.SourceTypeBE\x92A?2=The source types of the auto-ack configurations to filter by.\xe0A\x01R\vsourceTypes\x12\x89\x01\n" +
 	"\asources\x18\x03 \x03(\v2&.kentik.alerting.public.v202505.SourceBG\x92AA2?The source policies the auto-ack configurations are applied to.\xe0A\x01R\asources\x12\x7f\n" +
 	"\x04keys\x18\x04 \x03(\v2'.kentik.alerting.types.v202303.KeyValueBB\x92A<2:The alert keys the auto-ack configurations are applied to.\xe0A\x01R\x04keys\x12`\n" +
 	"\buser_ids\x18\x05 \x03(\tBE\x92A?2=The IDs of the users who created the auto-ack configurations.\xe0A\x01R\auserIds\x12\x94\x01\n" +
@@ -725,7 +734,7 @@ const file_kentik_alerting_public_v202505_auto_ack_proto_rawDesc = "" +
 	"\vmodified_at\x18\a \x01(\v2(.kentik.alerting.types.v202303.TimeRangeBL\x92AF2DThe time range for the modified time of the auto-ack configurations.\xe0A\x01R\n" +
 	"modifiedAt\x12\x97\x01\n" +
 	"\rstart_time_at\x18\b \x01(\v2(.kentik.alerting.types.v202303.TimeRangeBI\x92AC2AThe time range for the start time of the auto-ack configurations.\xe0A\x01R\vstartTimeAt\x12\x91\x01\n" +
-	"\vend_time_at\x18\t \x01(\v2(.kentik.alerting.types.v202303.TimeRangeBG\x92AA2?The time range for the end time of the auto-ack configurations.\xe0A\x01R\tendTimeAtJ\x04\b\x02\x10\x03\"\xc3\x02\n" +
+	"\vend_time_at\x18\t \x01(\v2(.kentik.alerting.types.v202303.TimeRangeBG\x92AA2?The time range for the end time of the auto-ack configurations.\xe0A\x01R\tendTimeAt\"\xc3\x02\n" +
 	"\x1fAlertAutoAckServiceListResponse\x12\x88\x01\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2-.kentik.alerting.types.v202506.PaginationInfoB9\x92A321The pagination information for the list response.\xe0A\x03R\n" +
@@ -788,8 +797,9 @@ var file_kentik_alerting_public_v202505_auto_ack_proto_goTypes = []any{
 	(*timestamppb.Timestamp)(nil),    // 14: google.protobuf.Timestamp
 	(*v202506.PaginationConfig)(nil), // 15: kentik.alerting.types.v202506.PaginationConfig
 	(*v202506.SortingConfig)(nil),    // 16: kentik.alerting.types.v202506.SortingConfig
-	(*v202303.TimeRange)(nil),        // 17: kentik.alerting.types.v202303.TimeRange
-	(*v202506.PaginationInfo)(nil),   // 18: kentik.alerting.types.v202506.PaginationInfo
+	(SourceType)(0),                  // 17: kentik.alerting.public.v202505.SourceType
+	(*v202303.TimeRange)(nil),        // 18: kentik.alerting.types.v202303.TimeRange
+	(*v202506.PaginationInfo)(nil),   // 19: kentik.alerting.types.v202506.PaginationInfo
 }
 var file_kentik_alerting_public_v202505_auto_ack_proto_depIdxs = []int32{
 	12, // 0: kentik.alerting.public.v202505.AlertAutoAck.source:type_name -> kentik.alerting.public.v202505.Source
@@ -804,31 +814,32 @@ var file_kentik_alerting_public_v202505_auto_ack_proto_depIdxs = []int32{
 	15, // 9: kentik.alerting.public.v202505.AlertAutoAckServiceListRequest.pagination:type_name -> kentik.alerting.types.v202506.PaginationConfig
 	16, // 10: kentik.alerting.public.v202505.AlertAutoAckServiceListRequest.sorting:type_name -> kentik.alerting.types.v202506.SortingConfig
 	6,  // 11: kentik.alerting.public.v202505.AlertAutoAckServiceListRequest.filters:type_name -> kentik.alerting.public.v202505.AlertAutoAckFilters
-	12, // 12: kentik.alerting.public.v202505.AlertAutoAckFilters.sources:type_name -> kentik.alerting.public.v202505.Source
-	13, // 13: kentik.alerting.public.v202505.AlertAutoAckFilters.keys:type_name -> kentik.alerting.types.v202303.KeyValue
-	17, // 14: kentik.alerting.public.v202505.AlertAutoAckFilters.created_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	17, // 15: kentik.alerting.public.v202505.AlertAutoAckFilters.modified_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	17, // 16: kentik.alerting.public.v202505.AlertAutoAckFilters.start_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	17, // 17: kentik.alerting.public.v202505.AlertAutoAckFilters.end_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
-	18, // 18: kentik.alerting.public.v202505.AlertAutoAckServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
-	0,  // 19: kentik.alerting.public.v202505.AlertAutoAckServiceListResponse.auto_acks:type_name -> kentik.alerting.public.v202505.AlertAutoAck
-	0,  // 20: kentik.alerting.public.v202505.AlertAutoAckServiceReplaceRequest.auto_ack:type_name -> kentik.alerting.public.v202505.AlertAutoAck
-	0,  // 21: kentik.alerting.public.v202505.AlertAutoAckServiceReplaceResponse.auto_ack:type_name -> kentik.alerting.public.v202505.AlertAutoAck
-	1,  // 22: kentik.alerting.public.v202505.AlertAutoAckService.Create:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceCreateRequest
-	3,  // 23: kentik.alerting.public.v202505.AlertAutoAckService.Get:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceGetRequest
-	5,  // 24: kentik.alerting.public.v202505.AlertAutoAckService.List:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceListRequest
-	8,  // 25: kentik.alerting.public.v202505.AlertAutoAckService.Replace:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceReplaceRequest
-	10, // 26: kentik.alerting.public.v202505.AlertAutoAckService.Delete:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceDeleteRequest
-	2,  // 27: kentik.alerting.public.v202505.AlertAutoAckService.Create:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceCreateResponse
-	4,  // 28: kentik.alerting.public.v202505.AlertAutoAckService.Get:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceGetResponse
-	7,  // 29: kentik.alerting.public.v202505.AlertAutoAckService.List:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceListResponse
-	9,  // 30: kentik.alerting.public.v202505.AlertAutoAckService.Replace:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceReplaceResponse
-	11, // 31: kentik.alerting.public.v202505.AlertAutoAckService.Delete:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceDeleteResponse
-	27, // [27:32] is the sub-list for method output_type
-	22, // [22:27] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	17, // 12: kentik.alerting.public.v202505.AlertAutoAckFilters.source_types:type_name -> kentik.alerting.public.v202505.SourceType
+	12, // 13: kentik.alerting.public.v202505.AlertAutoAckFilters.sources:type_name -> kentik.alerting.public.v202505.Source
+	13, // 14: kentik.alerting.public.v202505.AlertAutoAckFilters.keys:type_name -> kentik.alerting.types.v202303.KeyValue
+	18, // 15: kentik.alerting.public.v202505.AlertAutoAckFilters.created_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	18, // 16: kentik.alerting.public.v202505.AlertAutoAckFilters.modified_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	18, // 17: kentik.alerting.public.v202505.AlertAutoAckFilters.start_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	18, // 18: kentik.alerting.public.v202505.AlertAutoAckFilters.end_time_at:type_name -> kentik.alerting.types.v202303.TimeRange
+	19, // 19: kentik.alerting.public.v202505.AlertAutoAckServiceListResponse.pagination:type_name -> kentik.alerting.types.v202506.PaginationInfo
+	0,  // 20: kentik.alerting.public.v202505.AlertAutoAckServiceListResponse.auto_acks:type_name -> kentik.alerting.public.v202505.AlertAutoAck
+	0,  // 21: kentik.alerting.public.v202505.AlertAutoAckServiceReplaceRequest.auto_ack:type_name -> kentik.alerting.public.v202505.AlertAutoAck
+	0,  // 22: kentik.alerting.public.v202505.AlertAutoAckServiceReplaceResponse.auto_ack:type_name -> kentik.alerting.public.v202505.AlertAutoAck
+	1,  // 23: kentik.alerting.public.v202505.AlertAutoAckService.Create:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceCreateRequest
+	3,  // 24: kentik.alerting.public.v202505.AlertAutoAckService.Get:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceGetRequest
+	5,  // 25: kentik.alerting.public.v202505.AlertAutoAckService.List:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceListRequest
+	8,  // 26: kentik.alerting.public.v202505.AlertAutoAckService.Replace:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceReplaceRequest
+	10, // 27: kentik.alerting.public.v202505.AlertAutoAckService.Delete:input_type -> kentik.alerting.public.v202505.AlertAutoAckServiceDeleteRequest
+	2,  // 28: kentik.alerting.public.v202505.AlertAutoAckService.Create:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceCreateResponse
+	4,  // 29: kentik.alerting.public.v202505.AlertAutoAckService.Get:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceGetResponse
+	7,  // 30: kentik.alerting.public.v202505.AlertAutoAckService.List:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceListResponse
+	9,  // 31: kentik.alerting.public.v202505.AlertAutoAckService.Replace:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceReplaceResponse
+	11, // 32: kentik.alerting.public.v202505.AlertAutoAckService.Delete:output_type -> kentik.alerting.public.v202505.AlertAutoAckServiceDeleteResponse
+	28, // [28:33] is the sub-list for method output_type
+	23, // [23:28] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_kentik_alerting_public_v202505_auto_ack_proto_init() }

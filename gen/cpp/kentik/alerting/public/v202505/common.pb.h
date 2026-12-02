@@ -90,6 +90,7 @@ enum PolicyType : int {
   POLICY_TYPE_PROTECT = 9,
   POLICY_TYPE_TRAFFIC = 10,
   POLICY_TYPE_KMETRICS = 11,
+  POLICY_TYPE_INVALID_MAPPING = 100,
   PolicyType_INT_MIN_SENTINEL_DO_NOT_USE_ =
       std::numeric_limits<::int32_t>::min(),
   PolicyType_INT_MAX_SENTINEL_DO_NOT_USE_ =
@@ -99,8 +100,8 @@ enum PolicyType : int {
 bool PolicyType_IsValid(int value);
 extern const uint32_t PolicyType_internal_data_[];
 constexpr PolicyType PolicyType_MIN = static_cast<PolicyType>(0);
-constexpr PolicyType PolicyType_MAX = static_cast<PolicyType>(11);
-constexpr int PolicyType_ARRAYSIZE = 11 + 1;
+constexpr PolicyType PolicyType_MAX = static_cast<PolicyType>(100);
+constexpr int PolicyType_ARRAYSIZE = 100 + 1;
 const ::google::protobuf::EnumDescriptor*
 PolicyType_descriptor();
 template <typename T>
@@ -108,17 +109,50 @@ const std::string& PolicyType_Name(T value) {
   static_assert(std::is_same<T, PolicyType>::value ||
                     std::is_integral<T>::value,
                 "Incorrect type passed to PolicyType_Name().");
-  return PolicyType_Name(static_cast<PolicyType>(value));
-}
-template <>
-inline const std::string& PolicyType_Name(PolicyType value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<PolicyType_descriptor,
-                                                 0, 11>(
-      static_cast<int>(value));
+  return ::google::protobuf::internal::NameOfEnum(PolicyType_descriptor(), value);
 }
 inline bool PolicyType_Parse(absl::string_view name, PolicyType* value) {
   return ::google::protobuf::internal::ParseNamedEnum<PolicyType>(
       PolicyType_descriptor(), name, value);
+}
+enum SourceType : int {
+  SOURCE_TYPE_UNSPECIFIED = 0,
+  SOURCE_TYPE_NMS = 1,
+  SOURCE_TYPE_EVENT = 2,
+  SOURCE_TYPE_CLOUD = 3,
+  SOURCE_TYPE_PROTECT = 4,
+  SOURCE_TYPE_TRAFFIC = 5,
+  SOURCE_TYPE_KMETRICS = 6,
+  SOURCE_TYPE_SYNTHETICS = 7,
+  SourceType_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::min(),
+  SourceType_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::max(),
+};
+
+bool SourceType_IsValid(int value);
+extern const uint32_t SourceType_internal_data_[];
+constexpr SourceType SourceType_MIN = static_cast<SourceType>(0);
+constexpr SourceType SourceType_MAX = static_cast<SourceType>(7);
+constexpr int SourceType_ARRAYSIZE = 7 + 1;
+const ::google::protobuf::EnumDescriptor*
+SourceType_descriptor();
+template <typename T>
+const std::string& SourceType_Name(T value) {
+  static_assert(std::is_same<T, SourceType>::value ||
+                    std::is_integral<T>::value,
+                "Incorrect type passed to SourceType_Name().");
+  return SourceType_Name(static_cast<SourceType>(value));
+}
+template <>
+inline const std::string& SourceType_Name(SourceType value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<SourceType_descriptor,
+                                                 0, 7>(
+      static_cast<int>(value));
+}
+inline bool SourceType_Parse(absl::string_view name, SourceType* value) {
+  return ::google::protobuf::internal::ParseNamedEnum<SourceType>(
+      SourceType_descriptor(), name, value);
 }
 enum ActivationMode : int {
   ACTIVATION_MODE_UNSPECIFIED = 0,
@@ -836,6 +870,12 @@ struct is_proto_enum<::kentik::alerting::public_::v202505::PolicyType> : std::tr
 template <>
 inline const EnumDescriptor* GetEnumDescriptor<::kentik::alerting::public_::v202505::PolicyType>() {
   return ::kentik::alerting::public_::v202505::PolicyType_descriptor();
+}
+template <>
+struct is_proto_enum<::kentik::alerting::public_::v202505::SourceType> : std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor<::kentik::alerting::public_::v202505::SourceType>() {
+  return ::kentik::alerting::public_::v202505::SourceType_descriptor();
 }
 template <>
 struct is_proto_enum<::kentik::alerting::public_::v202505::ActivationMode> : std::true_type {};

@@ -1385,6 +1385,7 @@ class Suppression final : public ::google::protobuf::Message
   // accessors -------------------------------------------------------
   enum : int {
     kSourcesFieldNumber = 5,
+    kSourceTypesFieldNumber = 6,
     kSeveritiesFieldNumber = 7,
     kIdFieldNumber = 1,
     kDisplayNameFieldNumber = 2,
@@ -1415,6 +1416,25 @@ class Suppression final : public ::google::protobuf::Message
   const ::kentik::alerting::public_::v202505::Source& sources(int index) const;
   ::kentik::alerting::public_::v202505::Source* add_sources();
   const ::google::protobuf::RepeatedPtrField<::kentik::alerting::public_::v202505::Source>& sources() const;
+  // repeated .kentik.alerting.public.v202505.SourceType source_types = 6 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+  int source_types_size() const;
+  private:
+  int _internal_source_types_size() const;
+
+  public:
+  void clear_source_types() ;
+  public:
+  ::kentik::alerting::public_::v202505::SourceType source_types(int index) const;
+  void set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value);
+  void add_source_types(::kentik::alerting::public_::v202505::SourceType value);
+  const ::google::protobuf::RepeatedField<int>& source_types() const;
+  ::google::protobuf::RepeatedField<int>* mutable_source_types();
+
+  private:
+  const ::google::protobuf::RepeatedField<int>& _internal_source_types() const;
+  ::google::protobuf::RepeatedField<int>* _internal_mutable_source_types();
+
+  public:
   // repeated .kentik.alerting.types.v202303.Severity severities = 7 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
   int severities_size() const;
   private:
@@ -1597,7 +1617,7 @@ class Suppression final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      4, 13, 7,
+      4, 14, 7,
       80, 2>
       _table_;
 
@@ -1618,6 +1638,8 @@ class Suppression final : public ::google::protobuf::Message
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::kentik::alerting::public_::v202505::Source > sources_;
+    ::google::protobuf::RepeatedField<int> source_types_;
+    ::google::protobuf::internal::CachedSize _source_types_cached_byte_size_;
     ::google::protobuf::RepeatedField<int> severities_;
     ::google::protobuf::internal::CachedSize _severities_cached_byte_size_;
     ::google::protobuf::internal::ArenaStringPtr id_;
@@ -3126,6 +3148,51 @@ inline ::google::protobuf::RepeatedPtrField<::kentik::alerting::public_::v202505
 Suppression::_internal_mutable_sources() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.sources_;
+}
+
+// repeated .kentik.alerting.public.v202505.SourceType source_types = 6 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline int Suppression::_internal_source_types_size() const {
+  return _internal_source_types().size();
+}
+inline int Suppression::source_types_size() const {
+  return _internal_source_types_size();
+}
+inline void Suppression::clear_source_types() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.source_types_.Clear();
+}
+inline ::kentik::alerting::public_::v202505::SourceType Suppression::source_types(int index) const {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202611.Suppression.source_types)
+  return static_cast<::kentik::alerting::public_::v202505::SourceType>(_internal_source_types().Get(index));
+}
+inline void Suppression::set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value) {
+  _internal_mutable_source_types()->Set(index, value);
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202611.Suppression.source_types)
+}
+inline void Suppression::add_source_types(::kentik::alerting::public_::v202505::SourceType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_source_types()->Add(value);
+  // @@protoc_insertion_point(field_add:kentik.alerting.public.v202611.Suppression.source_types)
+}
+inline const ::google::protobuf::RepeatedField<int>& Suppression::source_types() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:kentik.alerting.public.v202611.Suppression.source_types)
+  return _internal_source_types();
+}
+inline ::google::protobuf::RepeatedField<int>* Suppression::mutable_source_types()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.alerting.public.v202611.Suppression.source_types)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_source_types();
+}
+inline const ::google::protobuf::RepeatedField<int>& Suppression::_internal_source_types()
+    const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.source_types_;
+}
+inline ::google::protobuf::RepeatedField<int>* Suppression::_internal_mutable_source_types() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.source_types_;
 }
 
 // repeated .kentik.alerting.types.v202303.Severity severities = 7 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {

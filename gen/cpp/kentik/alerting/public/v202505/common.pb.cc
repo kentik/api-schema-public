@@ -87,7 +87,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 }  // namespace public_
 }  // namespace alerting
 }  // namespace kentik
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[5];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[6];
 static constexpr const ::_pb::ServiceDescriptor**
     file_level_service_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto = nullptr;
 const ::uint32_t
@@ -137,7 +137,7 @@ const char descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2fcomm
     "e integer ID, UUID or any other format.\340"
     "A\002R\002id\"l\n\036NotificationChannelAssociation"
     "\022J\n\nchannel_id\030\001 \001(\tB+\222A%2#The ID of the"
-    " notification channel.\340A\002R\tchannelId*\240\002\n"
+    " notification channel.\340A\002R\tchannelId*\301\002\n"
     "\nPolicyType\022\033\n\027POLICY_TYPE_UNSPECIFIED\020\000"
     "\022\025\n\021POLICY_TYPE_AGENT\020\001\022\031\n\025POLICY_TYPE_C"
     "OMPONENT\020\002\022\026\n\022POLICY_TYPE_DEVICE\020\004\022\025\n\021PO"
@@ -145,32 +145,38 @@ const char descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2fcomm
     "CE\020\006\022\026\n\022POLICY_TYPE_CUSTOM\020\007\022\025\n\021POLICY_T"
     "YPE_CLOUD\020\010\022\027\n\023POLICY_TYPE_PROTECT\020\t\022\027\n\023"
     "POLICY_TYPE_TRAFFIC\020\n\022\030\n\024POLICY_TYPE_KME"
-    "TRICS\020\013*q\n\016ActivationMode\022\037\n\033ACTIVATION_"
-    "MODE_UNSPECIFIED\020\000\022\"\n\036ACTIVATION_MODE_RO"
-    "LLING_WINDOW\020\001\022\032\n\026ACTIVATION_MODE_TOGGLE"
-    "\020\002*\233\003\n\017AggregationType\022 \n\034AGGREGATION_TY"
-    "PE_UNSPECIFIED\020\000\022\034\n\030AGGREGATION_TYPE_REL"
-    "_P05\020\001\022\034\n\030AGGREGATION_TYPE_REL_P10\020\002\022\034\n\030"
-    "AGGREGATION_TYPE_REL_P25\020\003\022\034\n\030AGGREGATIO"
-    "N_TYPE_REL_P50\020\004\022\034\n\030AGGREGATION_TYPE_REL"
-    "_P75\020\005\022\034\n\030AGGREGATION_TYPE_REL_P80\020\006\022\034\n\030"
-    "AGGREGATION_TYPE_REL_P90\020\007\022\034\n\030AGGREGATIO"
-    "N_TYPE_REL_P95\020\010\022\034\n\030AGGREGATION_TYPE_REL"
-    "_P98\020\t\022\034\n\030AGGREGATION_TYPE_REL_P99\020\n\022\034\n\030"
-    "AGGREGATION_TYPE_REL_MAX\020\013\022\034\n\030AGGREGATIO"
-    "N_TYPE_REL_MIN\020\014*g\n\016MitigationType\022\037\n\033MI"
-    "TIGATION_TYPE_UNSPECIFIED\020\000\022\032\n\026MITIGATIO"
-    "N_TYPE_MANUAL\020\001\022\030\n\024MITIGATION_TYPE_AUTO\020"
-    "\002*\247\002\n\026MitigationPlatformType\022(\n$MITIGATI"
-    "ON_PLATFORM_TYPE_UNSPECIFIED\020\000\022 \n\034MITIGA"
-    "TION_PLATFORM_TYPE_A10\020\001\022%\n!MITIGATION_P"
-    "LATFORM_TYPE_FLOWSPEC\020\002\022$\n MITIGATION_PL"
-    "ATFORM_TYPE_RADWARE\020\003\022!\n\035MITIGATION_PLAT"
-    "FORM_TYPE_RTBH\020\004\022!\n\035MITIGATION_PLATFORM_"
-    "TYPE_CFMT\020\005\022.\n*MITIGATION_PLATFORM_TYPE_"
-    "ADAPTIVE_FLOWSPEC\020\006BKZIgithub.com/kentik"
-    "/api-schema-public/gen/go/kentik/alertin"
-    "g/public/v202505b\006proto3"
+    "TRICS\020\013\022\037\n\033POLICY_TYPE_INVALID_MAPPING\020d"
+    "*\324\001\n\nSourceType\022\033\n\027SOURCE_TYPE_UNSPECIFI"
+    "ED\020\000\022\023\n\017SOURCE_TYPE_NMS\020\001\022\025\n\021SOURCE_TYPE"
+    "_EVENT\020\002\022\025\n\021SOURCE_TYPE_CLOUD\020\003\022\027\n\023SOURC"
+    "E_TYPE_PROTECT\020\004\022\027\n\023SOURCE_TYPE_TRAFFIC\020"
+    "\005\022\030\n\024SOURCE_TYPE_KMETRICS\020\006\022\032\n\026SOURCE_TY"
+    "PE_SYNTHETICS\020\007*q\n\016ActivationMode\022\037\n\033ACT"
+    "IVATION_MODE_UNSPECIFIED\020\000\022\"\n\036ACTIVATION"
+    "_MODE_ROLLING_WINDOW\020\001\022\032\n\026ACTIVATION_MOD"
+    "E_TOGGLE\020\002*\233\003\n\017AggregationType\022 \n\034AGGREG"
+    "ATION_TYPE_UNSPECIFIED\020\000\022\034\n\030AGGREGATION_"
+    "TYPE_REL_P05\020\001\022\034\n\030AGGREGATION_TYPE_REL_P"
+    "10\020\002\022\034\n\030AGGREGATION_TYPE_REL_P25\020\003\022\034\n\030AG"
+    "GREGATION_TYPE_REL_P50\020\004\022\034\n\030AGGREGATION_"
+    "TYPE_REL_P75\020\005\022\034\n\030AGGREGATION_TYPE_REL_P"
+    "80\020\006\022\034\n\030AGGREGATION_TYPE_REL_P90\020\007\022\034\n\030AG"
+    "GREGATION_TYPE_REL_P95\020\010\022\034\n\030AGGREGATION_"
+    "TYPE_REL_P98\020\t\022\034\n\030AGGREGATION_TYPE_REL_P"
+    "99\020\n\022\034\n\030AGGREGATION_TYPE_REL_MAX\020\013\022\034\n\030AG"
+    "GREGATION_TYPE_REL_MIN\020\014*g\n\016MitigationTy"
+    "pe\022\037\n\033MITIGATION_TYPE_UNSPECIFIED\020\000\022\032\n\026M"
+    "ITIGATION_TYPE_MANUAL\020\001\022\030\n\024MITIGATION_TY"
+    "PE_AUTO\020\002*\247\002\n\026MitigationPlatformType\022(\n$"
+    "MITIGATION_PLATFORM_TYPE_UNSPECIFIED\020\000\022 "
+    "\n\034MITIGATION_PLATFORM_TYPE_A10\020\001\022%\n!MITI"
+    "GATION_PLATFORM_TYPE_FLOWSPEC\020\002\022$\n MITIG"
+    "ATION_PLATFORM_TYPE_RADWARE\020\003\022!\n\035MITIGAT"
+    "ION_PLATFORM_TYPE_RTBH\020\004\022!\n\035MITIGATION_P"
+    "LATFORM_TYPE_CFMT\020\005\022.\n*MITIGATION_PLATFO"
+    "RM_TYPE_ADAPTIVE_FLOWSPEC\020\006BKZIgithub.co"
+    "m/kentik/api-schema-public/gen/go/kentik"
+    "/alerting/public/v202505b\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto_deps[3] =
     {
@@ -182,7 +188,7 @@ static ::absl::once_flag descriptor_table_kentik_2falerting_2fpublic_2fv202505_2
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto = {
     false,
     false,
-    1824,
+    2072,
     descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto,
     "kentik/alerting/public/v202505/common.proto",
     &descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto_once,
@@ -204,13 +210,22 @@ const ::google::protobuf::EnumDescriptor* PolicyType_descriptor() {
   return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[0];
 }
 PROTOBUF_CONSTINIT const uint32_t PolicyType_internal_data_[] = {
-    196608u, 32u, 510u, };
+    196608u, 65568u, 510u, 100u, };
 bool PolicyType_IsValid(int value) {
-  return 0 <= value && value <= 11 && ((4087u >> value) & 1) != 0;
+  return ::_pbi::ValidateEnum(value, PolicyType_internal_data_);
+}
+const ::google::protobuf::EnumDescriptor* SourceType_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto);
+  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[1];
+}
+PROTOBUF_CONSTINIT const uint32_t SourceType_internal_data_[] = {
+    524288u, 0u, };
+bool SourceType_IsValid(int value) {
+  return 0 <= value && value <= 7;
 }
 const ::google::protobuf::EnumDescriptor* ActivationMode_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto);
-  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[1];
+  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[2];
 }
 PROTOBUF_CONSTINIT const uint32_t ActivationMode_internal_data_[] = {
     196608u, 0u, };
@@ -219,7 +234,7 @@ bool ActivationMode_IsValid(int value) {
 }
 const ::google::protobuf::EnumDescriptor* AggregationType_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto);
-  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[2];
+  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[3];
 }
 PROTOBUF_CONSTINIT const uint32_t AggregationType_internal_data_[] = {
     851968u, 0u, };
@@ -228,7 +243,7 @@ bool AggregationType_IsValid(int value) {
 }
 const ::google::protobuf::EnumDescriptor* MitigationType_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto);
-  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[3];
+  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[4];
 }
 PROTOBUF_CONSTINIT const uint32_t MitigationType_internal_data_[] = {
     196608u, 0u, };
@@ -237,7 +252,7 @@ bool MitigationType_IsValid(int value) {
 }
 const ::google::protobuf::EnumDescriptor* MitigationPlatformType_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto);
-  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[4];
+  return file_level_enum_descriptors_kentik_2falerting_2fpublic_2fv202505_2fcommon_2eproto[5];
 }
 PROTOBUF_CONSTINIT const uint32_t MitigationPlatformType_internal_data_[] = {
     458752u, 0u, };

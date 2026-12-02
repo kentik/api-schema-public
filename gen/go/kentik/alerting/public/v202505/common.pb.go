@@ -48,35 +48,40 @@ const (
 	PolicyType_POLICY_TYPE_TRAFFIC PolicyType = 10
 	// Flow Alerting KMetrics Policy
 	PolicyType_POLICY_TYPE_KMETRICS PolicyType = 11
+	// Invalid mapping for policy type indicates the policy type could not be determined
+	// (e.g. policy has been deleted and cannot be resolved).
+	PolicyType_POLICY_TYPE_INVALID_MAPPING PolicyType = 100
 )
 
 // Enum value maps for PolicyType.
 var (
 	PolicyType_name = map[int32]string{
-		0:  "POLICY_TYPE_UNSPECIFIED",
-		1:  "POLICY_TYPE_AGENT",
-		2:  "POLICY_TYPE_COMPONENT",
-		4:  "POLICY_TYPE_DEVICE",
-		5:  "POLICY_TYPE_EVENT",
-		6:  "POLICY_TYPE_INTERFACE",
-		7:  "POLICY_TYPE_CUSTOM",
-		8:  "POLICY_TYPE_CLOUD",
-		9:  "POLICY_TYPE_PROTECT",
-		10: "POLICY_TYPE_TRAFFIC",
-		11: "POLICY_TYPE_KMETRICS",
+		0:   "POLICY_TYPE_UNSPECIFIED",
+		1:   "POLICY_TYPE_AGENT",
+		2:   "POLICY_TYPE_COMPONENT",
+		4:   "POLICY_TYPE_DEVICE",
+		5:   "POLICY_TYPE_EVENT",
+		6:   "POLICY_TYPE_INTERFACE",
+		7:   "POLICY_TYPE_CUSTOM",
+		8:   "POLICY_TYPE_CLOUD",
+		9:   "POLICY_TYPE_PROTECT",
+		10:  "POLICY_TYPE_TRAFFIC",
+		11:  "POLICY_TYPE_KMETRICS",
+		100: "POLICY_TYPE_INVALID_MAPPING",
 	}
 	PolicyType_value = map[string]int32{
-		"POLICY_TYPE_UNSPECIFIED": 0,
-		"POLICY_TYPE_AGENT":       1,
-		"POLICY_TYPE_COMPONENT":   2,
-		"POLICY_TYPE_DEVICE":      4,
-		"POLICY_TYPE_EVENT":       5,
-		"POLICY_TYPE_INTERFACE":   6,
-		"POLICY_TYPE_CUSTOM":      7,
-		"POLICY_TYPE_CLOUD":       8,
-		"POLICY_TYPE_PROTECT":     9,
-		"POLICY_TYPE_TRAFFIC":     10,
-		"POLICY_TYPE_KMETRICS":    11,
+		"POLICY_TYPE_UNSPECIFIED":     0,
+		"POLICY_TYPE_AGENT":           1,
+		"POLICY_TYPE_COMPONENT":       2,
+		"POLICY_TYPE_DEVICE":          4,
+		"POLICY_TYPE_EVENT":           5,
+		"POLICY_TYPE_INTERFACE":       6,
+		"POLICY_TYPE_CUSTOM":          7,
+		"POLICY_TYPE_CLOUD":           8,
+		"POLICY_TYPE_PROTECT":         9,
+		"POLICY_TYPE_TRAFFIC":         10,
+		"POLICY_TYPE_KMETRICS":        11,
+		"POLICY_TYPE_INVALID_MAPPING": 100,
 	}
 )
 
@@ -105,6 +110,77 @@ func (x PolicyType) Number() protoreflect.EnumNumber {
 // Deprecated: Use PolicyType.Descriptor instead.
 func (PolicyType) EnumDescriptor() ([]byte, []int) {
 	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{0}
+}
+
+type SourceType int32
+
+const (
+	SourceType_SOURCE_TYPE_UNSPECIFIED SourceType = 0
+	// NMS Native policies (Agent, Component, Device, Interface, Custom)
+	SourceType_SOURCE_TYPE_NMS SourceType = 1
+	// Event policies
+	SourceType_SOURCE_TYPE_EVENT SourceType = 2
+	// Flow Alerting Cloud policies
+	SourceType_SOURCE_TYPE_CLOUD SourceType = 3
+	// Flow Alerting Protect policies
+	SourceType_SOURCE_TYPE_PROTECT SourceType = 4
+	// Flow Alerting Traffic policies
+	SourceType_SOURCE_TYPE_TRAFFIC SourceType = 5
+	// Flow Alerting KMetrics policies
+	SourceType_SOURCE_TYPE_KMETRICS SourceType = 6
+	// Synthetic Tests
+	SourceType_SOURCE_TYPE_SYNTHETICS SourceType = 7
+)
+
+// Enum value maps for SourceType.
+var (
+	SourceType_name = map[int32]string{
+		0: "SOURCE_TYPE_UNSPECIFIED",
+		1: "SOURCE_TYPE_NMS",
+		2: "SOURCE_TYPE_EVENT",
+		3: "SOURCE_TYPE_CLOUD",
+		4: "SOURCE_TYPE_PROTECT",
+		5: "SOURCE_TYPE_TRAFFIC",
+		6: "SOURCE_TYPE_KMETRICS",
+		7: "SOURCE_TYPE_SYNTHETICS",
+	}
+	SourceType_value = map[string]int32{
+		"SOURCE_TYPE_UNSPECIFIED": 0,
+		"SOURCE_TYPE_NMS":         1,
+		"SOURCE_TYPE_EVENT":       2,
+		"SOURCE_TYPE_CLOUD":       3,
+		"SOURCE_TYPE_PROTECT":     4,
+		"SOURCE_TYPE_TRAFFIC":     5,
+		"SOURCE_TYPE_KMETRICS":    6,
+		"SOURCE_TYPE_SYNTHETICS":  7,
+	}
+)
+
+func (x SourceType) Enum() *SourceType {
+	p := new(SourceType)
+	*p = x
+	return p
+}
+
+func (x SourceType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SourceType) Descriptor() protoreflect.EnumDescriptor {
+	return file_kentik_alerting_public_v202505_common_proto_enumTypes[1].Descriptor()
+}
+
+func (SourceType) Type() protoreflect.EnumType {
+	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[1]
+}
+
+func (x SourceType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SourceType.Descriptor instead.
+func (SourceType) EnumDescriptor() ([]byte, []int) {
+	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{1}
 }
 
 type ActivationMode int32
@@ -142,11 +218,11 @@ func (x ActivationMode) String() string {
 }
 
 func (ActivationMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_kentik_alerting_public_v202505_common_proto_enumTypes[1].Descriptor()
+	return file_kentik_alerting_public_v202505_common_proto_enumTypes[2].Descriptor()
 }
 
 func (ActivationMode) Type() protoreflect.EnumType {
-	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[1]
+	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[2]
 }
 
 func (x ActivationMode) Number() protoreflect.EnumNumber {
@@ -155,7 +231,7 @@ func (x ActivationMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ActivationMode.Descriptor instead.
 func (ActivationMode) EnumDescriptor() ([]byte, []int) {
-	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{1}
+	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{2}
 }
 
 type AggregationType int32
@@ -232,11 +308,11 @@ func (x AggregationType) String() string {
 }
 
 func (AggregationType) Descriptor() protoreflect.EnumDescriptor {
-	return file_kentik_alerting_public_v202505_common_proto_enumTypes[2].Descriptor()
+	return file_kentik_alerting_public_v202505_common_proto_enumTypes[3].Descriptor()
 }
 
 func (AggregationType) Type() protoreflect.EnumType {
-	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[2]
+	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[3]
 }
 
 func (x AggregationType) Number() protoreflect.EnumNumber {
@@ -245,7 +321,7 @@ func (x AggregationType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AggregationType.Descriptor instead.
 func (AggregationType) EnumDescriptor() ([]byte, []int) {
-	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{2}
+	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{3}
 }
 
 type MitigationType int32
@@ -283,11 +359,11 @@ func (x MitigationType) String() string {
 }
 
 func (MitigationType) Descriptor() protoreflect.EnumDescriptor {
-	return file_kentik_alerting_public_v202505_common_proto_enumTypes[3].Descriptor()
+	return file_kentik_alerting_public_v202505_common_proto_enumTypes[4].Descriptor()
 }
 
 func (MitigationType) Type() protoreflect.EnumType {
-	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[3]
+	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[4]
 }
 
 func (x MitigationType) Number() protoreflect.EnumNumber {
@@ -296,7 +372,7 @@ func (x MitigationType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MitigationType.Descriptor instead.
 func (MitigationType) EnumDescriptor() ([]byte, []int) {
-	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{3}
+	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{4}
 }
 
 type MitigationPlatformType int32
@@ -350,11 +426,11 @@ func (x MitigationPlatformType) String() string {
 }
 
 func (MitigationPlatformType) Descriptor() protoreflect.EnumDescriptor {
-	return file_kentik_alerting_public_v202505_common_proto_enumTypes[4].Descriptor()
+	return file_kentik_alerting_public_v202505_common_proto_enumTypes[5].Descriptor()
 }
 
 func (MitigationPlatformType) Type() protoreflect.EnumType {
-	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[4]
+	return &file_kentik_alerting_public_v202505_common_proto_enumTypes[5]
 }
 
 func (x MitigationPlatformType) Number() protoreflect.EnumNumber {
@@ -363,7 +439,7 @@ func (x MitigationPlatformType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MitigationPlatformType.Descriptor instead.
 func (MitigationPlatformType) EnumDescriptor() ([]byte, []int) {
-	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{4}
+	return file_kentik_alerting_public_v202505_common_proto_rawDescGZIP(), []int{5}
 }
 
 type Source struct {
@@ -473,7 +549,7 @@ const file_kentik_alerting_public_v202505_common_proto_rawDesc = "" +
 	"\x02id\x18\x02 \x01(\tBJ\x92AD2BThe ID of the policy, can be integer ID, UUID or any other format.\xe0A\x02R\x02id\"l\n" +
 	"\x1eNotificationChannelAssociation\x12J\n" +
 	"\n" +
-	"channel_id\x18\x01 \x01(\tB+\x92A%2#The ID of the notification channel.\xe0A\x02R\tchannelId*\xa0\x02\n" +
+	"channel_id\x18\x01 \x01(\tB+\x92A%2#The ID of the notification channel.\xe0A\x02R\tchannelId*\xc1\x02\n" +
 	"\n" +
 	"PolicyType\x12\x1b\n" +
 	"\x17POLICY_TYPE_UNSPECIFIED\x10\x00\x12\x15\n" +
@@ -487,7 +563,18 @@ const file_kentik_alerting_public_v202505_common_proto_rawDesc = "" +
 	"\x13POLICY_TYPE_PROTECT\x10\t\x12\x17\n" +
 	"\x13POLICY_TYPE_TRAFFIC\x10\n" +
 	"\x12\x18\n" +
-	"\x14POLICY_TYPE_KMETRICS\x10\v*q\n" +
+	"\x14POLICY_TYPE_KMETRICS\x10\v\x12\x1f\n" +
+	"\x1bPOLICY_TYPE_INVALID_MAPPING\x10d*\xd4\x01\n" +
+	"\n" +
+	"SourceType\x12\x1b\n" +
+	"\x17SOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x13\n" +
+	"\x0fSOURCE_TYPE_NMS\x10\x01\x12\x15\n" +
+	"\x11SOURCE_TYPE_EVENT\x10\x02\x12\x15\n" +
+	"\x11SOURCE_TYPE_CLOUD\x10\x03\x12\x17\n" +
+	"\x13SOURCE_TYPE_PROTECT\x10\x04\x12\x17\n" +
+	"\x13SOURCE_TYPE_TRAFFIC\x10\x05\x12\x18\n" +
+	"\x14SOURCE_TYPE_KMETRICS\x10\x06\x12\x1a\n" +
+	"\x16SOURCE_TYPE_SYNTHETICS\x10\a*q\n" +
 	"\x0eActivationMode\x12\x1f\n" +
 	"\x1bACTIVATION_MODE_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1eACTIVATION_MODE_ROLLING_WINDOW\x10\x01\x12\x1a\n" +
@@ -532,16 +619,17 @@ func file_kentik_alerting_public_v202505_common_proto_rawDescGZIP() []byte {
 	return file_kentik_alerting_public_v202505_common_proto_rawDescData
 }
 
-var file_kentik_alerting_public_v202505_common_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_kentik_alerting_public_v202505_common_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_kentik_alerting_public_v202505_common_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_kentik_alerting_public_v202505_common_proto_goTypes = []any{
 	(PolicyType)(0),                        // 0: kentik.alerting.public.v202505.PolicyType
-	(ActivationMode)(0),                    // 1: kentik.alerting.public.v202505.ActivationMode
-	(AggregationType)(0),                   // 2: kentik.alerting.public.v202505.AggregationType
-	(MitigationType)(0),                    // 3: kentik.alerting.public.v202505.MitigationType
-	(MitigationPlatformType)(0),            // 4: kentik.alerting.public.v202505.MitigationPlatformType
-	(*Source)(nil),                         // 5: kentik.alerting.public.v202505.Source
-	(*NotificationChannelAssociation)(nil), // 6: kentik.alerting.public.v202505.NotificationChannelAssociation
+	(SourceType)(0),                        // 1: kentik.alerting.public.v202505.SourceType
+	(ActivationMode)(0),                    // 2: kentik.alerting.public.v202505.ActivationMode
+	(AggregationType)(0),                   // 3: kentik.alerting.public.v202505.AggregationType
+	(MitigationType)(0),                    // 4: kentik.alerting.public.v202505.MitigationType
+	(MitigationPlatformType)(0),            // 5: kentik.alerting.public.v202505.MitigationPlatformType
+	(*Source)(nil),                         // 6: kentik.alerting.public.v202505.Source
+	(*NotificationChannelAssociation)(nil), // 7: kentik.alerting.public.v202505.NotificationChannelAssociation
 }
 var file_kentik_alerting_public_v202505_common_proto_depIdxs = []int32{
 	0, // 0: kentik.alerting.public.v202505.Source.policy_type:type_name -> kentik.alerting.public.v202505.PolicyType
@@ -562,7 +650,7 @@ func file_kentik_alerting_public_v202505_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_kentik_alerting_public_v202505_common_proto_rawDesc), len(file_kentik_alerting_public_v202505_common_proto_rawDesc)),
-			NumEnums:      5,
+			NumEnums:      6,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -806,6 +806,7 @@ class SuppressionFilters final : public ::google::protobuf::Message
   // accessors -------------------------------------------------------
   enum : int {
     kSuppressionIdsFieldNumber = 1,
+    kSourceTypesFieldNumber = 2,
     kSourcesFieldNumber = 3,
     kUserIdsFieldNumber = 4,
     kCreatedAtFieldNumber = 5,
@@ -833,6 +834,25 @@ class SuppressionFilters final : public ::google::protobuf::Message
   private:
   const ::google::protobuf::RepeatedPtrField<std::string>& _internal_suppression_ids() const;
   ::google::protobuf::RepeatedPtrField<std::string>* _internal_mutable_suppression_ids();
+
+  public:
+  // repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+  int source_types_size() const;
+  private:
+  int _internal_source_types_size() const;
+
+  public:
+  void clear_source_types() ;
+  public:
+  ::kentik::alerting::public_::v202505::SourceType source_types(int index) const;
+  void set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value);
+  void add_source_types(::kentik::alerting::public_::v202505::SourceType value);
+  const ::google::protobuf::RepeatedField<int>& source_types() const;
+  ::google::protobuf::RepeatedField<int>* mutable_source_types();
+
+  private:
+  const ::google::protobuf::RepeatedField<int>& _internal_source_types() const;
+  ::google::protobuf::RepeatedField<int>* _internal_mutable_source_types();
 
   public:
   // repeated .kentik.alerting.public.v202505.Source sources = 3 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
@@ -939,8 +959,8 @@ class SuppressionFilters final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      3, 7, 5,
-      81, 2>
+      3, 8, 5,
+      89, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -960,6 +980,8 @@ class SuppressionFilters final : public ::google::protobuf::Message
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField<std::string> suppression_ids_;
+    ::google::protobuf::RepeatedField<int> source_types_;
+    ::google::protobuf::internal::CachedSize _source_types_cached_byte_size_;
     ::google::protobuf::RepeatedPtrField< ::kentik::alerting::public_::v202505::Source > sources_;
     ::google::protobuf::RepeatedPtrField<std::string> user_ids_;
     ::kentik::alerting::types::v202303::TimeRange* created_at_;
@@ -1350,6 +1372,7 @@ class Suppression final : public ::google::protobuf::Message
   // accessors -------------------------------------------------------
   enum : int {
     kSeveritiesFieldNumber = 12,
+    kSourceTypesFieldNumber = 13,
     kIdFieldNumber = 1,
     kUserIdFieldNumber = 2,
     kCommentFieldNumber = 6,
@@ -1381,6 +1404,25 @@ class Suppression final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<int>* _internal_mutable_severities();
 
   public:
+  // repeated .kentik.alerting.public.v202505.SourceType source_types = 13 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+  int source_types_size() const;
+  private:
+  int _internal_source_types_size() const;
+
+  public:
+  void clear_source_types() ;
+  public:
+  ::kentik::alerting::public_::v202505::SourceType source_types(int index) const;
+  void set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value);
+  void add_source_types(::kentik::alerting::public_::v202505::SourceType value);
+  const ::google::protobuf::RepeatedField<int>& source_types() const;
+  ::google::protobuf::RepeatedField<int>* mutable_source_types();
+
+  private:
+  const ::google::protobuf::RepeatedField<int>& _internal_source_types() const;
+  ::google::protobuf::RepeatedField<int>* _internal_mutable_source_types();
+
+  public:
   // string id = 1 [json_name = "id", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
   void clear_id() ;
   const std::string& id() const;
@@ -1397,14 +1439,14 @@ class Suppression final : public ::google::protobuf::Message
   std::string* _internal_mutable_id();
 
   public:
-  // string user_id = 2 [json_name = "userId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-  void clear_user_id() ;
-  const std::string& user_id() const;
+  // string user_id = 2 [json_name = "userId", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+  [[deprecated]]  void clear_user_id() ;
+  [[deprecated]] const std::string& user_id() const;
   template <typename Arg_ = const std::string&, typename... Args_>
-  void set_user_id(Arg_&& arg, Args_... args);
-  std::string* mutable_user_id();
-  PROTOBUF_NODISCARD std::string* release_user_id();
-  void set_allocated_user_id(std::string* value);
+  [[deprecated]] void set_user_id(Arg_&& arg, Args_... args);
+  [[deprecated]] std::string* mutable_user_id();
+  [[deprecated]] PROTOBUF_NODISCARD std::string* release_user_id();
+  [[deprecated]] void set_allocated_user_id(std::string* value);
 
   private:
   const std::string& _internal_user_id() const;
@@ -1535,10 +1577,10 @@ class Suppression final : public ::google::protobuf::Message
   ::google::protobuf::Timestamp* _internal_mutable_modified_at();
 
   public:
-  // bool strict = 5 [json_name = "strict", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-  void clear_strict() ;
-  bool strict() const;
-  void set_strict(bool value);
+  // bool strict = 5 [json_name = "strict", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+  [[deprecated]]  void clear_strict() ;
+  [[deprecated]] bool strict() const;
+  [[deprecated]] void set_strict(bool value);
 
   private:
   bool _internal_strict() const;
@@ -1550,7 +1592,7 @@ class Suppression final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      4, 12, 6,
+      4, 13, 6,
       87, 2>
       _table_;
 
@@ -1572,6 +1614,8 @@ class Suppression final : public ::google::protobuf::Message
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedField<int> severities_;
     ::google::protobuf::internal::CachedSize _severities_cached_byte_size_;
+    ::google::protobuf::RepeatedField<int> source_types_;
+    ::google::protobuf::internal::CachedSize _source_types_cached_byte_size_;
     ::google::protobuf::internal::ArenaStringPtr id_;
     ::google::protobuf::internal::ArenaStringPtr user_id_;
     ::google::protobuf::internal::ArenaStringPtr comment_;
@@ -2848,7 +2892,7 @@ inline void Suppression::set_allocated_id(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.id)
 }
 
-// string user_id = 2 [json_name = "userId", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+// string user_id = 2 [json_name = "userId", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
 inline void Suppression::clear_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_id_.ClearToEmpty();
@@ -2894,6 +2938,102 @@ inline void Suppression::set_allocated_user_id(std::string* value) {
     _impl_.user_id_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.user_id)
+}
+
+// string display_name = 11 [json_name = "displayName", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline void Suppression::clear_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.ClearToEmpty();
+}
+inline const std::string& Suppression::display_name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.display_name)
+  return _internal_display_name();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void Suppression::set_display_name(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.display_name)
+}
+inline std::string* Suppression::mutable_display_name() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_display_name();
+  // @@protoc_insertion_point(field_mutable:kentik.alerting.public.v202505.Suppression.display_name)
+  return _s;
+}
+inline const std::string& Suppression::_internal_display_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.display_name_.Get();
+}
+inline void Suppression::_internal_set_display_name(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.Set(value, GetArena());
+}
+inline std::string* Suppression::_internal_mutable_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.display_name_.Mutable( GetArena());
+}
+inline std::string* Suppression::release_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:kentik.alerting.public.v202505.Suppression.display_name)
+  return _impl_.display_name_.Release();
+}
+inline void Suppression::set_allocated_display_name(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.display_name_.IsDefault()) {
+    _impl_.display_name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.display_name)
+}
+
+// string comment = 6 [json_name = "comment", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline void Suppression::clear_comment() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.comment_.ClearToEmpty();
+}
+inline const std::string& Suppression::comment() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.comment)
+  return _internal_comment();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void Suppression::set_comment(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.comment_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.comment)
+}
+inline std::string* Suppression::mutable_comment() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_comment();
+  // @@protoc_insertion_point(field_mutable:kentik.alerting.public.v202505.Suppression.comment)
+  return _s;
+}
+inline const std::string& Suppression::_internal_comment() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.comment_.Get();
+}
+inline void Suppression::_internal_set_comment(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.comment_.Set(value, GetArena());
+}
+inline std::string* Suppression::_internal_mutable_comment() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.comment_.Mutable( GetArena());
+}
+inline std::string* Suppression::release_comment() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:kentik.alerting.public.v202505.Suppression.comment)
+  return _impl_.comment_.Release();
+}
+inline void Suppression::set_allocated_comment(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.comment_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.comment_.IsDefault()) {
+    _impl_.comment_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.comment)
 }
 
 // .kentik.alerting.public.v202505.Source source = 3 [json_name = "source", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
@@ -2987,6 +3127,51 @@ inline void Suppression::set_allocated_source(::kentik::alerting::public_::v2025
   // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.source)
 }
 
+// repeated .kentik.alerting.public.v202505.SourceType source_types = 13 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline int Suppression::_internal_source_types_size() const {
+  return _internal_source_types().size();
+}
+inline int Suppression::source_types_size() const {
+  return _internal_source_types_size();
+}
+inline void Suppression::clear_source_types() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.source_types_.Clear();
+}
+inline ::kentik::alerting::public_::v202505::SourceType Suppression::source_types(int index) const {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.source_types)
+  return static_cast<::kentik::alerting::public_::v202505::SourceType>(_internal_source_types().Get(index));
+}
+inline void Suppression::set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value) {
+  _internal_mutable_source_types()->Set(index, value);
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.source_types)
+}
+inline void Suppression::add_source_types(::kentik::alerting::public_::v202505::SourceType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_source_types()->Add(value);
+  // @@protoc_insertion_point(field_add:kentik.alerting.public.v202505.Suppression.source_types)
+}
+inline const ::google::protobuf::RepeatedField<int>& Suppression::source_types() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:kentik.alerting.public.v202505.Suppression.source_types)
+  return _internal_source_types();
+}
+inline ::google::protobuf::RepeatedField<int>* Suppression::mutable_source_types()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.alerting.public.v202505.Suppression.source_types)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_source_types();
+}
+inline const ::google::protobuf::RepeatedField<int>& Suppression::_internal_source_types()
+    const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.source_types_;
+}
+inline ::google::protobuf::RepeatedField<int>* Suppression::_internal_mutable_source_types() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.source_types_;
+}
+
 // .kentik.alerting.types.v202303.MultiAttributeFilter key_filter = 4 [json_name = "keyFilter", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
 inline bool Suppression::has_key_filter() const {
   bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
@@ -3078,7 +3263,7 @@ inline void Suppression::set_allocated_key_filter(::kentik::alerting::types::v20
   // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.key_filter)
 }
 
-// bool strict = 5 [json_name = "strict", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+// bool strict = 5 [json_name = "strict", deprecated = true, (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
 inline void Suppression::clear_strict() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.strict_ = false;
@@ -3100,52 +3285,49 @@ inline void Suppression::_internal_set_strict(bool value) {
   _impl_.strict_ = value;
 }
 
-// string comment = 6 [json_name = "comment", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-inline void Suppression::clear_comment() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.comment_.ClearToEmpty();
+// repeated .kentik.alerting.types.v202303.Severity severities = 12 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline int Suppression::_internal_severities_size() const {
+  return _internal_severities().size();
 }
-inline const std::string& Suppression::comment() const
+inline int Suppression::severities_size() const {
+  return _internal_severities_size();
+}
+inline void Suppression::clear_severities() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.severities_.Clear();
+}
+inline ::kentik::alerting::types::v202303::Severity Suppression::severities(int index) const {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.severities)
+  return static_cast<::kentik::alerting::types::v202303::Severity>(_internal_severities().Get(index));
+}
+inline void Suppression::set_severities(int index, ::kentik::alerting::types::v202303::Severity value) {
+  _internal_mutable_severities()->Set(index, value);
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.severities)
+}
+inline void Suppression::add_severities(::kentik::alerting::types::v202303::Severity value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_severities()->Add(value);
+  // @@protoc_insertion_point(field_add:kentik.alerting.public.v202505.Suppression.severities)
+}
+inline const ::google::protobuf::RepeatedField<int>& Suppression::severities() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.comment)
-  return _internal_comment();
+  // @@protoc_insertion_point(field_list:kentik.alerting.public.v202505.Suppression.severities)
+  return _internal_severities();
 }
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Suppression::set_comment(Arg_&& arg,
-                                                     Args_... args) {
+inline ::google::protobuf::RepeatedField<int>* Suppression::mutable_severities()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.alerting.public.v202505.Suppression.severities)
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.comment_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.comment)
+  return _internal_mutable_severities();
 }
-inline std::string* Suppression::mutable_comment() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  std::string* _s = _internal_mutable_comment();
-  // @@protoc_insertion_point(field_mutable:kentik.alerting.public.v202505.Suppression.comment)
-  return _s;
-}
-inline const std::string& Suppression::_internal_comment() const {
+inline const ::google::protobuf::RepeatedField<int>& Suppression::_internal_severities()
+    const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.comment_.Get();
+  return _impl_.severities_;
 }
-inline void Suppression::_internal_set_comment(const std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.comment_.Set(value, GetArena());
-}
-inline std::string* Suppression::_internal_mutable_comment() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.comment_.Mutable( GetArena());
-}
-inline std::string* Suppression::release_comment() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:kentik.alerting.public.v202505.Suppression.comment)
-  return _impl_.comment_.Release();
-}
-inline void Suppression::set_allocated_comment(std::string* value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.comment_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.comment_.IsDefault()) {
-    _impl_.comment_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.comment)
+inline ::google::protobuf::RepeatedField<int>* Suppression::_internal_mutable_severities() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.severities_;
 }
 
 // .google.protobuf.Timestamp start_time_at = 7 [json_name = "startTimeAt", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
@@ -3510,99 +3692,6 @@ inline void Suppression::set_allocated_modified_at(::google::protobuf::Timestamp
 
   _impl_.modified_at_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
   // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.modified_at)
-}
-
-// string display_name = 11 [json_name = "displayName", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-inline void Suppression::clear_display_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.display_name_.ClearToEmpty();
-}
-inline const std::string& Suppression::display_name() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.display_name)
-  return _internal_display_name();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Suppression::set_display_name(Arg_&& arg,
-                                                     Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.display_name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.display_name)
-}
-inline std::string* Suppression::mutable_display_name() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  std::string* _s = _internal_mutable_display_name();
-  // @@protoc_insertion_point(field_mutable:kentik.alerting.public.v202505.Suppression.display_name)
-  return _s;
-}
-inline const std::string& Suppression::_internal_display_name() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.display_name_.Get();
-}
-inline void Suppression::_internal_set_display_name(const std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.display_name_.Set(value, GetArena());
-}
-inline std::string* Suppression::_internal_mutable_display_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.display_name_.Mutable( GetArena());
-}
-inline std::string* Suppression::release_display_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:kentik.alerting.public.v202505.Suppression.display_name)
-  return _impl_.display_name_.Release();
-}
-inline void Suppression::set_allocated_display_name(std::string* value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.display_name_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.display_name_.IsDefault()) {
-    _impl_.display_name_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:kentik.alerting.public.v202505.Suppression.display_name)
-}
-
-// repeated .kentik.alerting.types.v202303.Severity severities = 12 [json_name = "severities", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-inline int Suppression::_internal_severities_size() const {
-  return _internal_severities().size();
-}
-inline int Suppression::severities_size() const {
-  return _internal_severities_size();
-}
-inline void Suppression::clear_severities() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.severities_.Clear();
-}
-inline ::kentik::alerting::types::v202303::Severity Suppression::severities(int index) const {
-  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.Suppression.severities)
-  return static_cast<::kentik::alerting::types::v202303::Severity>(_internal_severities().Get(index));
-}
-inline void Suppression::set_severities(int index, ::kentik::alerting::types::v202303::Severity value) {
-  _internal_mutable_severities()->Set(index, value);
-  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.Suppression.severities)
-}
-inline void Suppression::add_severities(::kentik::alerting::types::v202303::Severity value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _internal_mutable_severities()->Add(value);
-  // @@protoc_insertion_point(field_add:kentik.alerting.public.v202505.Suppression.severities)
-}
-inline const ::google::protobuf::RepeatedField<int>& Suppression::severities() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:kentik.alerting.public.v202505.Suppression.severities)
-  return _internal_severities();
-}
-inline ::google::protobuf::RepeatedField<int>* Suppression::mutable_severities()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_mutable_list:kentik.alerting.public.v202505.Suppression.severities)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_severities();
-}
-inline const ::google::protobuf::RepeatedField<int>& Suppression::_internal_severities()
-    const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.severities_;
-}
-inline ::google::protobuf::RepeatedField<int>* Suppression::_internal_mutable_severities() {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.severities_;
 }
 
 // -------------------------------------------------------------------
@@ -4305,6 +4394,51 @@ inline ::google::protobuf::RepeatedPtrField<std::string>*
 SuppressionFilters::_internal_mutable_suppression_ids() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.suppression_ids_;
+}
+
+// repeated .kentik.alerting.public.v202505.SourceType source_types = 2 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+inline int SuppressionFilters::_internal_source_types_size() const {
+  return _internal_source_types().size();
+}
+inline int SuppressionFilters::source_types_size() const {
+  return _internal_source_types_size();
+}
+inline void SuppressionFilters::clear_source_types() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.source_types_.Clear();
+}
+inline ::kentik::alerting::public_::v202505::SourceType SuppressionFilters::source_types(int index) const {
+  // @@protoc_insertion_point(field_get:kentik.alerting.public.v202505.SuppressionFilters.source_types)
+  return static_cast<::kentik::alerting::public_::v202505::SourceType>(_internal_source_types().Get(index));
+}
+inline void SuppressionFilters::set_source_types(int index, ::kentik::alerting::public_::v202505::SourceType value) {
+  _internal_mutable_source_types()->Set(index, value);
+  // @@protoc_insertion_point(field_set:kentik.alerting.public.v202505.SuppressionFilters.source_types)
+}
+inline void SuppressionFilters::add_source_types(::kentik::alerting::public_::v202505::SourceType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_source_types()->Add(value);
+  // @@protoc_insertion_point(field_add:kentik.alerting.public.v202505.SuppressionFilters.source_types)
+}
+inline const ::google::protobuf::RepeatedField<int>& SuppressionFilters::source_types() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:kentik.alerting.public.v202505.SuppressionFilters.source_types)
+  return _internal_source_types();
+}
+inline ::google::protobuf::RepeatedField<int>* SuppressionFilters::mutable_source_types()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.alerting.public.v202505.SuppressionFilters.source_types)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_source_types();
+}
+inline const ::google::protobuf::RepeatedField<int>& SuppressionFilters::_internal_source_types()
+    const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.source_types_;
+}
+inline ::google::protobuf::RepeatedField<int>* SuppressionFilters::_internal_mutable_source_types() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.source_types_;
 }
 
 // repeated .kentik.alerting.public.v202505.Source sources = 3 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {

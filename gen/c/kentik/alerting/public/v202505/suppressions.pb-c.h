@@ -49,22 +49,24 @@ struct  Kentik__Alerting__Public__V202505__Suppression
 {
   ProtobufCMessage base;
   char *id;
-  char *user_id;
-  Kentik__Alerting__Public__V202505__Source *source;
-  Kentik__Alerting__Types__V202303__MultiAttributeFilter *key_filter;
-  protobuf_c_boolean strict;
+  char *user_id PROTOBUF_C__DEPRECATED;
+  char *display_name;
   char *comment;
+  Kentik__Alerting__Public__V202505__Source *source;
+  size_t n_source_types;
+  Kentik__Alerting__Public__V202505__SourceType *source_types;
+  Kentik__Alerting__Types__V202303__MultiAttributeFilter *key_filter;
+  protobuf_c_boolean strict PROTOBUF_C__DEPRECATED;
+  size_t n_severities;
+  Kentik__Alerting__Types__V202303__Severity *severities;
   Google__Protobuf__Timestamp *start_time_at;
   Google__Protobuf__Timestamp *end_time_at;
   Google__Protobuf__Timestamp *created_at;
   Google__Protobuf__Timestamp *modified_at;
-  char *display_name;
-  size_t n_severities;
-  Kentik__Alerting__Types__V202303__Severity *severities;
 };
 #define KENTIK__ALERTING__PUBLIC__V202505__SUPPRESSION__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__alerting__public__v202505__suppression__descriptor) \
-    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, NULL, 0, (char *)protobuf_c_empty_string, NULL, NULL, NULL, NULL, (char *)protobuf_c_empty_string, 0,NULL }
+    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0,NULL, NULL, 0, 0,NULL, NULL, NULL, NULL, NULL }
 
 
 struct  Kentik__Alerting__Public__V202505__SuppressionServiceCreateRequest
@@ -124,6 +126,8 @@ struct  Kentik__Alerting__Public__V202505__SuppressionFilters
   ProtobufCMessage base;
   size_t n_suppression_ids;
   char **suppression_ids;
+  size_t n_source_types;
+  Kentik__Alerting__Public__V202505__SourceType *source_types;
   size_t n_sources;
   Kentik__Alerting__Public__V202505__Source **sources;
   size_t n_user_ids;
@@ -135,7 +139,7 @@ struct  Kentik__Alerting__Public__V202505__SuppressionFilters
 };
 #define KENTIK__ALERTING__PUBLIC__V202505__SUPPRESSION_FILTERS__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__alerting__public__v202505__suppression_filters__descriptor) \
-    , 0,NULL, 0,NULL, 0,NULL, NULL, NULL, NULL, NULL }
+    , 0,NULL, 0,NULL, 0,NULL, 0,NULL, NULL, NULL, NULL, NULL }
 
 
 struct  Kentik__Alerting__Public__V202505__SuppressionServiceListResponse

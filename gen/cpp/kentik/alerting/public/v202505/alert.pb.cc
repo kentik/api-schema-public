@@ -886,6 +886,8 @@ inline constexpr AlertFilters::Impl_::Impl_(
         severities_{},
         _severities_cached_byte_size_{0},
         alert_ids_{},
+        source_types_{},
+        _source_types_cached_byte_size_{0},
         sources_{},
         states_{},
         _states_cached_byte_size_{0},
@@ -1255,6 +1257,7 @@ const ::uint32_t
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.severities_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.alert_ids_),
+        PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.source_types_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.sources_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.keys_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.states_),
@@ -1267,6 +1270,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.acked_by_user_ids_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.include_removed_policies_),
         PROTOBUF_FIELD_OFFSET(::kentik::alerting::public_::v202505::AlertFilters, _impl_.context_search_),
+        ~0u,
         ~0u,
         ~0u,
         ~0u,
@@ -1754,45 +1758,45 @@ static const ::_pbi::MigrationSchema
         {9, 20, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceGetResponse)},
         {23, 37, -1, sizeof(::kentik::alerting::public_::v202505::AlertPhase)},
         {42, 53, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListRequest)},
-        {56, 78, -1, sizeof(::kentik::alerting::public_::v202505::AlertFilters)},
-        {92, 102, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListResponse)},
-        {104, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAckRequest)},
-        {114, 123, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAckResponse)},
-        {124, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceUnAckRequest)},
-        {133, 142, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceUnAckResponse)},
-        {143, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceClearRequest)},
-        {152, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceClearResponse)},
-        {161, -1, -1, sizeof(::kentik::alerting::public_::v202505::ServiceNowContext)},
-        {171, -1, -1, sizeof(::kentik::alerting::public_::v202505::JiraCloudContext)},
-        {181, -1, -1, sizeof(::kentik::alerting::public_::v202505::ExternalContext)},
-        {192, 202, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceSetExternalContextRequest)},
-        {204, 213, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceSetExternalContextResponse)},
-        {214, 226, -1, sizeof(::kentik::alerting::public_::v202505::Alert_Acknowledgement)},
-        {230, 252, -1, sizeof(::kentik::alerting::public_::v202505::Alert)},
-        {265, 275, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_AlertKeyDetailsEntry_DoNotUse)},
-        {277, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_MetricValue)},
-        {287, 299, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_AlertKeyDetails)},
-        {303, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_DeviceDetails)},
-        {315, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_InterfaceDetails)},
-        {327, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_SiteDetails)},
-        {341, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext)},
-        {353, 363, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_TargetsEntry_DoNotUse)},
-        {365, 375, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_MetricValuesEntry_DoNotUse)},
-        {377, 387, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_PreviousMetricValuesEntry_DoNotUse)},
-        {389, 399, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_DeviceEntry_DoNotUse)},
-        {401, 411, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_GroupKeyEntry_DoNotUse)},
-        {413, 426, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_ActivationInfo)},
-        {430, -1, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_DatasetInfo)},
-        {442, 452, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmTarget_FieldsEntry_DoNotUse)},
-        {454, 464, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmTarget_TagsEntry_DoNotUse)},
-        {466, -1, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmTarget)},
-        {476, 486, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmMetricMap_MetricsEntry_DoNotUse)},
-        {488, -1, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmMetricMap)},
-        {497, 512, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext)},
-        {519, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAddCommentRequest)},
-        {529, 538, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAddCommentResponse)},
-        {539, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListCommentsRequest)},
-        {548, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListCommentsResponse)},
+        {56, 79, -1, sizeof(::kentik::alerting::public_::v202505::AlertFilters)},
+        {94, 104, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListResponse)},
+        {106, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAckRequest)},
+        {116, 125, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAckResponse)},
+        {126, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceUnAckRequest)},
+        {135, 144, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceUnAckResponse)},
+        {145, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceClearRequest)},
+        {154, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceClearResponse)},
+        {163, -1, -1, sizeof(::kentik::alerting::public_::v202505::ServiceNowContext)},
+        {173, -1, -1, sizeof(::kentik::alerting::public_::v202505::JiraCloudContext)},
+        {183, -1, -1, sizeof(::kentik::alerting::public_::v202505::ExternalContext)},
+        {194, 204, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceSetExternalContextRequest)},
+        {206, 215, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceSetExternalContextResponse)},
+        {216, 228, -1, sizeof(::kentik::alerting::public_::v202505::Alert_Acknowledgement)},
+        {232, 254, -1, sizeof(::kentik::alerting::public_::v202505::Alert)},
+        {267, 277, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_AlertKeyDetailsEntry_DoNotUse)},
+        {279, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_MetricValue)},
+        {289, 301, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_AlertKeyDetails)},
+        {305, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_DeviceDetails)},
+        {317, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_InterfaceDetails)},
+        {329, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext_SiteDetails)},
+        {343, -1, -1, sizeof(::kentik::alerting::public_::v202505::FlowContext)},
+        {355, 365, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_TargetsEntry_DoNotUse)},
+        {367, 377, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_MetricValuesEntry_DoNotUse)},
+        {379, 389, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_PreviousMetricValuesEntry_DoNotUse)},
+        {391, 401, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_DeviceEntry_DoNotUse)},
+        {403, 413, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_GroupKeyEntry_DoNotUse)},
+        {415, 428, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_ActivationInfo)},
+        {432, -1, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_DatasetInfo)},
+        {444, 454, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmTarget_FieldsEntry_DoNotUse)},
+        {456, 466, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmTarget_TagsEntry_DoNotUse)},
+        {468, -1, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmTarget)},
+        {478, 488, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmMetricMap_MetricsEntry_DoNotUse)},
+        {490, -1, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext_AlarmMetricMap)},
+        {499, 514, -1, sizeof(::kentik::alerting::public_::v202505::NmsContext)},
+        {521, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAddCommentRequest)},
+        {531, 540, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceAddCommentResponse)},
+        {541, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListCommentsRequest)},
+        {550, -1, -1, sizeof(::kentik::alerting::public_::v202505::AlertServiceListCommentsResponse)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::alerting::public_::v202505::_AlertServiceGetRequest_default_instance_._instance,
@@ -1897,401 +1901,404 @@ const char descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2faler
     "iltersBz\222At2nThe filter criteria require"
     "d to match alerts for listing. All provi"
     "ded filters are combined with AND operat"
-    "or.:\002{}\340A\001R\007filters\"\271\017\n\014AlertFilters\022z\n\n"
+    "or.:\002{}\340A\001R\007filters\"\275\020\n\014AlertFilters\022z\n\n"
     "severities\030\001 \003(\0162\'.kentik.alerting.types"
     ".v202303.SeverityB1\222A+2%The severities o"
     "f the alerts to list.:\002[]\340A\001R\nseverities"
     "\022G\n\talert_ids\030\002 \003(\tB*\222A$2\036The IDs of the"
-    " alerts to list.:\002[]\340A\001R\010alertIds\022x\n\007sou"
-    "rces\030\004 \003(\0132&.kentik.alerting.public.v202"
-    "505.SourceB6\222A02*The source policies of "
-    "the alerts to list.:\002[]\340A\001R\007sources\022|\n\004k"
-    "eys\030\005 \001(\01323.kentik.alerting.types.v20230"
-    "3.MultiAttributeFilterB3\222A-2\'The keys fi"
-    "lters of the alerts to list.:\002{}\340A\001R\004key"
-    "s\022q\n\006states\030\006 \003(\0162*.kentik.alerting.publ"
-    "ic.v202505.AlertStateB-\222A\'2!The states o"
-    "f the alerts to list.:\002[]\340A\001R\006states\022\216\001\n"
-    "\nstarted_at\030\007 \001(\0132(.kentik.alerting.type"
-    "s.v202303.TimeRangeBE\222A\?29The time range"
-    " of alert start time of the alerts to li"
-    "st.:\002{}\340A\001R\tstartedAt\022\210\001\n\010ended_at\030\010 \001(\013"
-    "2(.kentik.alerting.types.v202303.TimeRan"
-    "geBC\222A=27The time range of alert end tim"
-    "e of the alerts to list.:\002{}\340A\001R\007endedAt"
-    "\022\222\001\n\022highest_severities\030\t \003(\0162\'.kentik.a"
-    "lerting.types.v202303.SeverityB:\222A42.Fil"
-    "ter alerts by the highest reached severi"
-    "ty.:\002[]\340A\001R\021highestSeverities\022\272\001\n\021recent"
-    "_severities\030\n \003(\0162\'.kentik.alerting.type"
-    "s.v202303.SeverityBd\222A^2XFilter alerts b"
-    "y the most recent (for active ones) and "
-    "last (for cleared ones) severity.:\002[]\340A\001"
-    "R\020recentSeverities\022\222\001\n\nack_states\030\013 \003(\0162"
-    "4.kentik.alerting.public.v202505.AlertAc"
-    "knowledgementB=\222A721The acknowledgement "
-    "states of the alerts to list.:\002[]\340A\001R\tac"
-    "kStates\022\215\001\n\tactive_at\030\014 \001(\0132(.kentik.ale"
-    "rting.types.v202303.TimeRangeBF\222A@2:The "
-    "time range of alert active time of the a"
-    "lerts to list.:\002{}\340A\001R\010activeAt\022p\n\021acked"
-    "_by_user_ids\030\r \003(\tBE\222A\?29The IDs of the "
-    "users who acknowledged the alerts to lis"
-    "t.:\002[]\340A\001R\016ackedByUserIds\022\315\001\n\030include_re"
-    "moved_policies\030\016 \001(\010B\222\001\222A\213\0012\201\001Whether to"
-    " include removed policies in the respons"
-    "e. If true, the response will include al"
-    "erts from source that has been removed.:"
-    "\005false\340A\001R\026includeRemovedPolicies\022\235\001\n\016co"
-    "ntext_search\030\017 \003(\tBv\222Ap2jThe context sea"
-    "rch terms (e.g. device name, interface n"
-    "ame, site name, labels etc.) of the aler"
-    "ts to list.:\002[]\340A\001R\rcontextSearchJ\004\010\003\020\004\""
-    "\201\002\n\030AlertServiceListResponse\022\205\001\n\npaginat"
-    "ion\030\001 \001(\0132-.kentik.alerting.types.v20250"
-    "6.PaginationInfoB6\222A02.The pagination in"
-    "formation for the alert list.\340A\003R\npagina"
-    "tion\022]\n\006alerts\030\002 \003(\0132%.kentik.alerting.p"
-    "ublic.v202505.AlertB\036\222A\0302\026The alerts res"
-    "ult set.\340A\003R\006alerts\"\243\001\n\026AlertServiceAckR"
-    "equest\022;\n\002id\030\001 \001(\tB+\222A%2#The ID of the a"
-    "lert to acknowledge.\340A\002R\002id\022L\n\007comment\030\002"
-    " \001(\tB2\222A,2*The comment to add to the ack"
-    "nowledgement.\340A\001R\007comment\"\302\001\n\027AlertServi"
-    "ceAckResponse\022\246\001\n\005alert\030\001 \001(\0132%.kentik.a"
-    "lerting.public.v202505.AlertBi\222Ac2aThe a"
+    " alerts to list.:\002[]\340A\001R\010alertIds\022\207\001\n\014so"
+    "urce_types\030\003 \003(\0162*.kentik.alerting.publi"
+    "c.v202505.SourceTypeB8\222A22,The source ty"
+    "pes of the alerts to filter by.:\002[]\340A\001R\013"
+    "sourceTypes\022x\n\007sources\030\004 \003(\0132&.kentik.al"
+    "erting.public.v202505.SourceB6\222A02*The s"
+    "ource policies of the alerts to list.:\002["
+    "]\340A\001R\007sources\022|\n\004keys\030\005 \001(\01323.kentik.ale"
+    "rting.types.v202303.MultiAttributeFilter"
+    "B3\222A-2\'The keys filters of the alerts to"
+    " list.:\002{}\340A\001R\004keys\022q\n\006states\030\006 \003(\0162*.ke"
+    "ntik.alerting.public.v202505.AlertStateB"
+    "-\222A\'2!The states of the alerts to list.:"
+    "\002[]\340A\001R\006states\022\216\001\n\nstarted_at\030\007 \001(\0132(.ke"
+    "ntik.alerting.types.v202303.TimeRangeBE\222"
+    "A\?29The time range of alert start time o"
+    "f the alerts to list.:\002{}\340A\001R\tstartedAt\022"
+    "\210\001\n\010ended_at\030\010 \001(\0132(.kentik.alerting.typ"
+    "es.v202303.TimeRangeBC\222A=27The time rang"
+    "e of alert end time of the alerts to lis"
+    "t.:\002{}\340A\001R\007endedAt\022\222\001\n\022highest_severitie"
+    "s\030\t \003(\0162\'.kentik.alerting.types.v202303."
+    "SeverityB:\222A42.Filter alerts by the high"
+    "est reached severity.:\002[]\340A\001R\021highestSev"
+    "erities\022\272\001\n\021recent_severities\030\n \003(\0162\'.ke"
+    "ntik.alerting.types.v202303.SeverityBd\222A"
+    "^2XFilter alerts by the most recent (for"
+    " active ones) and last (for cleared ones"
+    ") severity.:\002[]\340A\001R\020recentSeverities\022\222\001\n"
+    "\nack_states\030\013 \003(\01624.kentik.alerting.publ"
+    "ic.v202505.AlertAcknowledgementB=\222A721Th"
+    "e acknowledgement states of the alerts t"
+    "o list.:\002[]\340A\001R\tackStates\022\215\001\n\tactive_at\030"
+    "\014 \001(\0132(.kentik.alerting.types.v202303.Ti"
+    "meRangeBF\222A@2:The time range of alert ac"
+    "tive time of the alerts to list.:\002{}\340A\001R"
+    "\010activeAt\022p\n\021acked_by_user_ids\030\r \003(\tBE\222A"
+    "\?29The IDs of the users who acknowledged"
+    " the alerts to list.:\002[]\340A\001R\016ackedByUser"
+    "Ids\022\315\001\n\030include_removed_policies\030\016 \001(\010B\222"
+    "\001\222A\213\0012\201\001Whether to include removed polic"
+    "ies in the response. If true, the respon"
+    "se will include alerts from source that "
+    "has been removed.:\005false\340A\001R\026includeRemo"
+    "vedPolicies\022\235\001\n\016context_search\030\017 \003(\tBv\222A"
+    "p2jThe context search terms (e.g. device"
+    " name, interface name, site name, labels"
+    " etc.) of the alerts to list.:\002[]\340A\001R\rco"
+    "ntextSearch\"\201\002\n\030AlertServiceListResponse"
+    "\022\205\001\n\npagination\030\001 \001(\0132-.kentik.alerting."
+    "types.v202506.PaginationInfoB6\222A02.The p"
+    "agination information for the alert list"
+    ".\340A\003R\npagination\022]\n\006alerts\030\002 \003(\0132%.kenti"
+    "k.alerting.public.v202505.AlertB\036\222A\0302\026Th"
+    "e alerts result set.\340A\003R\006alerts\"\243\001\n\026Aler"
+    "tServiceAckRequest\022;\n\002id\030\001 \001(\tB+\222A%2#The"
+    " ID of the alert to acknowledge.\340A\002R\002id\022"
+    "L\n\007comment\030\002 \001(\tB2\222A,2*The comment to ad"
+    "d to the acknowledgement.\340A\001R\007comment\"\302\001"
+    "\n\027AlertServiceAckResponse\022\246\001\n\005alert\030\001 \001("
+    "\0132%.kentik.alerting.public.v202505.Alert"
+    "Bi\222Ac2aThe alert object that contains in"
+    "formation about an individual alert whic"
+    "h has been acknowledged.\340A\003R\005alert\"k\n\030Al"
+    "ertServiceUnAckRequest\022O\n\002id\030\001 \001(\tB\?\222A92"
+    "7The ID of the alert to remove the ackno"
+    "wledgement from.\340A\002R\002id\"\306\001\n\031AlertService"
+    "UnAckResponse\022\250\001\n\005alert\030\001 \001(\0132%.kentik.a"
+    "lerting.public.v202505.AlertBk\222Ae2cThe a"
     "lert object that contains information ab"
-    "out an individual alert which has been a"
-    "cknowledged.\340A\003R\005alert\"k\n\030AlertServiceUn"
-    "AckRequest\022O\n\002id\030\001 \001(\tB\?\222A927The ID of t"
-    "he alert to remove the acknowledgement f"
-    "rom.\340A\002R\002id\"\306\001\n\031AlertServiceUnAckRespons"
-    "e\022\250\001\n\005alert\030\001 \001(\0132%.kentik.alerting.publ"
-    "ic.v202505.AlertBk\222Ae2cThe alert object "
-    "that contains information about an indiv"
-    "idual alert which has been unacknowledge"
-    "d.\340A\003R\005alert\"`\n\030AlertServiceClearRequest"
-    "\022D\n\talert_ids\030\001 \003(\tB\'\222A!2\037The IDs of the"
-    " alerts to clear.\340A\002R\010alertIds\"~\n\031AlertS"
-    "erviceClearResponse\022a\n\021cleared_alert_ids"
-    "\030\001 \003(\tB5\222A/2-The IDs of the alerts that "
-    "have been cleared.\340A\003R\017clearedAlertIds\"\346"
-    "\001\n\021ServiceNowContext\022m\n\013incident_id\030\001 \001("
-    "\tBL\222AF2DIncident ID associated with inco"
-    "ming Kentik alert, e.g., INC0012345.\340A\002R"
-    "\nincidentId\022b\n\014incident_url\030\002 \001(\tB\?\222A927"
-    "Incident URL, e.g. https://instance.serv"
-    "ice-now.com/...\340A\002R\013incidentUrl\"\316\001\n\020Jira"
-    "CloudContext\022I\n\tissue_key\030\001 \001(\tB,\222A&2$Ji"
-    "ra Cloud issue key, e.g., KEY-123.\340A\002R\010i"
-    "ssueKey\022o\n\tissue_url\030\002 \001(\tBR\222AL2JJira Cl"
-    "oud issue URL, e.g., https://instance.at"
-    "lassian.net/browse/KEY-123.\340A\002R\010issueUrl"
-    "\"\336\002\n\017ExternalContext\022\237\001\n\nservicenow\030\001 \001("
-    "\01321.kentik.alerting.public.v202505.Servi"
-    "ceNowContextBJ\222AD2BThe external context "
-    "of the alert from servicenow external sy"
-    "stem.\340A\002H\000R\nservicenow\022\235\001\n\njira_cloud\030\002 "
-    "\001(\01320.kentik.alerting.public.v202505.Jir"
-    "aCloudContextBJ\222AD2BThe external context"
-    " of the alert from Jira Cloud external s"
-    "ystem.\340A\002H\000R\tjiraCloudB\t\n\007context\"\223\002\n%Al"
-    "ertServiceSetExternalContextRequest\022Z\n\010a"
-    "lert_id\030\001 \001(\tB\?\222A927The ID of the alert "
-    "to add or replace external context.\340A\002R\007"
-    "alertId\022\215\001\n\007context\030\002 \001(\0132/.kentik.alert"
-    "ing.public.v202505.ExternalContextBB\222A<2"
-    ":The external context of the alert from "
-    "an external system.\340A\002R\007context\"\222\001\n&Aler"
-    "tServiceSetExternalContextResponse\022h\n\nup"
-    "dated_at\030\001 \001(\0132\032.google.protobuf.Timesta"
-    "mpB-\222A\'2%Timestamp of external context u"
-    "pdate.\340A\003R\tupdatedAt\"\260\020\n\005Alert\022:\n\002id\030\001 \001"
-    "(\tB*\222A$2\"The ID (UUID format) of the ale"
-    "rt.\340A\003R\002id\022g\n\006source\030\002 \001(\0132&.kentik.aler"
-    "ting.public.v202505.SourceB\'\222A!2\037The sou"
-    "rce policy of the alert.\340A\003R\006source\022d\n\rs"
-    "tart_time_at\030\004 \001(\0132\032.google.protobuf.Tim"
-    "estampB$\222A\0362\034The start time of the alert"
-    ".\340A\003R\013startTimeAt\022^\n\013end_time_at\030\005 \001(\0132\032"
-    ".google.protobuf.TimestampB\"\222A\0342\032The end"
-    " time of the alert.\340A\003R\tendTimeAt\022i\n\005sta"
-    "te\030\006 \001(\0162*.kentik.alerting.public.v20250"
-    "5.AlertStateB\'\222A!2\037The current state of "
-    "the alert.\340A\003R\005state\022o\n\010severity\030\007 \001(\0162\'"
-    ".kentik.alerting.types.v202303.SeverityB"
-    "*\222A$2\"The current severity of the alert."
-    "\340A\003R\010severity\022\206\001\n\020highest_severity\030\010 \001(\016"
-    "2\'.kentik.alerting.types.v202303.Severit"
-    "yB2\222A,2*The highest reached severity of "
-    "the alert.\340A\003R\017highestSeverity\022\220\001\n\017ackno"
-    "wledgement\030\t \001(\01325.kentik.alerting.publi"
-    "c.v202505.Alert.AcknowledgementB/\222A)2\'Th"
-    "e acknowledgement state of the alert.\340A\003"
-    "R\017acknowledgement\022\250\001\n\023event_start_time_a"
-    "t\030\n \001(\0132\032.google.protobuf.TimestampB]\222AW"
-    "2UThe timestamp of the first trigger eve"
-    "nt that caused an alert to eventually ac"
-    "tivate.\340A\003R\020eventStartTimeAt\022t\n\004flow\030\013 \001"
-    "(\0132+.kentik.alerting.public.v202505.Flow"
-    "ContextB1\222A+2)The context of the alert f"
-    "or flow alerts.\340A\003H\000R\004flow\022p\n\003nms\030\014 \001(\0132"
-    "*.kentik.alerting.public.v202505.NmsCont"
-    "extB0\222A*2(The context of the alert for N"
-    "MS alerts.\340A\003H\000R\003nms\022\\\n\rmitigation_id\030\017 "
-    "\001(\004B7\222A12/ID of the associated mitigatio"
-    "n, if applicable.\340A\003R\014mitigationId\022\240\001\n\021e"
-    "xternal_contexts\030\020 \003(\0132/.kentik.alerting"
-    ".public.v202505.ExternalContextBB\222A<2:Ex"
-    "ternal contexts attached to the alert (e"
-    ".g. ServiceNow).\340A\003R\020externalContexts\032\244\004"
-    "\n\017Acknowledgement\022{\n\005state\030\001 \001(\01624.kenti"
-    "k.alerting.public.v202505.AlertAcknowled"
-    "gementB/\222A)2\'The acknowledgement state o"
-    "f the alert.\340A\003R\005state\022\231\001\n\racked_by_user"
-    "\030\002 \001(\tBu\222Ao2mThe user ID of the user who"
-    " acknowledged the alert. Present only if"
-    " the alert has been acknowledged manuall"
-    "y.\340A\003R\013ackedByUser\022\221\001\n\013auto_ack_id\030\003 \001(\t"
-    "Bq\222Ak2iThe ID of the auto-ack that ackno"
-    "wledged the alert. Present only if the a"
-    "lert has been auto-acknowledged.\340A\003R\taut"
-    "oAckId\022d\n\010acked_at\030\004 \001(\0132\032.google.protob"
-    "uf.TimestampB-\222A\'2%The timestamp of the "
-    "acknowledgement.\340A\003R\007ackedAtB\t\n\007context\""
-    "\345\033\n\013FlowContext\022\254\001\n\rmetric_values\030\001 \003(\0132"
-    "7.kentik.alerting.public.v202505.FlowCon"
-    "text.MetricValueBN\222AH2FThe metric values"
-    " of the alert determined by the policy c"
-    "onfiguration.\340A\003R\014metricValues\022\304\001\n\021activ"
-    "ation_status\030\002 \001(\0162<.kentik.alerting.pub"
-    "lic.v202505.FlowContext.ActivationStatus"
-    "BY\222AS2QThe activation status of the aler"
-    "t referring to potential use of baseline"
-    " values.\340A\003R\020activationStatus\022a\n\016baselin"
-    "e_value\030\003 \001(\001B:\222A422The baseline value u"
-    "sed when activating the alert.\340A\003R\rbasel"
-    "ineValue\022\313\001\n\021alert_key_details\030\004 \003(\0132@.k"
-    "entik.alerting.public.v202505.FlowContex"
-    "t.AlertKeyDetailsEntryB]\222AW2UThe alert k"
-    "ey details of the alert: each key might "
-    "be expanded into multiple details.\340A\003R\017a"
-    "lertKeyDetails\032\177\n\024AlertKeyDetailsEntry\022\020"
-    "\n\003key\030\001 \001(\tR\003key\022Q\n\005value\030\002 \001(\0132;.kentik"
-    ".alerting.public.v202505.FlowContext.Ale"
-    "rtKeyDetailsR\005value:\0028\001\032\310\001\n\013MetricValue\022"
-    "{\n\004name\030\001 \001(\tBg\222Aa2_The name of the metr"
-    "ic value (e.g. \'bytes_in\', \'bytes_out\', "
-    "\'packets_in\', \'packets_out\', etc.).\340A\003R\004"
-    "name\022<\n\005value\030\002 \001(\001B&\222A 2\036The value of t"
-    "he given metric.\340A\003R\005value\032\356\003\n\017AlertKeyD"
-    "etails\022\177\n\006device\030\001 \001(\01329.kentik.alerting"
-    ".public.v202505.FlowContext.DeviceDetail"
-    "sB,\222A&2$The device details of the alert "
-    "key.\340A\003R\006device\022\213\001\n\tinterface\030\002 \001(\0132<.ke"
-    "ntik.alerting.public.v202505.FlowContext"
-    ".InterfaceDetailsB/\222A)2\'The interface de"
-    "tails of the alert key.\340A\003R\tinterface\022w\n"
-    "\004site\030\003 \001(\01327.kentik.alerting.public.v20"
-    "2505.FlowContext.SiteDetailsB*\222A$2\"The s"
-    "ite details of the alert key.\340A\003R\004site\022S"
-    "\n\016extended_value\030\004 \001(\tB,\222A&2$The extende"
-    "d value of the alert key.\340A\003R\rextendedVa"
-    "lue\032\200\002\n\rDeviceDetails\022-\n\002id\030\001 \001(\tB\035\222A\0272\025"
-    "The ID of the device.\340A\003R\002id\0223\n\004name\030\002 \001"
-    "(\tB\037\222A\0312\027The name of the device.\340A\003R\004nam"
-    "e\022C\n\004type\030\003 \001(\tB/\222A)2\'The type of the de"
-    "vice (e.g. \'router\').\340A\003R\004type\022F\n\006labels"
-    "\030\004 \003(\tB.\222A(2&The labels associated with "
-    "the device.\340A\003R\006labels\032\320\002\n\020InterfaceDeta"
-    "ils\022>\n\007snmp_id\030\001 \001(\tB%\222A\0372\035The SNMP ID o"
-    "f the interface.\340A\003R\006snmpId\022U\n\nsnmp_alia"
-    "s\030\002 \001(\tB6\222A02.The SNMP alias of the inte"
-    "rface (e.g. \'eth0\').\340A\003R\tsnmpAlias\022K\n\013de"
-    "scription\030\003 \001(\tB)\222A#2!The description of"
-    " the interface.\340A\003R\013description\022X\n\017snmp_"
-    "speed_mbps\030\004 \001(\003B0\222A*2(The SNMP speed of"
-    " the interface in Mbps.\340A\003R\rsnmpSpeedMbp"
-    "s\032\251\003\n\013SiteDetails\022+\n\002id\030\001 \001(\tB\033\222A\0252\023The "
-    "ID of the site.\340A\003R\002id\0221\n\004name\030\002 \001(\tB\035\222A"
-    "\0272\025The name of the site.\340A\003R\004name\022E\n\010lat"
-    "itude\030\003 \001(\tB)\222A&2$The geographic latitud"
-    "e of the site.R\010latitude\022K\n\tlongitude\030\004 "
-    "\001(\tB-\222A\'2%The geographic longitude of th"
-    "e site.\340A\003R\tlongitude\022S\n\010location\030\005 \001(\tB"
-    "7\222A12/The location of the site (e.g. \'Ne"
-    "w York, NY\').\340A\003R\010location\022Q\n\007country\030\006 "
-    "\001(\tB7\222A12/The country of the site (e.g. "
-    "\'United States\').\340A\003R\007country\"\357\007\n\020Activa"
-    "tionStatus\022!\n\035ACTIVATION_STATUS_UNSPECIF"
-    "IED\020\000\022\'\n#ACTIVATION_STATUS_NOT_USED_BASE"
-    "LINE\020\001\022+\n\'ACTIVATION_STATUS_BASELINE_MIS"
-    "SING_SKIP\020\002\022.\n*ACTIVATION_STATUS_BASELIN"
-    "E_MISSING_TRIGGER\020\003\022)\n%ACTIVATION_STATUS"
-    "_BASELINE_USED_FOUND\020\004\022.\n*ACTIVATION_STA"
-    "TUS_BASELINE_MISSING_DEFAULT\020\005\022-\n)ACTIVA"
-    "TION_STATUS_BASELINE_MISSING_LOWEST\020\006\022.\n"
-    "*ACTIVATION_STATUS_BASELINE_MISSING_HIGH"
-    "EST\020\007\022/\n+ACTIVATION_STATUS_BASELINE_NOT_"
-    "FOUND_EXISTS\020\010\022*\n&ACTIVATION_STATUS_CURR"
-    "ENT_MISSING_SKIP\020\t\022-\n)ACTIVATION_STATUS_"
-    "CURRENT_MISSING_TRIGGER\020\n\022(\n$ACTIVATION_"
-    "STATUS_CURRENT_USED_FOUND\020\013\022-\n)ACTIVATIO"
-    "N_STATUS_CURRENT_MISSING_DEFAULT\020\014\022,\n(AC"
-    "TIVATION_STATUS_CURRENT_MISSING_LOWEST\020\r"
-    "\022-\n)ACTIVATION_STATUS_CURRENT_MISSING_HI"
-    "GHEST\020\016\022.\n*ACTIVATION_STATUS_CURRENT_NOT"
-    "_FOUND_EXISTS\020\017\022@\n<ACTIVATION_STATUS_BAS"
-    "ELINE_MISSING_DEFAULT_INSTEAD_OF_LOWEST\020"
-    "\020\022A\n=ACTIVATION_STATUS_BASELINE_MISSING_"
-    "DEFAULT_INSTEAD_OF_HIGHEST\020\021\022\?\n;ACTIVATI"
-    "ON_STATUS_CURRENT_MISSING_DEFAULT_INSTEA"
-    "D_OF_LOWEST\020\022\022@\n<ACTIVATION_STATUS_CURRE"
-    "NT_MISSING_DEFAULT_INSTEAD_OF_HIGHEST\020\023\""
-    "\253\020\n\nNmsContext\022b\n\017activation_info\030\001 \001(\0132"
-    "9.kentik.alerting.public.v202505.NmsCont"
-    "ext.ActivationInfoR\016activationInfo\022Y\n\014da"
-    "taset_info\030\002 \001(\01326.kentik.alerting.publi"
-    "c.v202505.NmsContext.DatasetInfoR\013datase"
-    "tInfo\022Q\n\007targets\030\003 \003(\01327.kentik.alerting"
-    ".public.v202505.NmsContext.TargetsEntryR"
-    "\007targets\022a\n\rmetric_values\030\004 \003(\0132<.kentik"
-    ".alerting.public.v202505.NmsContext.Metr"
-    "icValuesEntryR\014metricValues\022z\n\026previous_"
-    "metric_values\030\005 \003(\0132D.kentik.alerting.pu"
-    "blic.v202505.NmsContext.PreviousMetricVa"
-    "luesEntryR\024previousMetricValues\022N\n\006devic"
-    "e\030\006 \003(\01326.kentik.alerting.public.v202505"
-    ".NmsContext.DeviceEntryR\006device\022U\n\tgroup"
-    "_key\030\007 \003(\01328.kentik.alerting.public.v202"
-    "505.NmsContext.GroupKeyEntryR\010groupKey\032r"
-    "\n\014TargetsEntry\022\020\n\003key\030\001 \001(\tR\003key\022L\n\005valu"
-    "e\030\002 \001(\01326.kentik.alerting.public.v202505"
-    ".NmsContext.AlarmTargetR\005value:\0028\001\032z\n\021Me"
-    "tricValuesEntry\022\020\n\003key\030\001 \001(\tR\003key\022O\n\005val"
-    "ue\030\002 \001(\01329.kentik.alerting.public.v20250"
-    "5.NmsContext.AlarmMetricMapR\005value:\0028\001\032\202"
-    "\001\n\031PreviousMetricValuesEntry\022\020\n\003key\030\001 \001("
-    "\tR\003key\022O\n\005value\030\002 \001(\01329.kentik.alerting."
-    "public.v202505.NmsContext.AlarmMetricMap"
-    "R\005value:\0028\001\0329\n\013DeviceEntry\022\020\n\003key\030\001 \001(\tR"
-    "\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\032;\n\rGroupK"
-    "eyEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\t"
-    "R\005value:\0028\001\032\232\002\n\016ActivationInfo\022X\n\010activa"
-    "te\030\001 \001(\0132<.kentik.alerting.public.v20250"
-    "5.NmsActivateOrClearConditionsR\010activate"
-    "\022C\n\010severity\030\002 \001(\0162\'.kentik.alerting.typ"
-    "es.v202303.SeverityR\010severity\022#\n\014clear_m"
-    "anual\030\003 \001(\010H\000R\013clearManual\0226\n\026clear_unle"
-    "ss_activated\030\004 \001(\010H\000R\024clearUnlessActivat"
-    "edB\014\n\nclear_type\032\223\001\n\013DatasetInfo\022\037\n\013cust"
-    "om_type\030\001 \001(\010R\ncustomType\022\036\n\ndimensions\030"
-    "\002 \003(\tR\ndimensions\022\037\n\013entity_type\030\003 \001(\tR\n"
-    "entityType\022\"\n\014measurements\030\004 \003(\tR\014measur"
-    "ements\032\263\002\n\013AlarmTarget\022Z\n\006fields\030\001 \003(\0132B"
-    ".kentik.alerting.public.v202505.NmsConte"
-    "xt.AlarmTarget.FieldsEntryR\006fields\022T\n\004ta"
-    "gs\030\002 \003(\0132@.kentik.alerting.public.v20250"
-    "5.NmsContext.AlarmTarget.TagsEntryR\004tags"
-    "\0329\n\013FieldsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005val"
-    "ue\030\002 \001(\001R\005value:\0028\001\0327\n\tTagsEntry\022\020\n\003key\030"
-    "\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\032\256\001\n"
-    "\016AlarmMetricMap\022`\n\007metrics\030\001 \003(\0132F.kenti"
-    "k.alerting.public.v202505.NmsContext.Ala"
-    "rmMetricMap.MetricsEntryR\007metrics\032:\n\014Met"
-    "ricsEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001"
-    "(\001R\005value:\0028\001\"\322\001\n\035AlertServiceAddComment"
-    "Request\022M\n\010alert_id\030\001 \001(\tB2\222A,2*The ID o"
-    "f the alert to add the comment to.\340A\002R\007a"
-    "lertId\022b\n\004text\030\002 \001(\tBN\222AH2CThe text cont"
-    "ent of the comment. Maximum length is 50"
-    "00 characters.x\210\'\340A\002R\004text\"\207\001\n\036AlertServ"
-    "iceAddCommentResponse\022e\n\007comment\030\001 \001(\0132\'"
-    ".kentik.alerting.public.v202505.CommentB"
-    "\"\222A\0342\032The newly created comment.\340A\003R\007com"
-    "ment\"o\n\037AlertServiceListCommentsRequest\022"
-    "L\n\010alert_id\030\001 \001(\tB1\222A+2)The ID of the al"
-    "ert to list comments for.\340A\002R\007alertId\"\213\001"
-    "\n AlertServiceListCommentsResponse\022g\n\010co"
-    "mments\030\001 \003(\0132\'.kentik.alerting.public.v2"
-    "02505.CommentB\"\222A\0342\032The comments on the "
-    "alert.\340A\003R\010comments*X\n\nAlertState\022\033\n\027ALE"
-    "RT_STATE_UNSPECIFIED\020\000\022\025\n\021ALERT_STATE_CL"
-    "EAR\020\001\022\026\n\022ALERT_STATE_ACTIVE\020\002*\246\001\n\024AlertA"
-    "cknowledgement\022%\n!ALERT_ACKNOWLEDGEMENT_"
-    "UNSPECIFIED\020\000\022\"\n\036ALERT_ACKNOWLEDGEMENT_R"
-    "EQUIRED\020\001\022\036\n\032ALERT_ACKNOWLEDGEMENT_DONE\020"
-    "\002\022#\n\037ALERT_ACKNOWLEDGEMENT_NOT_ACKED\020\0032\277"
-    "\021\n\014AlertService\022\215\002\n\003Get\0226.kentik.alertin"
-    "g.public.v202505.AlertServiceGetRequest\032"
-    "7.kentik.alerting.public.v202505.AlertSe"
-    "rviceGetResponse\"\224\001\222A^\022\tGet Alert\032LRetur"
-    "ns an alert object that contains informa"
-    "tion about an individual alert.*\003Get\362\327\002\023"
-    "admin.alerting:read\202\323\344\223\002\026\022\024/v202505/aler"
-    "ts/{id}\022\230\002\n\004List\0227.kentik.alerting.publi"
-    "c.v202505.AlertServiceListRequest\0328.kent"
-    "ik.alerting.public.v202505.AlertServiceL"
-    "istResponse\"\234\001\222Ah\022\013List Alerts\032SReturns "
-    "an array of alert objects that contain i"
-    "nformation about individual alerts.*\004Lis"
-    "t\362\327\002\023admin.alerting:read\202\323\344\223\002\024\"\017/v202505"
-    "/alerts:\001*\022\336\001\n\003Ack\0226.kentik.alerting.pub"
-    "lic.v202505.AlertServiceAckRequest\0327.ken"
-    "tik.alerting.public.v202505.AlertService"
-    "AckResponse\"f\222A(\022\tAck Alert\032\026Acknowledge"
-    "s an alert.*\003Ack\362\327\002\024admin.alerting:write"
-    "\202\323\344\223\002\035\"\030/v202505/alerts/{id}/ack:\001*\022\213\002\n\005"
-    "UnAck\0228.kentik.alerting.public.v202505.A"
-    "lertServiceUnAckRequest\0329.kentik.alertin"
-    "g.public.v202505.AlertServiceUnAckRespon"
-    "se\"\214\001\222AL\022\013UnAck Alert\0326Unacknowledges an"
-    " alert (removes the acknowledgement).*\005U"
-    "nAck\362\327\002\024admin.alerting:write\202\323\344\223\002\037\"\032/v20"
-    "2505/alerts/{id}/unack:\001*\022\336\001\n\005Clear\0228.ke"
+    "out an individual alert which has been u"
+    "nacknowledged.\340A\003R\005alert\"`\n\030AlertService"
+    "ClearRequest\022D\n\talert_ids\030\001 \003(\tB\'\222A!2\037Th"
+    "e IDs of the alerts to clear.\340A\002R\010alertI"
+    "ds\"~\n\031AlertServiceClearResponse\022a\n\021clear"
+    "ed_alert_ids\030\001 \003(\tB5\222A/2-The IDs of the "
+    "alerts that have been cleared.\340A\003R\017clear"
+    "edAlertIds\"\346\001\n\021ServiceNowContext\022m\n\013inci"
+    "dent_id\030\001 \001(\tBL\222AF2DIncident ID associat"
+    "ed with incoming Kentik alert, e.g., INC"
+    "0012345.\340A\002R\nincidentId\022b\n\014incident_url\030"
+    "\002 \001(\tB\?\222A927Incident URL, e.g. https://i"
+    "nstance.service-now.com/...\340A\002R\013incident"
+    "Url\"\316\001\n\020JiraCloudContext\022I\n\tissue_key\030\001 "
+    "\001(\tB,\222A&2$Jira Cloud issue key, e.g., KE"
+    "Y-123.\340A\002R\010issueKey\022o\n\tissue_url\030\002 \001(\tBR"
+    "\222AL2JJira Cloud issue URL, e.g., https:/"
+    "/instance.atlassian.net/browse/KEY-123.\340"
+    "A\002R\010issueUrl\"\336\002\n\017ExternalContext\022\237\001\n\nser"
+    "vicenow\030\001 \001(\01321.kentik.alerting.public.v"
+    "202505.ServiceNowContextBJ\222AD2BThe exter"
+    "nal context of the alert from servicenow"
+    " external system.\340A\002H\000R\nservicenow\022\235\001\n\nj"
+    "ira_cloud\030\002 \001(\01320.kentik.alerting.public"
+    ".v202505.JiraCloudContextBJ\222AD2BThe exte"
+    "rnal context of the alert from Jira Clou"
+    "d external system.\340A\002H\000R\tjiraCloudB\t\n\007co"
+    "ntext\"\223\002\n%AlertServiceSetExternalContext"
+    "Request\022Z\n\010alert_id\030\001 \001(\tB\?\222A927The ID o"
+    "f the alert to add or replace external c"
+    "ontext.\340A\002R\007alertId\022\215\001\n\007context\030\002 \001(\0132/."
+    "kentik.alerting.public.v202505.ExternalC"
+    "ontextBB\222A<2:The external context of the"
+    " alert from an external system.\340A\002R\007cont"
+    "ext\"\222\001\n&AlertServiceSetExternalContextRe"
+    "sponse\022h\n\nupdated_at\030\001 \001(\0132\032.google.prot"
+    "obuf.TimestampB-\222A\'2%Timestamp of extern"
+    "al context update.\340A\003R\tupdatedAt\"\260\020\n\005Ale"
+    "rt\022:\n\002id\030\001 \001(\tB*\222A$2\"The ID (UUID format"
+    ") of the alert.\340A\003R\002id\022g\n\006source\030\002 \001(\0132&"
+    ".kentik.alerting.public.v202505.SourceB\'"
+    "\222A!2\037The source policy of the alert.\340A\003R"
+    "\006source\022d\n\rstart_time_at\030\004 \001(\0132\032.google."
+    "protobuf.TimestampB$\222A\0362\034The start time "
+    "of the alert.\340A\003R\013startTimeAt\022^\n\013end_tim"
+    "e_at\030\005 \001(\0132\032.google.protobuf.TimestampB\""
+    "\222A\0342\032The end time of the alert.\340A\003R\tendT"
+    "imeAt\022i\n\005state\030\006 \001(\0162*.kentik.alerting.p"
+    "ublic.v202505.AlertStateB\'\222A!2\037The curre"
+    "nt state of the alert.\340A\003R\005state\022o\n\010seve"
+    "rity\030\007 \001(\0162\'.kentik.alerting.types.v2023"
+    "03.SeverityB*\222A$2\"The current severity o"
+    "f the alert.\340A\003R\010severity\022\206\001\n\020highest_se"
+    "verity\030\010 \001(\0162\'.kentik.alerting.types.v20"
+    "2303.SeverityB2\222A,2*The highest reached "
+    "severity of the alert.\340A\003R\017highestSeveri"
+    "ty\022\220\001\n\017acknowledgement\030\t \001(\01325.kentik.al"
+    "erting.public.v202505.Alert.Acknowledgem"
+    "entB/\222A)2\'The acknowledgement state of t"
+    "he alert.\340A\003R\017acknowledgement\022\250\001\n\023event_"
+    "start_time_at\030\n \001(\0132\032.google.protobuf.Ti"
+    "mestampB]\222AW2UThe timestamp of the first"
+    " trigger event that caused an alert to e"
+    "ventually activate.\340A\003R\020eventStartTimeAt"
+    "\022t\n\004flow\030\013 \001(\0132+.kentik.alerting.public."
+    "v202505.FlowContextB1\222A+2)The context of"
+    " the alert for flow alerts.\340A\003H\000R\004flow\022p"
+    "\n\003nms\030\014 \001(\0132*.kentik.alerting.public.v20"
+    "2505.NmsContextB0\222A*2(The context of the"
+    " alert for NMS alerts.\340A\003H\000R\003nms\022\\\n\rmiti"
+    "gation_id\030\017 \001(\004B7\222A12/ID of the associat"
+    "ed mitigation, if applicable.\340A\003R\014mitiga"
+    "tionId\022\240\001\n\021external_contexts\030\020 \003(\0132/.ken"
+    "tik.alerting.public.v202505.ExternalCont"
+    "extBB\222A<2:External contexts attached to "
+    "the alert (e.g. ServiceNow).\340A\003R\020externa"
+    "lContexts\032\244\004\n\017Acknowledgement\022{\n\005state\030\001"
+    " \001(\01624.kentik.alerting.public.v202505.Al"
+    "ertAcknowledgementB/\222A)2\'The acknowledge"
+    "ment state of the alert.\340A\003R\005state\022\231\001\n\ra"
+    "cked_by_user\030\002 \001(\tBu\222Ao2mThe user ID of "
+    "the user who acknowledged the alert. Pre"
+    "sent only if the alert has been acknowle"
+    "dged manually.\340A\003R\013ackedByUser\022\221\001\n\013auto_"
+    "ack_id\030\003 \001(\tBq\222Ak2iThe ID of the auto-ac"
+    "k that acknowledged the alert. Present o"
+    "nly if the alert has been auto-acknowled"
+    "ged.\340A\003R\tautoAckId\022d\n\010acked_at\030\004 \001(\0132\032.g"
+    "oogle.protobuf.TimestampB-\222A\'2%The times"
+    "tamp of the acknowledgement.\340A\003R\007ackedAt"
+    "B\t\n\007context\"\345\033\n\013FlowContext\022\254\001\n\rmetric_v"
+    "alues\030\001 \003(\01327.kentik.alerting.public.v20"
+    "2505.FlowContext.MetricValueBN\222AH2FThe m"
+    "etric values of the alert determined by "
+    "the policy configuration.\340A\003R\014metricValu"
+    "es\022\304\001\n\021activation_status\030\002 \001(\0162<.kentik."
+    "alerting.public.v202505.FlowContext.Acti"
+    "vationStatusBY\222AS2QThe activation status"
+    " of the alert referring to potential use"
+    " of baseline values.\340A\003R\020activationStatu"
+    "s\022a\n\016baseline_value\030\003 \001(\001B:\222A422The base"
+    "line value used when activating the aler"
+    "t.\340A\003R\rbaselineValue\022\313\001\n\021alert_key_detai"
+    "ls\030\004 \003(\0132@.kentik.alerting.public.v20250"
+    "5.FlowContext.AlertKeyDetailsEntryB]\222AW2"
+    "UThe alert key details of the alert: eac"
+    "h key might be expanded into multiple de"
+    "tails.\340A\003R\017alertKeyDetails\032\177\n\024AlertKeyDe"
+    "tailsEntry\022\020\n\003key\030\001 \001(\tR\003key\022Q\n\005value\030\002 "
+    "\001(\0132;.kentik.alerting.public.v202505.Flo"
+    "wContext.AlertKeyDetailsR\005value:\0028\001\032\310\001\n\013"
+    "MetricValue\022{\n\004name\030\001 \001(\tBg\222Aa2_The name"
+    " of the metric value (e.g. \'bytes_in\', \'"
+    "bytes_out\', \'packets_in\', \'packets_out\',"
+    " etc.).\340A\003R\004name\022<\n\005value\030\002 \001(\001B&\222A 2\036Th"
+    "e value of the given metric.\340A\003R\005value\032\356"
+    "\003\n\017AlertKeyDetails\022\177\n\006device\030\001 \001(\01329.ken"
+    "tik.alerting.public.v202505.FlowContext."
+    "DeviceDetailsB,\222A&2$The device details o"
+    "f the alert key.\340A\003R\006device\022\213\001\n\tinterfac"
+    "e\030\002 \001(\0132<.kentik.alerting.public.v202505"
+    ".FlowContext.InterfaceDetailsB/\222A)2\'The "
+    "interface details of the alert key.\340A\003R\t"
+    "interface\022w\n\004site\030\003 \001(\01327.kentik.alertin"
+    "g.public.v202505.FlowContext.SiteDetails"
+    "B*\222A$2\"The site details of the alert key"
+    ".\340A\003R\004site\022S\n\016extended_value\030\004 \001(\tB,\222A&2"
+    "$The extended value of the alert key.\340A\003"
+    "R\rextendedValue\032\200\002\n\rDeviceDetails\022-\n\002id\030"
+    "\001 \001(\tB\035\222A\0272\025The ID of the device.\340A\003R\002id"
+    "\0223\n\004name\030\002 \001(\tB\037\222A\0312\027The name of the dev"
+    "ice.\340A\003R\004name\022C\n\004type\030\003 \001(\tB/\222A)2\'The ty"
+    "pe of the device (e.g. \'router\').\340A\003R\004ty"
+    "pe\022F\n\006labels\030\004 \003(\tB.\222A(2&The labels asso"
+    "ciated with the device.\340A\003R\006labels\032\320\002\n\020I"
+    "nterfaceDetails\022>\n\007snmp_id\030\001 \001(\tB%\222A\0372\035T"
+    "he SNMP ID of the interface.\340A\003R\006snmpId\022"
+    "U\n\nsnmp_alias\030\002 \001(\tB6\222A02.The SNMP alias"
+    " of the interface (e.g. \'eth0\').\340A\003R\tsnm"
+    "pAlias\022K\n\013description\030\003 \001(\tB)\222A#2!The de"
+    "scription of the interface.\340A\003R\013descript"
+    "ion\022X\n\017snmp_speed_mbps\030\004 \001(\003B0\222A*2(The S"
+    "NMP speed of the interface in Mbps.\340A\003R\r"
+    "snmpSpeedMbps\032\251\003\n\013SiteDetails\022+\n\002id\030\001 \001("
+    "\tB\033\222A\0252\023The ID of the site.\340A\003R\002id\0221\n\004na"
+    "me\030\002 \001(\tB\035\222A\0272\025The name of the site.\340A\003R"
+    "\004name\022E\n\010latitude\030\003 \001(\tB)\222A&2$The geogra"
+    "phic latitude of the site.R\010latitude\022K\n\t"
+    "longitude\030\004 \001(\tB-\222A\'2%The geographic lon"
+    "gitude of the site.\340A\003R\tlongitude\022S\n\010loc"
+    "ation\030\005 \001(\tB7\222A12/The location of the si"
+    "te (e.g. \'New York, NY\').\340A\003R\010location\022Q"
+    "\n\007country\030\006 \001(\tB7\222A12/The country of the"
+    " site (e.g. \'United States\').\340A\003R\007countr"
+    "y\"\357\007\n\020ActivationStatus\022!\n\035ACTIVATION_STA"
+    "TUS_UNSPECIFIED\020\000\022\'\n#ACTIVATION_STATUS_N"
+    "OT_USED_BASELINE\020\001\022+\n\'ACTIVATION_STATUS_"
+    "BASELINE_MISSING_SKIP\020\002\022.\n*ACTIVATION_ST"
+    "ATUS_BASELINE_MISSING_TRIGGER\020\003\022)\n%ACTIV"
+    "ATION_STATUS_BASELINE_USED_FOUND\020\004\022.\n*AC"
+    "TIVATION_STATUS_BASELINE_MISSING_DEFAULT"
+    "\020\005\022-\n)ACTIVATION_STATUS_BASELINE_MISSING"
+    "_LOWEST\020\006\022.\n*ACTIVATION_STATUS_BASELINE_"
+    "MISSING_HIGHEST\020\007\022/\n+ACTIVATION_STATUS_B"
+    "ASELINE_NOT_FOUND_EXISTS\020\010\022*\n&ACTIVATION"
+    "_STATUS_CURRENT_MISSING_SKIP\020\t\022-\n)ACTIVA"
+    "TION_STATUS_CURRENT_MISSING_TRIGGER\020\n\022(\n"
+    "$ACTIVATION_STATUS_CURRENT_USED_FOUND\020\013\022"
+    "-\n)ACTIVATION_STATUS_CURRENT_MISSING_DEF"
+    "AULT\020\014\022,\n(ACTIVATION_STATUS_CURRENT_MISS"
+    "ING_LOWEST\020\r\022-\n)ACTIVATION_STATUS_CURREN"
+    "T_MISSING_HIGHEST\020\016\022.\n*ACTIVATION_STATUS"
+    "_CURRENT_NOT_FOUND_EXISTS\020\017\022@\n<ACTIVATIO"
+    "N_STATUS_BASELINE_MISSING_DEFAULT_INSTEA"
+    "D_OF_LOWEST\020\020\022A\n=ACTIVATION_STATUS_BASEL"
+    "INE_MISSING_DEFAULT_INSTEAD_OF_HIGHEST\020\021"
+    "\022\?\n;ACTIVATION_STATUS_CURRENT_MISSING_DE"
+    "FAULT_INSTEAD_OF_LOWEST\020\022\022@\n<ACTIVATION_"
+    "STATUS_CURRENT_MISSING_DEFAULT_INSTEAD_O"
+    "F_HIGHEST\020\023\"\253\020\n\nNmsContext\022b\n\017activation"
+    "_info\030\001 \001(\01329.kentik.alerting.public.v20"
+    "2505.NmsContext.ActivationInfoR\016activati"
+    "onInfo\022Y\n\014dataset_info\030\002 \001(\01326.kentik.al"
+    "erting.public.v202505.NmsContext.Dataset"
+    "InfoR\013datasetInfo\022Q\n\007targets\030\003 \003(\01327.ken"
+    "tik.alerting.public.v202505.NmsContext.T"
+    "argetsEntryR\007targets\022a\n\rmetric_values\030\004 "
+    "\003(\0132<.kentik.alerting.public.v202505.Nms"
+    "Context.MetricValuesEntryR\014metricValues\022"
+    "z\n\026previous_metric_values\030\005 \003(\0132D.kentik"
+    ".alerting.public.v202505.NmsContext.Prev"
+    "iousMetricValuesEntryR\024previousMetricVal"
+    "ues\022N\n\006device\030\006 \003(\01326.kentik.alerting.pu"
+    "blic.v202505.NmsContext.DeviceEntryR\006dev"
+    "ice\022U\n\tgroup_key\030\007 \003(\01328.kentik.alerting"
+    ".public.v202505.NmsContext.GroupKeyEntry"
+    "R\010groupKey\032r\n\014TargetsEntry\022\020\n\003key\030\001 \001(\tR"
+    "\003key\022L\n\005value\030\002 \001(\01326.kentik.alerting.pu"
+    "blic.v202505.NmsContext.AlarmTargetR\005val"
+    "ue:\0028\001\032z\n\021MetricValuesEntry\022\020\n\003key\030\001 \001(\t"
+    "R\003key\022O\n\005value\030\002 \001(\01329.kentik.alerting.p"
+    "ublic.v202505.NmsContext.AlarmMetricMapR"
+    "\005value:\0028\001\032\202\001\n\031PreviousMetricValuesEntry"
+    "\022\020\n\003key\030\001 \001(\tR\003key\022O\n\005value\030\002 \001(\01329.kent"
+    "ik.alerting.public.v202505.NmsContext.Al"
+    "armMetricMapR\005value:\0028\001\0329\n\013DeviceEntry\022\020"
+    "\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\002"
+    "8\001\032;\n\rGroupKeyEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n"
+    "\005value\030\002 \001(\tR\005value:\0028\001\032\232\002\n\016ActivationIn"
+    "fo\022X\n\010activate\030\001 \001(\0132<.kentik.alerting.p"
+    "ublic.v202505.NmsActivateOrClearConditio"
+    "nsR\010activate\022C\n\010severity\030\002 \001(\0162\'.kentik."
+    "alerting.types.v202303.SeverityR\010severit"
+    "y\022#\n\014clear_manual\030\003 \001(\010H\000R\013clearManual\0226"
+    "\n\026clear_unless_activated\030\004 \001(\010H\000R\024clearU"
+    "nlessActivatedB\014\n\nclear_type\032\223\001\n\013Dataset"
+    "Info\022\037\n\013custom_type\030\001 \001(\010R\ncustomType\022\036\n"
+    "\ndimensions\030\002 \003(\tR\ndimensions\022\037\n\013entity_"
+    "type\030\003 \001(\tR\nentityType\022\"\n\014measurements\030\004"
+    " \003(\tR\014measurements\032\263\002\n\013AlarmTarget\022Z\n\006fi"
+    "elds\030\001 \003(\0132B.kentik.alerting.public.v202"
+    "505.NmsContext.AlarmTarget.FieldsEntryR\006"
+    "fields\022T\n\004tags\030\002 \003(\0132@.kentik.alerting.p"
+    "ublic.v202505.NmsContext.AlarmTarget.Tag"
+    "sEntryR\004tags\0329\n\013FieldsEntry\022\020\n\003key\030\001 \001(\t"
+    "R\003key\022\024\n\005value\030\002 \001(\001R\005value:\0028\001\0327\n\tTagsE"
+    "ntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005v"
+    "alue:\0028\001\032\256\001\n\016AlarmMetricMap\022`\n\007metrics\030\001"
+    " \003(\0132F.kentik.alerting.public.v202505.Nm"
+    "sContext.AlarmMetricMap.MetricsEntryR\007me"
+    "trics\032:\n\014MetricsEntry\022\020\n\003key\030\001 \001(\tR\003key\022"
+    "\024\n\005value\030\002 \001(\001R\005value:\0028\001\"\322\001\n\035AlertServi"
+    "ceAddCommentRequest\022M\n\010alert_id\030\001 \001(\tB2\222"
+    "A,2*The ID of the alert to add the comme"
+    "nt to.\340A\002R\007alertId\022b\n\004text\030\002 \001(\tBN\222AH2CT"
+    "he text content of the comment. Maximum "
+    "length is 5000 characters.x\210\'\340A\002R\004text\"\207"
+    "\001\n\036AlertServiceAddCommentResponse\022e\n\007com"
+    "ment\030\001 \001(\0132\'.kentik.alerting.public.v202"
+    "505.CommentB\"\222A\0342\032The newly created comm"
+    "ent.\340A\003R\007comment\"o\n\037AlertServiceListComm"
+    "entsRequest\022L\n\010alert_id\030\001 \001(\tB1\222A+2)The "
+    "ID of the alert to list comments for.\340A\002"
+    "R\007alertId\"\213\001\n AlertServiceListCommentsRe"
+    "sponse\022g\n\010comments\030\001 \003(\0132\'.kentik.alerti"
+    "ng.public.v202505.CommentB\"\222A\0342\032The comm"
+    "ents on the alert.\340A\003R\010comments*X\n\nAlert"
+    "State\022\033\n\027ALERT_STATE_UNSPECIFIED\020\000\022\025\n\021AL"
+    "ERT_STATE_CLEAR\020\001\022\026\n\022ALERT_STATE_ACTIVE\020"
+    "\002*\246\001\n\024AlertAcknowledgement\022%\n!ALERT_ACKN"
+    "OWLEDGEMENT_UNSPECIFIED\020\000\022\"\n\036ALERT_ACKNO"
+    "WLEDGEMENT_REQUIRED\020\001\022\036\n\032ALERT_ACKNOWLED"
+    "GEMENT_DONE\020\002\022#\n\037ALERT_ACKNOWLEDGEMENT_N"
+    "OT_ACKED\020\0032\277\021\n\014AlertService\022\215\002\n\003Get\0226.ke"
     "ntik.alerting.public.v202505.AlertServic"
-    "eClearRequest\0329.kentik.alerting.public.v"
-    "202505.AlertServiceClearResponse\"`\222A%\022\014C"
-    "lear Alerts\032\016Clears alerts.*\005Clear\362\327\002\024ad"
-    "min.alerting:write\202\323\344\223\002\032\"\025/v202505/alert"
-    "s/clear:\001*\022\223\002\n\nAddComment\022=.kentik.alert"
-    "ing.public.v202505.AlertServiceAddCommen"
-    "tRequest\032>.kentik.alerting.public.v20250"
-    "5.AlertServiceAddCommentResponse\"\205\001\222A<\022\021"
-    "Add Alert Comment\032\033Adds a comment to an "
-    "alert.*\nAddComment\362\327\002\024admin.alerting:wri"
-    "te\202\323\344\223\002(\"#/v202505/alerts/{alert_id}/com"
-    "ments:\001*\022\240\002\n\014ListComments\022\?.kentik.alert"
-    "ing.public.v202505.AlertServiceListComme"
-    "ntsRequest\032@.kentik.alerting.public.v202"
-    "505.AlertServiceListCommentsResponse\"\214\001\222"
-    "AG\022\023List Alert Comments\032\"Returns all com"
-    "ments for an alert.*\014ListComments\362\327\002\023adm"
-    "in.alerting:read\202\323\344\223\002%\022#/v202505/alerts/"
-    "{alert_id}/comments\022\314\002\n\022SetExternalConte"
-    "xt\022E.kentik.alerting.public.v202505.Aler"
-    "tServiceSetExternalContextRequest\032F.kent"
-    "ik.alerting.public.v202505.AlertServiceS"
-    "etExternalContextResponse\"\246\001\222AU\022\036Set Ext"
-    "ernal Context for Alert\032\037Add or replace "
-    "external context*\022SetExternalContext\362\327\002\024"
-    "admin.alerting:write\202\323\344\223\0020\032+/v202505/ale"
-    "rts/{alert_id}/external-context:\001*\032,\312A\023g"
-    "rpc.api.kentik.com\352\327\002\016admin.alerting\220\330\002\003"
-    "B\213\004ZIgithub.com/kentik/api-schema-public"
-    "/gen/go/kentik/alerting/public/v202505\222A"
-    "\274\003\022\360\001\n\022Alerting Alert API\022\211\001# Overview\nT"
-    "he Alerts API provides programmatic acce"
-    "ss to Kentik\'s Alerts, which allows the "
-    "retrieval and basic manual control of al"
-    "erts.\"E\n\026Kentik API Engineering\022+https:/"
-    "/github.com/kentik/api-schema-public2\007v2"
-    "02505*\001\0022\020application/json:\020application/"
-    "jsonZD\n\036\n\005email\022\025\010\002\032\017X-CH-Auth-Email \002\n\""
-    "\n\005token\022\031\010\002\032\023X-CH-Auth-API-Token \002b\026\n\t\n\005"
-    "email\022\000\n\t\n\005token\022\000rB\n\033Kentik Alerts docu"
-    "mentation\022#https://kb.kentik.com/docs/al"
-    "ertingb\006proto3"
+    "eGetRequest\0327.kentik.alerting.public.v20"
+    "2505.AlertServiceGetResponse\"\224\001\222A^\022\tGet "
+    "Alert\032LReturns an alert object that cont"
+    "ains information about an individual ale"
+    "rt.*\003Get\362\327\002\023admin.alerting:read\202\323\344\223\002\026\022\024/"
+    "v202505/alerts/{id}\022\230\002\n\004List\0227.kentik.al"
+    "erting.public.v202505.AlertServiceListRe"
+    "quest\0328.kentik.alerting.public.v202505.A"
+    "lertServiceListResponse\"\234\001\222Ah\022\013List Aler"
+    "ts\032SReturns an array of alert objects th"
+    "at contain information about individual "
+    "alerts.*\004List\362\327\002\023admin.alerting:read\202\323\344\223"
+    "\002\024\"\017/v202505/alerts:\001*\022\336\001\n\003Ack\0226.kentik."
+    "alerting.public.v202505.AlertServiceAckR"
+    "equest\0327.kentik.alerting.public.v202505."
+    "AlertServiceAckResponse\"f\222A(\022\tAck Alert\032"
+    "\026Acknowledges an alert.*\003Ack\362\327\002\024admin.al"
+    "erting:write\202\323\344\223\002\035\"\030/v202505/alerts/{id}"
+    "/ack:\001*\022\213\002\n\005UnAck\0228.kentik.alerting.publ"
+    "ic.v202505.AlertServiceUnAckRequest\0329.ke"
+    "ntik.alerting.public.v202505.AlertServic"
+    "eUnAckResponse\"\214\001\222AL\022\013UnAck Alert\0326Unack"
+    "nowledges an alert (removes the acknowle"
+    "dgement).*\005UnAck\362\327\002\024admin.alerting:write"
+    "\202\323\344\223\002\037\"\032/v202505/alerts/{id}/unack:\001*\022\336\001"
+    "\n\005Clear\0228.kentik.alerting.public.v202505"
+    ".AlertServiceClearRequest\0329.kentik.alert"
+    "ing.public.v202505.AlertServiceClearResp"
+    "onse\"`\222A%\022\014Clear Alerts\032\016Clears alerts.*"
+    "\005Clear\362\327\002\024admin.alerting:write\202\323\344\223\002\032\"\025/v"
+    "202505/alerts/clear:\001*\022\223\002\n\nAddComment\022=."
+    "kentik.alerting.public.v202505.AlertServ"
+    "iceAddCommentRequest\032>.kentik.alerting.p"
+    "ublic.v202505.AlertServiceAddCommentResp"
+    "onse\"\205\001\222A<\022\021Add Alert Comment\032\033Adds a co"
+    "mment to an alert.*\nAddComment\362\327\002\024admin."
+    "alerting:write\202\323\344\223\002(\"#/v202505/alerts/{a"
+    "lert_id}/comments:\001*\022\240\002\n\014ListComments\022\?."
+    "kentik.alerting.public.v202505.AlertServ"
+    "iceListCommentsRequest\032@.kentik.alerting"
+    ".public.v202505.AlertServiceListComments"
+    "Response\"\214\001\222AG\022\023List Alert Comments\032\"Ret"
+    "urns all comments for an alert.*\014ListCom"
+    "ments\362\327\002\023admin.alerting:read\202\323\344\223\002%\022#/v20"
+    "2505/alerts/{alert_id}/comments\022\314\002\n\022SetE"
+    "xternalContext\022E.kentik.alerting.public."
+    "v202505.AlertServiceSetExternalContextRe"
+    "quest\032F.kentik.alerting.public.v202505.A"
+    "lertServiceSetExternalContextResponse\"\246\001"
+    "\222AU\022\036Set External Context for Alert\032\037Add"
+    " or replace external context*\022SetExterna"
+    "lContext\362\327\002\024admin.alerting:write\202\323\344\223\0020\032+"
+    "/v202505/alerts/{alert_id}/external-cont"
+    "ext:\001*\032,\312A\023grpc.api.kentik.com\352\327\002\016admin."
+    "alerting\220\330\002\003B\213\004ZIgithub.com/kentik/api-s"
+    "chema-public/gen/go/kentik/alerting/publ"
+    "ic/v202505\222A\274\003\022\360\001\n\022Alerting Alert API\022\211\001"
+    "# Overview\nThe Alerts API provides progr"
+    "ammatic access to Kentik\'s Alerts, which"
+    " allows the retrieval and basic manual c"
+    "ontrol of alerts.\"E\n\026Kentik API Engineer"
+    "ing\022+https://github.com/kentik/api-schem"
+    "a-public2\007v202505*\001\0022\020application/json:\020"
+    "application/jsonZD\n\036\n\005email\022\025\010\002\032\017X-CH-Au"
+    "th-Email \002\n\"\n\005token\022\031\010\002\032\023X-CH-Auth-API-T"
+    "oken \002b\026\n\t\n\005email\022\000\n\t\n\005token\022\000rB\n\033Kentik"
+    " Alerts documentation\022#https://kb.kentik"
+    ".com/docs/alertingb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2falerting_2fpublic_2fv202505_2falert_2eproto_deps[13] =
     {
@@ -2313,7 +2320,7 @@ static ::absl::once_flag descriptor_table_kentik_2falerting_2fpublic_2fv202505_2
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2falerting_2fpublic_2fv202505_2falert_2eproto = {
     false,
     false,
-    18014,
+    18146,
     descriptor_table_protodef_kentik_2falerting_2fpublic_2fv202505_2falert_2eproto,
     "kentik/alerting/public/v202505/alert.proto",
     &descriptor_table_kentik_2falerting_2fpublic_2fv202505_2falert_2eproto_once,
@@ -3839,6 +3846,8 @@ inline PROTOBUF_NDEBUG_INLINE AlertFilters::Impl_::Impl_(
         severities_{visibility, arena, from.severities_},
         _severities_cached_byte_size_{0},
         alert_ids_{visibility, arena, from.alert_ids_},
+        source_types_{visibility, arena, from.source_types_},
+        _source_types_cached_byte_size_{0},
         sources_{visibility, arena, from.sources_},
         states_{visibility, arena, from.states_},
         _states_cached_byte_size_{0},
@@ -3888,6 +3897,8 @@ inline PROTOBUF_NDEBUG_INLINE AlertFilters::Impl_::Impl_(
         severities_{visibility, arena},
         _severities_cached_byte_size_{0},
         alert_ids_{visibility, arena},
+        source_types_{visibility, arena},
+        _source_types_cached_byte_size_{0},
         sources_{visibility, arena},
         states_{visibility, arena},
         _states_cached_byte_size_{0},
@@ -3936,6 +3947,10 @@ constexpr auto AlertFilters::InternalNewImpl_() {
                   ::google::protobuf::Message::internal_visibility()),
       PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.alert_ids_) +
           decltype(AlertFilters::_impl_.alert_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.source_types_) +
+          decltype(AlertFilters::_impl_.source_types_)::
               InternalGetArenaOffset(
                   ::google::protobuf::Message::internal_visibility()),
       PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.sources_) +
@@ -4004,15 +4019,15 @@ const ::google::protobuf::internal::ClassData* AlertFilters::GetClassData() cons
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 14, 5, 100, 2> AlertFilters::_table_ = {
+const ::_pbi::TcParseTable<4, 15, 5, 100, 2> AlertFilters::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_._has_bits_),
     0, // no _extensions_
     15, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294934532,  // skipmap
+    4294934528,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    14,  // num_field_entries
+    15,  // num_field_entries
     5,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -4029,7 +4044,9 @@ const ::_pbi::TcParseTable<4, 14, 5, 100, 2> AlertFilters::_table_ = {
     // repeated string alert_ids = 2 [json_name = "alertIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {::_pbi::TcParser::FastUR1,
      {18, 63, 0, PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.alert_ids_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // repeated .kentik.alerting.public.v202505.SourceType source_types = 3 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+    {::_pbi::TcParser::FastV32P1,
+     {26, 63, 0, PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.source_types_)}},
     // repeated .kentik.alerting.public.v202505.Source sources = 4 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {::_pbi::TcParser::FastMtR1,
      {34, 63, 0, PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.sources_)}},
@@ -4075,6 +4092,9 @@ const ::_pbi::TcParseTable<4, 14, 5, 100, 2> AlertFilters::_table_ = {
     // repeated string alert_ids = 2 [json_name = "alertIds", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.alert_ids_), -1, 0,
     (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+    // repeated .kentik.alerting.public.v202505.SourceType source_types = 3 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+    {PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.source_types_), -1, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kPackedOpenEnum)},
     // repeated .kentik.alerting.public.v202505.Source sources = 4 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
     {PROTOBUF_FIELD_OFFSET(AlertFilters, _impl_.sources_), -1, 0,
     (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
@@ -4118,7 +4138,7 @@ const ::_pbi::TcParseTable<4, 14, 5, 100, 2> AlertFilters::_table_ = {
     {::_pbi::TcParser::GetTable<::kentik::alerting::types::v202303::TimeRange>()},
     {::_pbi::TcParser::GetTable<::kentik::alerting::types::v202303::TimeRange>()},
   }}, {{
-    "\53\0\11\0\0\0\0\0\0\0\0\0\21\0\16\0"
+    "\53\0\11\0\0\0\0\0\0\0\0\0\0\21\0\16"
     "kentik.alerting.public.v202505.AlertFilters"
     "alert_ids"
     "acked_by_user_ids"
@@ -4135,6 +4155,7 @@ PROTOBUF_NOINLINE void AlertFilters::Clear() {
 
   _impl_.severities_.Clear();
   _impl_.alert_ids_.Clear();
+  _impl_.source_types_.Clear();
   _impl_.sources_.Clear();
   _impl_.states_.Clear();
   _impl_.highest_severities_.Clear();
@@ -4197,6 +4218,16 @@ PROTOBUF_NOINLINE void AlertFilters::Clear() {
             ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
                 s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "kentik.alerting.public.v202505.AlertFilters.alert_ids");
             target = stream->WriteString(2, s, target);
+          }
+
+          // repeated .kentik.alerting.public.v202505.SourceType source_types = 3 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+          {
+            std::size_t byte_size =
+                                              this_._impl_._source_types_cached_byte_size_.Get();
+            if (byte_size > 0) {
+              target = stream->WriteEnumPacked(
+                  3, this_._internal_source_types(), byte_size, target);
+            }
           }
 
           // repeated .kentik.alerting.public.v202505.Source sources = 4 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
@@ -4341,6 +4372,11 @@ PROTOBUF_NOINLINE void AlertFilters::Clear() {
                     this_._internal_alert_ids().Get(i));
               }
             }
+            // repeated .kentik.alerting.public.v202505.SourceType source_types = 3 [json_name = "sourceTypes", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+            {
+              total_size += ::_pbi::WireFormatLite::EnumSizeWithPackedTagSize(
+                  this_._internal_source_types(), 1, this_._impl_._source_types_cached_byte_size_);
+            }
             // repeated .kentik.alerting.public.v202505.Source sources = 4 [json_name = "sources", (.grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
             {
               total_size += 1UL * this_._internal_sources_size();
@@ -4431,6 +4467,7 @@ void AlertFilters::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::go
 
   _this->_internal_mutable_severities()->MergeFrom(from._internal_severities());
   _this->_internal_mutable_alert_ids()->MergeFrom(from._internal_alert_ids());
+  _this->_internal_mutable_source_types()->MergeFrom(from._internal_source_types());
   _this->_internal_mutable_sources()->MergeFrom(
       from._internal_sources());
   _this->_internal_mutable_states()->MergeFrom(from._internal_states());
@@ -4499,6 +4536,7 @@ void AlertFilters::InternalSwap(AlertFilters* PROTOBUF_RESTRICT other) {
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.severities_.InternalSwap(&other->_impl_.severities_);
   _impl_.alert_ids_.InternalSwap(&other->_impl_.alert_ids_);
+  _impl_.source_types_.InternalSwap(&other->_impl_.source_types_);
   _impl_.sources_.InternalSwap(&other->_impl_.sources_);
   _impl_.states_.InternalSwap(&other->_impl_.states_);
   _impl_.highest_severities_.InternalSwap(&other->_impl_.highest_severities_);

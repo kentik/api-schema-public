@@ -43,6 +43,36 @@ enum PolicyType {
   POLICY_TYPE_KMETRICS = 11;
 
   // in future other types will be added, e.g. synthetics
+
+  // Invalid mapping for policy type indicates the policy type could not be determined
+  // (e.g. policy has been deleted and cannot be resolved).
+  POLICY_TYPE_INVALID_MAPPING = 100;
+}
+
+enum SourceType {
+  SOURCE_TYPE_UNSPECIFIED = 0;
+
+  // NMS Native policies (Agent, Component, Device, Interface, Custom)
+  SOURCE_TYPE_NMS = 1;
+
+  // Event policies
+  SOURCE_TYPE_EVENT = 2;
+
+  // Flow Alerting Cloud policies
+  SOURCE_TYPE_CLOUD = 3;
+
+  // Flow Alerting Protect policies
+  SOURCE_TYPE_PROTECT = 4;
+
+  // Flow Alerting Traffic policies
+  SOURCE_TYPE_TRAFFIC = 5;
+
+  // Flow Alerting KMetrics policies
+  SOURCE_TYPE_KMETRICS = 6;
+
+  // Synthetic Tests
+  SOURCE_TYPE_SYNTHETICS = 7;
+
 }
 
 message Source {

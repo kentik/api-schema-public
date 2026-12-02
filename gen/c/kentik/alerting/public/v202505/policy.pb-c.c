@@ -622,7 +622,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__policy_servi
   (ProtobufCMessageInit) kentik__alerting__public__v202505__policy_service_list_request__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__policy_list_filters__field_descriptors[4] =
+static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__policy_list_filters__field_descriptors[5] =
 {
   {
     "sources",
@@ -634,6 +634,18 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__policy_
     &kentik__alerting__public__v202505__source__descriptor,
     NULL,
     0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "source_types",
+    2,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Public__V202505__PolicyListFilters, n_source_types),
+    offsetof(Kentik__Alerting__Public__V202505__PolicyListFilters, source_types),
+    &kentik__alerting__public__v202505__source_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
   {
@@ -674,16 +686,16 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202505__policy_
   },
 };
 static const unsigned kentik__alerting__public__v202505__policy_list_filters__field_indices_by_name[] = {
-  2,   /* field[2] = created_at */
-  3,   /* field[3] = modified_at */
+  3,   /* field[3] = created_at */
+  4,   /* field[4] = modified_at */
+  1,   /* field[1] = source_types */
   0,   /* field[0] = sources */
-  1,   /* field[1] = user_ids */
+  2,   /* field[2] = user_ids */
 };
-static const ProtobufCIntRange kentik__alerting__public__v202505__policy_list_filters__number_ranges[2 + 1] =
+static const ProtobufCIntRange kentik__alerting__public__v202505__policy_list_filters__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 3, 1 },
-  { 0, 4 }
+  { 0, 5 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__public__v202505__policy_list_filters__descriptor =
 {
@@ -693,10 +705,10 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202505__policy_list_
   "Kentik__Alerting__Public__V202505__PolicyListFilters",
   "kentik.alerting.public.v202505",
   sizeof(Kentik__Alerting__Public__V202505__PolicyListFilters),
-  4,
+  5,
   kentik__alerting__public__v202505__policy_list_filters__field_descriptors,
   kentik__alerting__public__v202505__policy_list_filters__field_indices_by_name,
-  2,  kentik__alerting__public__v202505__policy_list_filters__number_ranges,
+  1,  kentik__alerting__public__v202505__policy_list_filters__number_ranges,
   (ProtobufCMessageInit) kentik__alerting__public__v202505__policy_list_filters__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
