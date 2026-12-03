@@ -152,6 +152,8 @@ struct  Kentik__Alerting__Public__V202611__SuppressionFilters
   ProtobufCMessage base;
   size_t n_suppression_ids;
   char **suppression_ids;
+  size_t n_source_types;
+  Kentik__Alerting__Public__V202505__SourceType *source_types;
   size_t n_sources;
   Kentik__Alerting__Public__V202505__Source **sources;
   size_t n_user_ids;
@@ -163,7 +165,7 @@ struct  Kentik__Alerting__Public__V202611__SuppressionFilters
 };
 #define KENTIK__ALERTING__PUBLIC__V202611__SUPPRESSION_FILTERS__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__alerting__public__v202611__suppression_filters__descriptor) \
-    , 0,NULL, 0,NULL, 0,NULL, NULL, NULL, NULL, NULL }
+    , 0,NULL, 0,NULL, 0,NULL, 0,NULL, NULL, NULL, NULL, NULL }
 
 
 struct  Kentik__Alerting__Public__V202611__SuppressionServiceListResponse

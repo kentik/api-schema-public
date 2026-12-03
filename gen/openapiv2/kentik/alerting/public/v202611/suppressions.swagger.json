@@ -1075,6 +1075,13 @@
           },
           "description": "The IDs of the suppression configurations to list."
         },
+        "sourceTypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/v202505SourceType"
+          },
+          "description": "The source types of the suppression configurations to filter by."
+        },
         "sources": {
           "type": "array",
           "items": {

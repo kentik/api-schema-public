@@ -970,7 +970,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202611__suppression_
   (ProtobufCMessageInit) kentik__alerting__public__v202611__suppression_service_list_request__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__alerting__public__v202611__suppression_filters__field_descriptors[7] =
+static const ProtobufCFieldDescriptor kentik__alerting__public__v202611__suppression_filters__field_descriptors[8] =
 {
   {
     "suppression_ids",
@@ -1056,11 +1056,24 @@ static const ProtobufCFieldDescriptor kentik__alerting__public__v202611__suppres
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "source_types",
+    8,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_ENUM,
+    offsetof(Kentik__Alerting__Public__V202611__SuppressionFilters, n_source_types),
+    offsetof(Kentik__Alerting__Public__V202611__SuppressionFilters, source_types),
+    &kentik__alerting__public__v202505__source_type__descriptor,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__alerting__public__v202611__suppression_filters__field_indices_by_name[] = {
   3,   /* field[3] = created_at */
   6,   /* field[6] = end_time_at */
   4,   /* field[4] = modified_at */
+  7,   /* field[7] = source_types */
   1,   /* field[1] = sources */
   5,   /* field[5] = start_time_at */
   0,   /* field[0] = suppression_ids */
@@ -1069,7 +1082,7 @@ static const unsigned kentik__alerting__public__v202611__suppression_filters__fi
 static const ProtobufCIntRange kentik__alerting__public__v202611__suppression_filters__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 7 }
+  { 0, 8 }
 };
 const ProtobufCMessageDescriptor kentik__alerting__public__v202611__suppression_filters__descriptor =
 {
@@ -1079,7 +1092,7 @@ const ProtobufCMessageDescriptor kentik__alerting__public__v202611__suppression_
   "Kentik__Alerting__Public__V202611__SuppressionFilters",
   "kentik.alerting.public.v202611",
   sizeof(Kentik__Alerting__Public__V202611__SuppressionFilters),
-  7,
+  8,
   kentik__alerting__public__v202611__suppression_filters__field_descriptors,
   kentik__alerting__public__v202611__suppression_filters__field_indices_by_name,
   1,  kentik__alerting__public__v202611__suppression_filters__number_ranges,

@@ -259,6 +259,12 @@ message SuppressionFilters {
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The IDs of the suppression configurations to list."}
   ];
+  repeated kentik.alerting.public.v202505.SourceType source_types = 8[
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "The source types of the suppression configurations to filter by."
+    }
+  ];
   repeated kentik.alerting.public.v202505.Source sources = 2 [
     (google.api.field_behavior) = OPTIONAL,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Select suppressions explicitly associated with any of these source policies."}
