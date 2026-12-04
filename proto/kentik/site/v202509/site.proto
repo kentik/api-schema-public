@@ -167,21 +167,20 @@ message PostalAddress {
 message PeeringDBSiteMapping {
   string id = 1 [
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      description: "Peering DB id"
-    },
-    (google.api.field_behavior) = REQUIRED
+      description: "Mapping row ID in responses. For legacy create and update requests, this is treated as the "
+      "PeeringDB facility ID when peeringdbFacId is omitted."
+    }
   ];
   string site_id = 2 [
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      description: "Peering DB site id"
-    },
-    (google.api.field_behavior) = REQUIRED
+      description: "Kentik site ID"
+    }
   ];
   string peeringdb_fac_id = 3 [
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      description: "Peering DB facility id"
-    },
-    (google.api.field_behavior) = REQUIRED
+      description: "PeeringDB facility ID. On create or update, this takes precedence over id; provide this field "
+      "or the legacy id field."
+    }
   ];
   google.protobuf.Timestamp edate = 4 [
     (google.api.field_behavior) = OUTPUT_ONLY,

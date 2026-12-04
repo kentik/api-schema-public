@@ -1521,11 +1521,11 @@ const file_kentik_site_v202509_site_proto_rawDesc = "" +
 	"\x06region\x18\x03 \x01(\tB\x18\x92A\x152\x13Geographical regionR\x06region\x12B\n" +
 	"\vpostal_code\x18\x04 \x01(\tB!\x92A\x1e2\x1cCountry specific postal codeR\n" +
 	"postalCode\x12E\n" +
-	"\acountry\x18\x05 \x01(\tB+\x92A%2#Country (full name or country code)\xe0A\x02R\acountry\"\x9d\x03\n" +
-	"\x14PeeringDBSiteMapping\x12%\n" +
-	"\x02id\x18\x01 \x01(\tB\x15\x92A\x0f2\rPeering DB id\xe0A\x02R\x02id\x123\n" +
-	"\asite_id\x18\x02 \x01(\tB\x1a\x92A\x142\x12Peering DB site id\xe0A\x02R\x06siteId\x12H\n" +
-	"\x10peeringdb_fac_id\x18\x03 \x01(\tB\x1e\x92A\x182\x16Peering DB facility id\xe0A\x02R\x0epeeringdbFacId\x12[\n" +
+	"\acountry\x18\x05 \x01(\tB+\x92A%2#Country (full name or country code)\xe0A\x02R\acountry\"\xf7\x04\n" +
+	"\x14PeeringDBSiteMapping\x12\xa8\x01\n" +
+	"\x02id\x18\x01 \x01(\tB\x97\x01\x92A\x93\x012\x90\x01Mapping row ID in responses. For legacy create and update requests, this is treated as the PeeringDB facility ID when peeringdbFacId is omitted.R\x02id\x12,\n" +
+	"\asite_id\x18\x02 \x01(\tB\x13\x92A\x102\x0eKentik site IDR\x06siteId\x12\xa4\x01\n" +
+	"\x10peeringdb_fac_id\x18\x03 \x01(\tBz\x92Aw2uPeeringDB facility ID. On create or update, this takes precedence over id; provide this field or the legacy id field.R\x0epeeringdbFacId\x12[\n" +
 	"\x05edate\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB)\x92A#2!Last modification timestamp (UTC)\xe0A\x03R\x05edate\x12R\n" +
 	"\x05cdate\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB \x92A\x1a2\x18Creation timestamp (UTC)\xe0A\x03R\x05cdate\x12.\n" +
 	"\n" +

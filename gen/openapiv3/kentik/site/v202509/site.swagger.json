@@ -719,15 +719,15 @@
                 "properties": {
                     "id": {
                         "type": "string",
-                        "description": "Peering DB id"
+                        "description": "Mapping row ID in responses. For legacy create and update requests, this is treated as the PeeringDB facility ID when peeringdbFacId is omitted."
                     },
                     "siteId": {
                         "type": "string",
-                        "description": "Peering DB site id"
+                        "description": "Kentik site ID"
                     },
                     "peeringdbFacId": {
                         "type": "string",
-                        "description": "Peering DB facility id"
+                        "description": "PeeringDB facility ID. On create or update, this takes precedence over id; provide this field or the legacy id field."
                     },
                     "edate": {
                         "type": "string",
@@ -745,12 +745,7 @@
                         "type": "string",
                         "description": "Company ID"
                     }
-                },
-                "required": [
-                    "id",
-                    "siteId",
-                    "peeringdbFacId"
-                ]
+                }
             },
             "v202509PostalAddress": {
                 "type": "object",
