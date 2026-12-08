@@ -82,7 +82,7 @@ struct  Kentik__Deviceconf__V202511__Snapshot
   char *device_id;
   Kentik__Deviceconf__V202511__Revision *revision;
   /*
-   * error message is in config_data if true
+   * true if the fetch failed (see errors); to be removed
    */
   protobuf_c_boolean fetch_error;
   Kentik__Deviceconf__V202511__ConfigEncoding encoding;
@@ -99,10 +99,15 @@ struct  Kentik__Deviceconf__V202511__Snapshot
   Google__Protobuf__Timestamp *first_fetched;
   Kentik__Deviceconf__V202511__CommitDetails *commit_details;
   Kentik__Deviceconf__V202511__DevicePlatform platform;
+  /*
+   * fetch errors; empty config_data means the fetch failed
+   */
+  size_t n_errors;
+  char **errors;
 };
 #define KENTIK__DEVICECONF__V202511__SNAPSHOT__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__deviceconf__v202511__snapshot__descriptor) \
-    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0, KENTIK__DEVICECONF__V202511__CONFIG_ENCODING__CONFIG_ENCODING_UNSPECIFIED, {0,NULL}, (char *)protobuf_c_empty_string, {0,NULL}, NULL, NULL, NULL, KENTIK__DEVICECONF__V202511__DEVICE_PLATFORM__DEVICE_PLATFORM_UNSPECIFIED }
+    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0, KENTIK__DEVICECONF__V202511__CONFIG_ENCODING__CONFIG_ENCODING_UNSPECIFIED, {0,NULL}, (char *)protobuf_c_empty_string, {0,NULL}, NULL, NULL, NULL, KENTIK__DEVICECONF__V202511__DEVICE_PLATFORM__DEVICE_PLATFORM_UNSPECIFIED, 0,NULL }
 
 
 /*

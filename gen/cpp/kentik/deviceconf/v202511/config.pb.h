@@ -765,6 +765,7 @@ class Snapshot final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
+    kErrorsFieldNumber = 13,
     kAgentIdFieldNumber = 1,
     kDeviceIdFieldNumber = 2,
     kConfigDataFieldNumber = 6,
@@ -778,6 +779,28 @@ class Snapshot final : public ::google::protobuf::Message
     kEncodingFieldNumber = 5,
     kPlatformFieldNumber = 12,
   };
+  // repeated string errors = 13 [json_name = "errors"];
+  int errors_size() const;
+  private:
+  int _internal_errors_size() const;
+
+  public:
+  void clear_errors() ;
+  const std::string& errors(int index) const;
+  std::string* mutable_errors(int index);
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_errors(int index, Arg_&& value, Args_... args);
+  std::string* add_errors();
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void add_errors(Arg_&& value, Args_... args);
+  const ::google::protobuf::RepeatedPtrField<std::string>& errors() const;
+  ::google::protobuf::RepeatedPtrField<std::string>* mutable_errors();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<std::string>& _internal_errors() const;
+  ::google::protobuf::RepeatedPtrField<std::string>* _internal_mutable_errors();
+
+  public:
   // string agent_id = 1 [json_name = "agentId"];
   void clear_agent_id() ;
   const std::string& agent_id() const;
@@ -953,8 +976,8 @@ class Snapshot final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      4, 12, 4,
-      74, 2>
+      4, 13, 4,
+      80, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -973,6 +996,7 @@ class Snapshot final : public ::google::protobuf::Message
                           const Snapshot& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField<std::string> errors_;
     ::google::protobuf::internal::ArenaStringPtr agent_id_;
     ::google::protobuf::internal::ArenaStringPtr device_id_;
     ::google::protobuf::internal::ArenaStringPtr config_data_;
@@ -2472,6 +2496,70 @@ inline ::kentik::deviceconf::v202511::DevicePlatform Snapshot::_internal_platfor
 inline void Snapshot::_internal_set_platform(::kentik::deviceconf::v202511::DevicePlatform value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.platform_ = value;
+}
+
+// repeated string errors = 13 [json_name = "errors"];
+inline int Snapshot::_internal_errors_size() const {
+  return _internal_errors().size();
+}
+inline int Snapshot::errors_size() const {
+  return _internal_errors_size();
+}
+inline void Snapshot::clear_errors() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.errors_.Clear();
+}
+inline std::string* Snapshot::add_errors() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  std::string* _s = _internal_mutable_errors()->Add();
+  // @@protoc_insertion_point(field_add_mutable:kentik.deviceconf.v202511.Snapshot.errors)
+  return _s;
+}
+inline const std::string& Snapshot::errors(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:kentik.deviceconf.v202511.Snapshot.errors)
+  return _internal_errors().Get(index);
+}
+inline std::string* Snapshot::mutable_errors(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:kentik.deviceconf.v202511.Snapshot.errors)
+  return _internal_mutable_errors()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void Snapshot::set_errors(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(
+      *_internal_mutable_errors()->Mutable(index),
+      std::forward<Arg_>(value), args... );
+  // @@protoc_insertion_point(field_set:kentik.deviceconf.v202511.Snapshot.errors)
+}
+template <typename Arg_, typename... Args_>
+inline void Snapshot::add_errors(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(*_internal_mutable_errors(),
+                               std::forward<Arg_>(value),
+                               args... );
+  // @@protoc_insertion_point(field_add:kentik.deviceconf.v202511.Snapshot.errors)
+}
+inline const ::google::protobuf::RepeatedPtrField<std::string>&
+Snapshot::errors() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:kentik.deviceconf.v202511.Snapshot.errors)
+  return _internal_errors();
+}
+inline ::google::protobuf::RepeatedPtrField<std::string>*
+Snapshot::mutable_errors() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.deviceconf.v202511.Snapshot.errors)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_errors();
+}
+inline const ::google::protobuf::RepeatedPtrField<std::string>&
+Snapshot::_internal_errors() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.errors_;
+}
+inline ::google::protobuf::RepeatedPtrField<std::string>*
+Snapshot::_internal_mutable_errors() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.errors_;
 }
 
 // -------------------------------------------------------------------

@@ -341,7 +341,7 @@ const ProtobufCMessageDescriptor kentik__deviceconf__v202511__commit_details__de
   (ProtobufCMessageInit) kentik__deviceconf__v202511__commit_details__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__deviceconf__v202511__snapshot__field_descriptors[12] =
+static const ProtobufCFieldDescriptor kentik__deviceconf__v202511__snapshot__field_descriptors[13] =
 {
   {
     "agent_id",
@@ -487,6 +487,18 @@ static const ProtobufCFieldDescriptor kentik__deviceconf__v202511__snapshot__fie
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "errors",
+    13,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_STRING,
+    offsetof(Kentik__Deviceconf__V202511__Snapshot, n_errors),
+    offsetof(Kentik__Deviceconf__V202511__Snapshot, errors),
+    NULL,
+    &protobuf_c_empty_string,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__deviceconf__v202511__snapshot__field_indices_by_name[] = {
   0,   /* field[0] = agent_id */
@@ -497,6 +509,7 @@ static const unsigned kentik__deviceconf__v202511__snapshot__field_indices_by_na
   8,   /* field[8] = diff_revision */
   6,   /* field[6] = digest */
   4,   /* field[4] = encoding */
+  12,   /* field[12] = errors */
   3,   /* field[3] = fetch_error */
   9,   /* field[9] = first_fetched */
   11,   /* field[11] = platform */
@@ -505,7 +518,7 @@ static const unsigned kentik__deviceconf__v202511__snapshot__field_indices_by_na
 static const ProtobufCIntRange kentik__deviceconf__v202511__snapshot__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 12 }
+  { 0, 13 }
 };
 const ProtobufCMessageDescriptor kentik__deviceconf__v202511__snapshot__descriptor =
 {
@@ -515,7 +528,7 @@ const ProtobufCMessageDescriptor kentik__deviceconf__v202511__snapshot__descript
   "Kentik__Deviceconf__V202511__Snapshot",
   "kentik.deviceconf.v202511",
   sizeof(Kentik__Deviceconf__V202511__Snapshot),
-  12,
+  13,
   kentik__deviceconf__v202511__snapshot__field_descriptors,
   kentik__deviceconf__v202511__snapshot__field_indices_by_name,
   1,  kentik__deviceconf__v202511__snapshot__number_ranges,

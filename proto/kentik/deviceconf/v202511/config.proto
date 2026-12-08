@@ -38,7 +38,7 @@ message Snapshot {
   string agent_id = 1; // Agent that fetched the configuration
   string device_id = 2;
   Revision revision = 3;
-  bool fetch_error = 4; // error message is in config_data if true
+  bool fetch_error = 4; // true if the fetch failed (see errors); to be removed
   ConfigEncoding encoding = 5;
   bytes config_data = 6;
   string digest = 7; // SHA256 digest of config_data
@@ -48,6 +48,7 @@ message Snapshot {
   google.protobuf.Timestamp first_fetched = 10;
   CommitDetails commit_details = 11;
   DevicePlatform platform = 12;
+  repeated string errors = 13; // fetch errors; empty config_data means the fetch failed
 }
 
 // Change represents a configuration change (i.e., a Snapshot where config_data is different from the previous revision).

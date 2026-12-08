@@ -97,6 +97,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 inline constexpr Snapshot::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
+        errors_{},
         agent_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -233,6 +234,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::Snapshot, _impl_.first_fetched_),
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::Snapshot, _impl_.commit_details_),
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::Snapshot, _impl_.platform_),
+        PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::Snapshot, _impl_.errors_),
         ~0u,
         ~0u,
         0,
@@ -244,6 +246,7 @@ const ::uint32_t
         1,
         2,
         3,
+        ~0u,
         ~0u,
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _internal_metadata_),
@@ -269,8 +272,8 @@ static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, 12, -1, sizeof(::kentik::deviceconf::v202511::Revision)},
         {16, 28, -1, sizeof(::kentik::deviceconf::v202511::CommitDetails)},
-        {32, 52, -1, sizeof(::kentik::deviceconf::v202511::Snapshot)},
-        {64, 77, -1, sizeof(::kentik::deviceconf::v202511::ChangeEvent)},
+        {32, 53, -1, sizeof(::kentik::deviceconf::v202511::Snapshot)},
+        {66, 79, -1, sizeof(::kentik::deviceconf::v202511::ChangeEvent)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::deviceconf::v202511::_Revision_default_instance_._instance,
@@ -291,7 +294,7 @@ const char descriptor_table_protodef_kentik_2fdeviceconf_2fv202511_2fconfig_2epr
     "viceId\"\205\001\n\rCommitDetails\022.\n\004time\030\001 \001(\0132\032"
     ".google.protobuf.TimestampR\004time\022\022\n\004user"
     "\030\002 \001(\tR\004user\022\026\n\006method\030\003 \001(\tR\006method\022\030\n\007"
-    "comment\030\004 \001(\tR\007comment\"\344\004\n\010Snapshot\022\031\n\010a"
+    "comment\030\004 \001(\tR\007comment\"\374\004\n\010Snapshot\022\031\n\010a"
     "gent_id\030\001 \001(\tR\007agentId\022\033\n\tdevice_id\030\002 \001("
     "\tR\010deviceId\022\?\n\010revision\030\003 \001(\0132#.kentik.d"
     "eviceconf.v202511.RevisionR\010revision\022\037\n\013"
@@ -306,19 +309,19 @@ const char descriptor_table_protodef_kentik_2fdeviceconf_2fv202511_2fconfig_2epr
     "tched\022O\n\016commit_details\030\013 \001(\0132(.kentik.d"
     "eviceconf.v202511.CommitDetailsR\rcommitD"
     "etails\022E\n\010platform\030\014 \001(\0162).kentik.device"
-    "conf.v202511.DevicePlatformR\010platform\"\370\001"
-    "\n\013ChangeEvent\022\031\n\010agent_id\030\001 \001(\tR\007agentId"
-    "\022\033\n\tdevice_id\030\002 \001(\tR\010deviceId\022\?\n\010revisio"
-    "n\030\003 \001(\0132#.kentik.deviceconf.v202511.Revi"
-    "sionR\010revision\022\037\n\013fetch_error\030\004 \001(\010R\nfet"
-    "chError\022O\n\016commit_details\030\005 \001(\0132(.kentik"
-    ".deviceconf.v202511.CommitDetailsR\rcommi"
-    "tDetails*g\n\016ConfigEncoding\022\037\n\033CONFIG_ENC"
-    "ODING_UNSPECIFIED\020\000\022\031\n\025CONFIG_ENCODING_P"
-    "LAIN\020\001\022\031\n\025CONFIG_ENCODING_BZIP2\020\002BQZOgit"
-    "hub.com/kentik/api-schema-public/gen/go/"
-    "kentik/deviceconf/v202511;deviceconfb\006pr"
-    "oto3"
+    "conf.v202511.DevicePlatformR\010platform\022\026\n"
+    "\006errors\030\r \003(\tR\006errors\"\370\001\n\013ChangeEvent\022\031\n"
+    "\010agent_id\030\001 \001(\tR\007agentId\022\033\n\tdevice_id\030\002 "
+    "\001(\tR\010deviceId\022\?\n\010revision\030\003 \001(\0132#.kentik"
+    ".deviceconf.v202511.RevisionR\010revision\022\037"
+    "\n\013fetch_error\030\004 \001(\010R\nfetchError\022O\n\016commi"
+    "t_details\030\005 \001(\0132(.kentik.deviceconf.v202"
+    "511.CommitDetailsR\rcommitDetails*g\n\016Conf"
+    "igEncoding\022\037\n\033CONFIG_ENCODING_UNSPECIFIE"
+    "D\020\000\022\031\n\025CONFIG_ENCODING_PLAIN\020\001\022\031\n\025CONFIG"
+    "_ENCODING_BZIP2\020\002BQZOgithub.com/kentik/a"
+    "pi-schema-public/gen/go/kentik/devicecon"
+    "f/v202511;deviceconfb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto_deps[2] =
     {
@@ -329,7 +332,7 @@ static ::absl::once_flag descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto = {
     false,
     false,
-    1524,
+    1548,
     descriptor_table_protodef_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto,
     "kentik/deviceconf/v202511/config.proto",
     &descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto_once,
@@ -1102,6 +1105,7 @@ inline PROTOBUF_NDEBUG_INLINE Snapshot::Impl_::Impl_(
     const Impl_& from, const ::kentik::deviceconf::v202511::Snapshot& from_msg)
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
+        errors_{visibility, arena, from.errors_},
         agent_id_(arena, from.agent_id_),
         device_id_(arena, from.device_id_),
         config_data_(arena, from.config_data_),
@@ -1148,6 +1152,7 @@ inline PROTOBUF_NDEBUG_INLINE Snapshot::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* arena)
       : _cached_size_{0},
+        errors_{visibility, arena},
         agent_id_(arena),
         device_id_(arena),
         config_data_(arena),
@@ -1188,8 +1193,20 @@ inline void* Snapshot::PlacementNew_(const void*, void* mem,
   return ::new (mem) Snapshot(arena);
 }
 constexpr auto Snapshot::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(Snapshot),
-                                            alignof(Snapshot));
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(Snapshot, _impl_.errors_) +
+          decltype(Snapshot::_impl_.errors_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(Snapshot), alignof(Snapshot), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&Snapshot::PlacementNew_,
+                                 sizeof(Snapshot),
+                                 alignof(Snapshot));
+  }
 }
 PROTOBUF_CONSTINIT
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
@@ -1219,15 +1236,15 @@ const ::google::protobuf::internal::ClassData* Snapshot::GetClassData() const {
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 12, 4, 74, 2> Snapshot::_table_ = {
+const ::_pbi::TcParseTable<4, 13, 4, 80, 2> Snapshot::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Snapshot, _impl_._has_bits_),
     0, // no _extensions_
-    12, 120,  // max_field_number, fast_idx_mask
+    13, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294963200,  // skipmap
+    4294959104,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    12,  // num_field_entries
+    13,  // num_field_entries
     4,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -1274,7 +1291,9 @@ const ::_pbi::TcParseTable<4, 12, 4, 74, 2> Snapshot::_table_ = {
     // .kentik.deviceconf.v202511.DevicePlatform platform = 12 [json_name = "platform"];
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Snapshot, _impl_.platform_), 63>(),
      {96, 63, 0, PROTOBUF_FIELD_OFFSET(Snapshot, _impl_.platform_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // repeated string errors = 13 [json_name = "errors"];
+    {::_pbi::TcParser::FastUR1,
+     {106, 63, 0, PROTOBUF_FIELD_OFFSET(Snapshot, _impl_.errors_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
   }}, {{
@@ -1316,17 +1335,21 @@ const ::_pbi::TcParseTable<4, 12, 4, 74, 2> Snapshot::_table_ = {
     // .kentik.deviceconf.v202511.DevicePlatform platform = 12 [json_name = "platform"];
     {PROTOBUF_FIELD_OFFSET(Snapshot, _impl_.platform_), -1, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kOpenEnum)},
+    // repeated string errors = 13 [json_name = "errors"];
+    {PROTOBUF_FIELD_OFFSET(Snapshot, _impl_.errors_), -1, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
   }}, {{
     {::_pbi::TcParser::GetTable<::kentik::deviceconf::v202511::Revision>()},
     {::_pbi::TcParser::GetTable<::kentik::deviceconf::v202511::Revision>()},
     {::_pbi::TcParser::GetTable<::google::protobuf::Timestamp>()},
     {::_pbi::TcParser::GetTable<::kentik::deviceconf::v202511::CommitDetails>()},
   }}, {{
-    "\42\10\11\0\0\0\0\6\0\0\0\0\0\0\0\0"
+    "\42\10\11\0\0\0\0\6\0\0\0\0\0\6\0\0"
     "kentik.deviceconf.v202511.Snapshot"
     "agent_id"
     "device_id"
     "digest"
+    "errors"
   }},
 };
 
@@ -1337,6 +1360,7 @@ PROTOBUF_NOINLINE void Snapshot::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  _impl_.errors_.Clear();
   _impl_.agent_id_.ClearToEmpty();
   _impl_.device_id_.ClearToEmpty();
   _impl_.config_data_.ClearToEmpty();
@@ -1469,6 +1493,14 @@ PROTOBUF_NOINLINE void Snapshot::Clear() {
                 12, this_._internal_platform(), target);
           }
 
+          // repeated string errors = 13 [json_name = "errors"];
+          for (int i = 0, n = this_._internal_errors_size(); i < n; ++i) {
+            const auto& s = this_._internal_errors().Get(i);
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "kentik.deviceconf.v202511.Snapshot.errors");
+            target = stream->WriteString(13, s, target);
+          }
+
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
             target =
                 ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -1493,6 +1525,17 @@ PROTOBUF_NOINLINE void Snapshot::Clear() {
           (void)cached_has_bits;
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // repeated string errors = 13 [json_name = "errors"];
+            {
+              total_size +=
+                  1 * ::google::protobuf::internal::FromIntSize(this_._internal_errors().size());
+              for (int i = 0, n = this_._internal_errors().size(); i < n; ++i) {
+                total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+                    this_._internal_errors().Get(i));
+              }
+            }
+          }
            {
             // string agent_id = 1 [json_name = "agentId"];
             if (!this_._internal_agent_id().empty()) {
@@ -1572,6 +1615,7 @@ void Snapshot::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  _this->_internal_mutable_errors()->MergeFrom(from._internal_errors());
   if (!from._internal_agent_id().empty()) {
     _this->_internal_set_agent_id(from._internal_agent_id());
   }
@@ -1653,6 +1697,7 @@ void Snapshot::InternalSwap(Snapshot* PROTOBUF_RESTRICT other) {
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.errors_.InternalSwap(&other->_impl_.errors_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.agent_id_, &other->_impl_.agent_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.device_id_, &other->_impl_.device_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.config_data_, &other->_impl_.config_data_, arena);

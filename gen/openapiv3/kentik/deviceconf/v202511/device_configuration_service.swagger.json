@@ -332,7 +332,7 @@
                     },
                     "fetchError": {
                         "type": "boolean",
-                        "title": "error message is in config_data if true"
+                        "title": "true if the fetch failed (see errors); to be removed"
                     },
                     "encoding": {
                         "$ref": "#/components/schemas/v202511ConfigEncoding"
@@ -362,6 +362,13 @@
                     },
                     "platform": {
                         "$ref": "#/components/schemas/v202511DevicePlatform"
+                    },
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "title": "fetch errors; empty config_data means the fetch failed"
                     }
                 }
             },

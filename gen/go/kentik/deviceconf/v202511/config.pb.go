@@ -219,7 +219,7 @@ type Snapshot struct {
 	AgentId      string                 `protobuf:"bytes,1,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"` // Agent that fetched the configuration
 	DeviceId     string                 `protobuf:"bytes,2,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
 	Revision     *Revision              `protobuf:"bytes,3,opt,name=revision,proto3" json:"revision,omitempty"`
-	FetchError   bool                   `protobuf:"varint,4,opt,name=fetch_error,json=fetchError,proto3" json:"fetch_error,omitempty"` // error message is in config_data if true
+	FetchError   bool                   `protobuf:"varint,4,opt,name=fetch_error,json=fetchError,proto3" json:"fetch_error,omitempty"` // true if the fetch failed (see errors); to be removed
 	Encoding     ConfigEncoding         `protobuf:"varint,5,opt,name=encoding,proto3,enum=kentik.deviceconf.v202511.ConfigEncoding" json:"encoding,omitempty"`
 	ConfigData   []byte                 `protobuf:"bytes,6,opt,name=config_data,json=configData,proto3" json:"config_data,omitempty"`
 	Digest       string                 `protobuf:"bytes,7,opt,name=digest,proto3" json:"digest,omitempty"` // SHA256 digest of config_data
@@ -229,6 +229,7 @@ type Snapshot struct {
 	FirstFetched  *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=first_fetched,json=firstFetched,proto3" json:"first_fetched,omitempty"`
 	CommitDetails *CommitDetails         `protobuf:"bytes,11,opt,name=commit_details,json=commitDetails,proto3" json:"commit_details,omitempty"`
 	Platform      DevicePlatform         `protobuf:"varint,12,opt,name=platform,proto3,enum=kentik.deviceconf.v202511.DevicePlatform" json:"platform,omitempty"`
+	Errors        []string               `protobuf:"bytes,13,rep,name=errors,proto3" json:"errors,omitempty"` // fetch errors; empty config_data means the fetch failed
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -347,6 +348,13 @@ func (x *Snapshot) GetPlatform() DevicePlatform {
 	return DevicePlatform_DEVICE_PLATFORM_UNSPECIFIED
 }
 
+func (x *Snapshot) GetErrors() []string {
+	if x != nil {
+		return x.Errors
+	}
+	return nil
+}
+
 // Change represents a configuration change (i.e., a Snapshot where config_data is different from the previous revision).
 type ChangeEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -438,7 +446,7 @@ const file_kentik_deviceconf_v202511_config_proto_rawDesc = "" +
 	"\x04time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12\x12\n" +
 	"\x04user\x18\x02 \x01(\tR\x04user\x12\x16\n" +
 	"\x06method\x18\x03 \x01(\tR\x06method\x12\x18\n" +
-	"\acomment\x18\x04 \x01(\tR\acomment\"\xe4\x04\n" +
+	"\acomment\x18\x04 \x01(\tR\acomment\"\xfc\x04\n" +
 	"\bSnapshot\x12\x19\n" +
 	"\bagent_id\x18\x01 \x01(\tR\aagentId\x12\x1b\n" +
 	"\tdevice_id\x18\x02 \x01(\tR\bdeviceId\x12?\n" +
@@ -454,7 +462,8 @@ const file_kentik_deviceconf_v202511_config_proto_rawDesc = "" +
 	"\rfirst_fetched\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\ffirstFetched\x12O\n" +
 	"\x0ecommit_details\x18\v \x01(\v2(.kentik.deviceconf.v202511.CommitDetailsR\rcommitDetails\x12E\n" +
-	"\bplatform\x18\f \x01(\x0e2).kentik.deviceconf.v202511.DevicePlatformR\bplatform\"\xf8\x01\n" +
+	"\bplatform\x18\f \x01(\x0e2).kentik.deviceconf.v202511.DevicePlatformR\bplatform\x12\x16\n" +
+	"\x06errors\x18\r \x03(\tR\x06errors\"\xf8\x01\n" +
 	"\vChangeEvent\x12\x19\n" +
 	"\bagent_id\x18\x01 \x01(\tR\aagentId\x12\x1b\n" +
 	"\tdevice_id\x18\x02 \x01(\tR\bdeviceId\x12?\n" +
