@@ -535,7 +535,7 @@ const ProtobufCMessageDescriptor kentik__deviceconf__v202511__snapshot__descript
   (ProtobufCMessageInit) kentik__deviceconf__v202511__snapshot__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__deviceconf__v202511__change_event__field_descriptors[5] =
+static const ProtobufCFieldDescriptor kentik__deviceconf__v202511__change_event__field_descriptors[7] =
 {
   {
     "agent_id",
@@ -597,18 +597,44 @@ static const ProtobufCFieldDescriptor kentik__deviceconf__v202511__change_event_
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "errors",
+    6,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_STRING,
+    offsetof(Kentik__Deviceconf__V202511__ChangeEvent, n_errors),
+    offsetof(Kentik__Deviceconf__V202511__ChangeEvent, errors),
+    NULL,
+    &protobuf_c_empty_string,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "digest",
+    7,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_STRING,
+    0,   /* quantifier_offset */
+    offsetof(Kentik__Deviceconf__V202511__ChangeEvent, digest),
+    NULL,
+    &protobuf_c_empty_string,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__deviceconf__v202511__change_event__field_indices_by_name[] = {
   0,   /* field[0] = agent_id */
   4,   /* field[4] = commit_details */
   1,   /* field[1] = device_id */
+  6,   /* field[6] = digest */
+  5,   /* field[5] = errors */
   3,   /* field[3] = fetch_error */
   2,   /* field[2] = revision */
 };
 static const ProtobufCIntRange kentik__deviceconf__v202511__change_event__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 5 }
+  { 0, 7 }
 };
 const ProtobufCMessageDescriptor kentik__deviceconf__v202511__change_event__descriptor =
 {
@@ -618,7 +644,7 @@ const ProtobufCMessageDescriptor kentik__deviceconf__v202511__change_event__desc
   "Kentik__Deviceconf__V202511__ChangeEvent",
   "kentik.deviceconf.v202511",
   sizeof(Kentik__Deviceconf__V202511__ChangeEvent),
-  5,
+  7,
   kentik__deviceconf__v202511__change_event__field_descriptors,
   kentik__deviceconf__v202511__change_event__field_indices_by_name,
   1,  kentik__deviceconf__v202511__change_event__number_ranges,

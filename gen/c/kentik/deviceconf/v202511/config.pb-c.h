@@ -124,10 +124,19 @@ struct  Kentik__Deviceconf__V202511__ChangeEvent
   Kentik__Deviceconf__V202511__Revision *revision;
   protobuf_c_boolean fetch_error;
   Kentik__Deviceconf__V202511__CommitDetails *commit_details;
+  /*
+   * fetch errors; replaces the removed fetch_error
+   */
+  size_t n_errors;
+  char **errors;
+  /*
+   * SHA256 digest of config_data; empty when no config was captured
+   */
+  char *digest;
 };
 #define KENTIK__DEVICECONF__V202511__CHANGE_EVENT__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__deviceconf__v202511__change_event__descriptor) \
-    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0, NULL }
+    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, 0, NULL, 0,NULL, (char *)protobuf_c_empty_string }
 
 
 /* Kentik__Deviceconf__V202511__Revision methods */

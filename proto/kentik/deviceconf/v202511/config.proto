@@ -58,4 +58,6 @@ message ChangeEvent {
   Revision revision = 3;
   bool fetch_error = 4;
   CommitDetails commit_details = 5;
+  repeated string errors = 6; // fetch errors; replaces the removed fetch_error
+  string digest = 7; // SHA256 digest of config_data; empty when no config was captured
 }

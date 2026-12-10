@@ -144,10 +144,14 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 inline constexpr ChangeEvent::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
+        errors_{},
         agent_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         device_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        digest_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         revision_{nullptr},
@@ -261,11 +265,15 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _impl_.revision_),
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _impl_.fetch_error_),
         PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _impl_.commit_details_),
+        PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _impl_.errors_),
+        PROTOBUF_FIELD_OFFSET(::kentik::deviceconf::v202511::ChangeEvent, _impl_.digest_),
         ~0u,
         ~0u,
         0,
         ~0u,
         1,
+        ~0u,
+        ~0u,
 };
 
 static const ::_pbi::MigrationSchema
@@ -273,7 +281,7 @@ static const ::_pbi::MigrationSchema
         {0, 12, -1, sizeof(::kentik::deviceconf::v202511::Revision)},
         {16, 28, -1, sizeof(::kentik::deviceconf::v202511::CommitDetails)},
         {32, 53, -1, sizeof(::kentik::deviceconf::v202511::Snapshot)},
-        {66, 79, -1, sizeof(::kentik::deviceconf::v202511::ChangeEvent)},
+        {66, 81, -1, sizeof(::kentik::deviceconf::v202511::ChangeEvent)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::deviceconf::v202511::_Revision_default_instance_._instance,
@@ -310,18 +318,19 @@ const char descriptor_table_protodef_kentik_2fdeviceconf_2fv202511_2fconfig_2epr
     "eviceconf.v202511.CommitDetailsR\rcommitD"
     "etails\022E\n\010platform\030\014 \001(\0162).kentik.device"
     "conf.v202511.DevicePlatformR\010platform\022\026\n"
-    "\006errors\030\r \003(\tR\006errors\"\370\001\n\013ChangeEvent\022\031\n"
+    "\006errors\030\r \003(\tR\006errors\"\250\002\n\013ChangeEvent\022\031\n"
     "\010agent_id\030\001 \001(\tR\007agentId\022\033\n\tdevice_id\030\002 "
     "\001(\tR\010deviceId\022\?\n\010revision\030\003 \001(\0132#.kentik"
     ".deviceconf.v202511.RevisionR\010revision\022\037"
     "\n\013fetch_error\030\004 \001(\010R\nfetchError\022O\n\016commi"
     "t_details\030\005 \001(\0132(.kentik.deviceconf.v202"
-    "511.CommitDetailsR\rcommitDetails*g\n\016Conf"
-    "igEncoding\022\037\n\033CONFIG_ENCODING_UNSPECIFIE"
-    "D\020\000\022\031\n\025CONFIG_ENCODING_PLAIN\020\001\022\031\n\025CONFIG"
-    "_ENCODING_BZIP2\020\002BQZOgithub.com/kentik/a"
-    "pi-schema-public/gen/go/kentik/devicecon"
-    "f/v202511;deviceconfb\006proto3"
+    "511.CommitDetailsR\rcommitDetails\022\026\n\006erro"
+    "rs\030\006 \003(\tR\006errors\022\026\n\006digest\030\007 \001(\tR\006digest"
+    "*g\n\016ConfigEncoding\022\037\n\033CONFIG_ENCODING_UN"
+    "SPECIFIED\020\000\022\031\n\025CONFIG_ENCODING_PLAIN\020\001\022\031"
+    "\n\025CONFIG_ENCODING_BZIP2\020\002BQZOgithub.com/"
+    "kentik/api-schema-public/gen/go/kentik/d"
+    "eviceconf/v202511;deviceconfb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto_deps[2] =
     {
@@ -332,7 +341,7 @@ static ::absl::once_flag descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto = {
     false,
     false,
-    1548,
+    1596,
     descriptor_table_protodef_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto,
     "kentik/deviceconf/v202511/config.proto",
     &descriptor_table_kentik_2fdeviceconf_2fv202511_2fconfig_2eproto_once,
@@ -1738,8 +1747,10 @@ inline PROTOBUF_NDEBUG_INLINE ChangeEvent::Impl_::Impl_(
     const Impl_& from, const ::kentik::deviceconf::v202511::ChangeEvent& from_msg)
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
+        errors_{visibility, arena, from.errors_},
         agent_id_(arena, from.agent_id_),
-        device_id_(arena, from.device_id_) {}
+        device_id_(arena, from.device_id_),
+        digest_(arena, from.digest_) {}
 
 ChangeEvent::ChangeEvent(
     ::google::protobuf::Arena* arena,
@@ -1769,8 +1780,10 @@ inline PROTOBUF_NDEBUG_INLINE ChangeEvent::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* arena)
       : _cached_size_{0},
+        errors_{visibility, arena},
         agent_id_(arena),
-        device_id_(arena) {}
+        device_id_(arena),
+        digest_(arena) {}
 
 inline void ChangeEvent::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -1791,6 +1804,7 @@ inline void ChangeEvent::SharedDtor(MessageLite& self) {
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.agent_id_.Destroy();
   this_._impl_.device_id_.Destroy();
+  this_._impl_.digest_.Destroy();
   delete this_._impl_.revision_;
   delete this_._impl_.commit_details_;
   this_._impl_.~Impl_();
@@ -1801,8 +1815,20 @@ inline void* ChangeEvent::PlacementNew_(const void*, void* mem,
   return ::new (mem) ChangeEvent(arena);
 }
 constexpr auto ChangeEvent::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(ChangeEvent),
-                                            alignof(ChangeEvent));
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.errors_) +
+          decltype(ChangeEvent::_impl_.errors_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(ChangeEvent), alignof(ChangeEvent), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&ChangeEvent::PlacementNew_,
+                                 sizeof(ChangeEvent),
+                                 alignof(ChangeEvent));
+  }
 }
 PROTOBUF_CONSTINIT
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
@@ -1832,15 +1858,15 @@ const ::google::protobuf::internal::ClassData* ChangeEvent::GetClassData() const
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 5, 2, 63, 2> ChangeEvent::_table_ = {
+const ::_pbi::TcParseTable<3, 7, 2, 75, 2> ChangeEvent::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_._has_bits_),
     0, // no _extensions_
-    5, 56,  // max_field_number, fast_idx_mask
+    7, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967264,  // skipmap
+    4294967168,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    5,  // num_field_entries
+    7,  // num_field_entries
     2,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -1866,8 +1892,12 @@ const ::_pbi::TcParseTable<3, 5, 2, 63, 2> ChangeEvent::_table_ = {
     // .kentik.deviceconf.v202511.CommitDetails commit_details = 5 [json_name = "commitDetails"];
     {::_pbi::TcParser::FastMtS1,
      {42, 1, 1, PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.commit_details_)}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // repeated string errors = 6 [json_name = "errors"];
+    {::_pbi::TcParser::FastUR1,
+     {50, 63, 0, PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.errors_)}},
+    // string digest = 7 [json_name = "digest"];
+    {::_pbi::TcParser::FastUS1,
+     {58, 63, 0, PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.digest_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -1886,14 +1916,22 @@ const ::_pbi::TcParseTable<3, 5, 2, 63, 2> ChangeEvent::_table_ = {
     // .kentik.deviceconf.v202511.CommitDetails commit_details = 5 [json_name = "commitDetails"];
     {PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.commit_details_), _Internal::kHasBitsOffset + 1, 1,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated string errors = 6 [json_name = "errors"];
+    {PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.errors_), -1, 0,
+    (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+    // string digest = 7 [json_name = "digest"];
+    {PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.digest_), -1, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }}, {{
     {::_pbi::TcParser::GetTable<::kentik::deviceconf::v202511::Revision>()},
     {::_pbi::TcParser::GetTable<::kentik::deviceconf::v202511::CommitDetails>()},
   }}, {{
-    "\45\10\11\0\0\0\0\0"
+    "\45\10\11\0\0\0\6\6"
     "kentik.deviceconf.v202511.ChangeEvent"
     "agent_id"
     "device_id"
+    "errors"
+    "digest"
   }},
 };
 
@@ -1904,8 +1942,10 @@ PROTOBUF_NOINLINE void ChangeEvent::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  _impl_.errors_.Clear();
   _impl_.agent_id_.ClearToEmpty();
   _impl_.device_id_.ClearToEmpty();
+  _impl_.digest_.ClearToEmpty();
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x00000003u) {
     if (cached_has_bits & 0x00000001u) {
@@ -1975,6 +2015,22 @@ PROTOBUF_NOINLINE void ChangeEvent::Clear() {
                 stream);
           }
 
+          // repeated string errors = 6 [json_name = "errors"];
+          for (int i = 0, n = this_._internal_errors_size(); i < n; ++i) {
+            const auto& s = this_._internal_errors().Get(i);
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "kentik.deviceconf.v202511.ChangeEvent.errors");
+            target = stream->WriteString(6, s, target);
+          }
+
+          // string digest = 7 [json_name = "digest"];
+          if (!this_._internal_digest().empty()) {
+            const std::string& _s = this_._internal_digest();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "kentik.deviceconf.v202511.ChangeEvent.digest");
+            target = stream->WriteStringMaybeAliased(7, _s, target);
+          }
+
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
             target =
                 ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -2000,6 +2056,17 @@ PROTOBUF_NOINLINE void ChangeEvent::Clear() {
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
            {
+            // repeated string errors = 6 [json_name = "errors"];
+            {
+              total_size +=
+                  1 * ::google::protobuf::internal::FromIntSize(this_._internal_errors().size());
+              for (int i = 0, n = this_._internal_errors().size(); i < n; ++i) {
+                total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+                    this_._internal_errors().Get(i));
+              }
+            }
+          }
+           {
             // string agent_id = 1 [json_name = "agentId"];
             if (!this_._internal_agent_id().empty()) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -2009,6 +2076,11 @@ PROTOBUF_NOINLINE void ChangeEvent::Clear() {
             if (!this_._internal_device_id().empty()) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_device_id());
+            }
+            // string digest = 7 [json_name = "digest"];
+            if (!this_._internal_digest().empty()) {
+              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_digest());
             }
           }
           cached_has_bits = this_._impl_._has_bits_[0];
@@ -2043,11 +2115,15 @@ void ChangeEvent::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::goo
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  _this->_internal_mutable_errors()->MergeFrom(from._internal_errors());
   if (!from._internal_agent_id().empty()) {
     _this->_internal_set_agent_id(from._internal_agent_id());
   }
   if (!from._internal_device_id().empty()) {
     _this->_internal_set_device_id(from._internal_device_id());
+  }
+  if (!from._internal_digest().empty()) {
+    _this->_internal_set_digest(from._internal_digest());
   }
   cached_has_bits = from._impl_._has_bits_[0];
   if (cached_has_bits & 0x00000003u) {
@@ -2091,8 +2167,10 @@ void ChangeEvent::InternalSwap(ChangeEvent* PROTOBUF_RESTRICT other) {
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.errors_.InternalSwap(&other->_impl_.errors_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.agent_id_, &other->_impl_.agent_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.device_id_, &other->_impl_.device_id_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.digest_, &other->_impl_.digest_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(ChangeEvent, _impl_.fetch_error_)
       + sizeof(ChangeEvent::_impl_.fetch_error_)

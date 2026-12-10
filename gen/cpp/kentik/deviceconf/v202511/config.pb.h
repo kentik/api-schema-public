@@ -1162,12 +1162,36 @@ class ChangeEvent final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
+    kErrorsFieldNumber = 6,
     kAgentIdFieldNumber = 1,
     kDeviceIdFieldNumber = 2,
+    kDigestFieldNumber = 7,
     kRevisionFieldNumber = 3,
     kCommitDetailsFieldNumber = 5,
     kFetchErrorFieldNumber = 4,
   };
+  // repeated string errors = 6 [json_name = "errors"];
+  int errors_size() const;
+  private:
+  int _internal_errors_size() const;
+
+  public:
+  void clear_errors() ;
+  const std::string& errors(int index) const;
+  std::string* mutable_errors(int index);
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_errors(int index, Arg_&& value, Args_... args);
+  std::string* add_errors();
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void add_errors(Arg_&& value, Args_... args);
+  const ::google::protobuf::RepeatedPtrField<std::string>& errors() const;
+  ::google::protobuf::RepeatedPtrField<std::string>* mutable_errors();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<std::string>& _internal_errors() const;
+  ::google::protobuf::RepeatedPtrField<std::string>* _internal_mutable_errors();
+
+  public:
   // string agent_id = 1 [json_name = "agentId"];
   void clear_agent_id() ;
   const std::string& agent_id() const;
@@ -1198,6 +1222,22 @@ class ChangeEvent final : public ::google::protobuf::Message
   inline PROTOBUF_ALWAYS_INLINE void _internal_set_device_id(
       const std::string& value);
   std::string* _internal_mutable_device_id();
+
+  public:
+  // string digest = 7 [json_name = "digest"];
+  void clear_digest() ;
+  const std::string& digest() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_digest(Arg_&& arg, Args_... args);
+  std::string* mutable_digest();
+  PROTOBUF_NODISCARD std::string* release_digest();
+  void set_allocated_digest(std::string* value);
+
+  private:
+  const std::string& _internal_digest() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_digest(
+      const std::string& value);
+  std::string* _internal_mutable_digest();
 
   public:
   // .kentik.deviceconf.v202511.Revision revision = 3 [json_name = "revision"];
@@ -1245,8 +1285,8 @@ class ChangeEvent final : public ::google::protobuf::Message
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      3, 5, 2,
-      63, 2>
+      3, 7, 2,
+      75, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -1265,8 +1305,10 @@ class ChangeEvent final : public ::google::protobuf::Message
                           const ChangeEvent& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField<std::string> errors_;
     ::google::protobuf::internal::ArenaStringPtr agent_id_;
     ::google::protobuf::internal::ArenaStringPtr device_id_;
+    ::google::protobuf::internal::ArenaStringPtr digest_;
     ::kentik::deviceconf::v202511::Revision* revision_;
     ::kentik::deviceconf::v202511::CommitDetails* commit_details_;
     bool fetch_error_;
@@ -2874,6 +2916,118 @@ inline void ChangeEvent::set_allocated_commit_details(::kentik::deviceconf::v202
 
   _impl_.commit_details_ = reinterpret_cast<::kentik::deviceconf::v202511::CommitDetails*>(value);
   // @@protoc_insertion_point(field_set_allocated:kentik.deviceconf.v202511.ChangeEvent.commit_details)
+}
+
+// repeated string errors = 6 [json_name = "errors"];
+inline int ChangeEvent::_internal_errors_size() const {
+  return _internal_errors().size();
+}
+inline int ChangeEvent::errors_size() const {
+  return _internal_errors_size();
+}
+inline void ChangeEvent::clear_errors() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.errors_.Clear();
+}
+inline std::string* ChangeEvent::add_errors() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  std::string* _s = _internal_mutable_errors()->Add();
+  // @@protoc_insertion_point(field_add_mutable:kentik.deviceconf.v202511.ChangeEvent.errors)
+  return _s;
+}
+inline const std::string& ChangeEvent::errors(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:kentik.deviceconf.v202511.ChangeEvent.errors)
+  return _internal_errors().Get(index);
+}
+inline std::string* ChangeEvent::mutable_errors(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:kentik.deviceconf.v202511.ChangeEvent.errors)
+  return _internal_mutable_errors()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void ChangeEvent::set_errors(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(
+      *_internal_mutable_errors()->Mutable(index),
+      std::forward<Arg_>(value), args... );
+  // @@protoc_insertion_point(field_set:kentik.deviceconf.v202511.ChangeEvent.errors)
+}
+template <typename Arg_, typename... Args_>
+inline void ChangeEvent::add_errors(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(*_internal_mutable_errors(),
+                               std::forward<Arg_>(value),
+                               args... );
+  // @@protoc_insertion_point(field_add:kentik.deviceconf.v202511.ChangeEvent.errors)
+}
+inline const ::google::protobuf::RepeatedPtrField<std::string>&
+ChangeEvent::errors() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:kentik.deviceconf.v202511.ChangeEvent.errors)
+  return _internal_errors();
+}
+inline ::google::protobuf::RepeatedPtrField<std::string>*
+ChangeEvent::mutable_errors() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable_list:kentik.deviceconf.v202511.ChangeEvent.errors)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_errors();
+}
+inline const ::google::protobuf::RepeatedPtrField<std::string>&
+ChangeEvent::_internal_errors() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.errors_;
+}
+inline ::google::protobuf::RepeatedPtrField<std::string>*
+ChangeEvent::_internal_mutable_errors() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.errors_;
+}
+
+// string digest = 7 [json_name = "digest"];
+inline void ChangeEvent::clear_digest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.digest_.ClearToEmpty();
+}
+inline const std::string& ChangeEvent::digest() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:kentik.deviceconf.v202511.ChangeEvent.digest)
+  return _internal_digest();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void ChangeEvent::set_digest(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.digest_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:kentik.deviceconf.v202511.ChangeEvent.digest)
+}
+inline std::string* ChangeEvent::mutable_digest() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_digest();
+  // @@protoc_insertion_point(field_mutable:kentik.deviceconf.v202511.ChangeEvent.digest)
+  return _s;
+}
+inline const std::string& ChangeEvent::_internal_digest() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.digest_.Get();
+}
+inline void ChangeEvent::_internal_set_digest(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.digest_.Set(value, GetArena());
+}
+inline std::string* ChangeEvent::_internal_mutable_digest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.digest_.Mutable( GetArena());
+}
+inline std::string* ChangeEvent::release_digest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:kentik.deviceconf.v202511.ChangeEvent.digest)
+  return _impl_.digest_.Release();
+}
+inline void ChangeEvent::set_allocated_digest(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.digest_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.digest_.IsDefault()) {
+    _impl_.digest_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:kentik.deviceconf.v202511.ChangeEvent.digest)
 }
 
 #ifdef __GNUC__

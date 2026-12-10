@@ -363,6 +363,8 @@ type ChangeEvent struct {
 	Revision      *Revision              `protobuf:"bytes,3,opt,name=revision,proto3" json:"revision,omitempty"`
 	FetchError    bool                   `protobuf:"varint,4,opt,name=fetch_error,json=fetchError,proto3" json:"fetch_error,omitempty"`
 	CommitDetails *CommitDetails         `protobuf:"bytes,5,opt,name=commit_details,json=commitDetails,proto3" json:"commit_details,omitempty"`
+	Errors        []string               `protobuf:"bytes,6,rep,name=errors,proto3" json:"errors,omitempty"` // fetch errors; replaces the removed fetch_error
+	Digest        string                 `protobuf:"bytes,7,opt,name=digest,proto3" json:"digest,omitempty"` // SHA256 digest of config_data; empty when no config was captured
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -432,6 +434,20 @@ func (x *ChangeEvent) GetCommitDetails() *CommitDetails {
 	return nil
 }
 
+func (x *ChangeEvent) GetErrors() []string {
+	if x != nil {
+		return x.Errors
+	}
+	return nil
+}
+
+func (x *ChangeEvent) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
 var File_kentik_deviceconf_v202511_config_proto protoreflect.FileDescriptor
 
 const file_kentik_deviceconf_v202511_config_proto_rawDesc = "" +
@@ -463,14 +479,16 @@ const file_kentik_deviceconf_v202511_config_proto_rawDesc = "" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\ffirstFetched\x12O\n" +
 	"\x0ecommit_details\x18\v \x01(\v2(.kentik.deviceconf.v202511.CommitDetailsR\rcommitDetails\x12E\n" +
 	"\bplatform\x18\f \x01(\x0e2).kentik.deviceconf.v202511.DevicePlatformR\bplatform\x12\x16\n" +
-	"\x06errors\x18\r \x03(\tR\x06errors\"\xf8\x01\n" +
+	"\x06errors\x18\r \x03(\tR\x06errors\"\xa8\x02\n" +
 	"\vChangeEvent\x12\x19\n" +
 	"\bagent_id\x18\x01 \x01(\tR\aagentId\x12\x1b\n" +
 	"\tdevice_id\x18\x02 \x01(\tR\bdeviceId\x12?\n" +
 	"\brevision\x18\x03 \x01(\v2#.kentik.deviceconf.v202511.RevisionR\brevision\x12\x1f\n" +
 	"\vfetch_error\x18\x04 \x01(\bR\n" +
 	"fetchError\x12O\n" +
-	"\x0ecommit_details\x18\x05 \x01(\v2(.kentik.deviceconf.v202511.CommitDetailsR\rcommitDetails*g\n" +
+	"\x0ecommit_details\x18\x05 \x01(\v2(.kentik.deviceconf.v202511.CommitDetailsR\rcommitDetails\x12\x16\n" +
+	"\x06errors\x18\x06 \x03(\tR\x06errors\x12\x16\n" +
+	"\x06digest\x18\a \x01(\tR\x06digest*g\n" +
 	"\x0eConfigEncoding\x12\x1f\n" +
 	"\x1bCONFIG_ENCODING_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15CONFIG_ENCODING_PLAIN\x10\x01\x12\x19\n" +
