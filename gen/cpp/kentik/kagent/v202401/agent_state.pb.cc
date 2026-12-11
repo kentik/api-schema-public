@@ -194,7 +194,8 @@ inline constexpr AgentCurrentState_AgentState::Impl_::Impl_(
         disk_free_bytes_{::uint64_t{0u}},
         mem_free_bytes_{::uint64_t{0u}},
         health_v2_{static_cast< ::kentik::kagent::v202401::AgentHealthStateV2 >(0)},
-        promotion_state_{static_cast< ::kentik::kagent::v202401::CapabilityPromotionState >(0)} {}
+        promotion_state_{static_cast< ::kentik::kagent::v202401::CapabilityPromotionState >(0)},
+        user_id_{::int64_t{0}} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR AgentCurrentState_AgentState::AgentCurrentState_AgentState(::_pbi::ConstantInitialized)
@@ -503,6 +504,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.promotion_state_),
         PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.facts_),
         PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.health_fingerprint_),
+        PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.user_id_),
         PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.mem_used_percent_),
         PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.mem_free_bytes_),
         PROTOBUF_FIELD_OFFSET(::kentik::kagent::v202401::AgentCurrentState_AgentState, _impl_.cpu_total_cores_),
@@ -527,6 +529,7 @@ const ::uint32_t
         ~0u,
         4,
         5,
+        ~0u,
         ~0u,
         ~0u,
         ~0u,
@@ -665,13 +668,13 @@ static const ::_pbi::MigrationSchema
         {16, 30, -1, sizeof(::kentik::kagent::v202401::AgentDesiredState_AgentState)},
         {36, 48, -1, sizeof(::kentik::kagent::v202401::AgentDesiredState)},
         {52, 62, -1, sizeof(::kentik::kagent::v202401::AgentCurrentState_AgentState_HealthFingerprintEntry_DoNotUse)},
-        {64, 99, -1, sizeof(::kentik::kagent::v202401::AgentCurrentState_AgentState)},
-        {126, 136, -1, sizeof(::kentik::kagent::v202401::AgentCurrentState)},
-        {138, 148, -1, sizeof(::kentik::kagent::v202401::OSMetadata_ReleaseMetadataEntry_DoNotUse)},
-        {150, -1, -1, sizeof(::kentik::kagent::v202401::OSMetadata)},
-        {163, 173, -1, sizeof(::kentik::kagent::v202401::CapabilityCurrentState_HealthFingerprintEntry_DoNotUse)},
-        {175, 209, -1, sizeof(::kentik::kagent::v202401::CapabilityCurrentState)},
-        {235, 245, -1, sizeof(::kentik::kagent::v202401::CapabilityFact)},
+        {64, 100, -1, sizeof(::kentik::kagent::v202401::AgentCurrentState_AgentState)},
+        {128, 138, -1, sizeof(::kentik::kagent::v202401::AgentCurrentState)},
+        {140, 150, -1, sizeof(::kentik::kagent::v202401::OSMetadata_ReleaseMetadataEntry_DoNotUse)},
+        {152, -1, -1, sizeof(::kentik::kagent::v202401::OSMetadata)},
+        {165, 175, -1, sizeof(::kentik::kagent::v202401::CapabilityCurrentState_HealthFingerprintEntry_DoNotUse)},
+        {177, 211, -1, sizeof(::kentik::kagent::v202401::CapabilityCurrentState)},
+        {237, 247, -1, sizeof(::kentik::kagent::v202401::CapabilityFact)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::kentik::kagent::v202401::_AgentDesiredState_CapabilityState_default_instance_._instance,
@@ -721,11 +724,11 @@ const char descriptor_table_protodef_kentik_2fkagent_2fv202401_2fagent_5fstate_2
     "Id\022B\n\007release\030\003 \001(\0132(.kentik.kagent.v202"
     "401.CapabilityReleaseR\007release\0225\n\006config"
     "\030\005 \001(\0132\035.kentik.kagent.v202401.ConfigR\006c"
-    "onfig\"\313\016\n\021AgentCurrentState\022I\n\005agent\030\002 \001"
+    "onfig\"\351\016\n\021AgentCurrentState\022I\n\005agent\030\002 \001"
     "(\01323.kentik.kagent.v202401.AgentCurrentS"
     "tate.AgentStateR\005agent\022Q\n\014capabilities\030\003"
     " \003(\0132-.kentik.kagent.v202401.CapabilityC"
-    "urrentStateR\014capabilities\032\227\r\n\nAgentState"
+    "urrentStateR\014capabilities\032\265\r\n\nAgentState"
     "\022\030\n\007version\030\001 \001(\tR\007version\022\033\n\tbundle_id\030"
     "\n \001(\tR\010bundleId\022\033\n\tconfig_id\030\013 \001(\tR\010conf"
     "igId\022%\n\016config_version\030\014 \001(\tR\rconfigVers"
@@ -755,96 +758,96 @@ const char descriptor_table_protodef_kentik_2fkagent_2fv202401_2fagent_5fstate_2
     "ts\022~\n\022health_fingerprint\030# \003(\0132J.kentik."
     "kagent.v202401.AgentCurrentState.AgentSt"
     "ate.HealthFingerprintEntryB\003\340A\003R\021healthF"
-    "ingerprint\022-\n\020mem_used_percent\030\024 \001(\001H\000R\016"
-    "memUsedPercent\210\001\001\022)\n\016mem_free_bytes\030\030 \001("
-    "\004H\001R\014memFreeBytes\210\001\001\022+\n\017cpu_total_cores\030"
-    "\031 \001(\rH\002R\rcpuTotalCores\210\001\001\022-\n\020cpu_used_pe"
-    "rcent\030\025 \001(\001H\003R\016cpuUsedPercent\210\001\001\022/\n\021disk"
-    "_used_percent\030\026 \001(\001H\004R\017diskUsedPercent\210\001"
-    "\001\022+\n\017disk_free_bytes\030\027 \001(\004H\005R\rdiskFreeBy"
-    "tes\210\001\001\032h\n\026HealthFingerprintEntry\022\020\n\003key\030"
-    "\001 \001(\tR\003key\0228\n\005value\030\002 \001(\0162\".kentik.monit"
-    "oring.v1.HealthStatusR\005value:\0028\001B\023\n\021_mem"
-    "_used_percentB\021\n\017_mem_free_bytesB\022\n\020_cpu"
-    "_total_coresB\023\n\021_cpu_used_percentB\024\n\022_di"
-    "sk_used_percentB\022\n\020_disk_free_bytes\"\223\002\n\n"
-    "OSMetadata\022\022\n\004name\030\001 \001(\tR\004name\022\026\n\006vendor"
-    "\030\002 \001(\tR\006vendor\022\030\n\007release\030\003 \001(\tR\007release"
-    "\022\030\n\007version\030\004 \001(\tR\007version\022a\n\020release_me"
-    "tadata\030\005 \003(\01326.kentik.kagent.v202401.OSM"
-    "etadata.ReleaseMetadataEntryR\017releaseMet"
-    "adata\032B\n\024ReleaseMetadataEntry\022\020\n\003key\030\001 \001"
-    "(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"\243\013\n\026Ca"
-    "pabilityCurrentState\022\022\n\004name\030\001 \001(\tR\004name"
-    "\022\030\n\007version\030\002 \001(\tR\007version\022\034\n\tinstalled\030"
-    "\003 \001(\010R\tinstalled\022\030\n\007running\030\004 \001(\010R\007runni"
-    "ng\022\033\n\tbundle_id\030\005 \001(\tR\010bundleId\022\032\n\010resta"
-    "rts\030\006 \001(\005R\010restarts\022-\n\020crash_loop_count\030"
-    "\020 \001(\005H\000R\016crashLoopCount\210\001\001\0221\n\022restart_lo"
-    "op_count\030\030 \001(\005H\001R\020restartLoopCount\210\001\001\022\035\n"
-    "\nlast_error\030\007 \001(\tR\tlastError\022\020\n\003pid\030\010 \001("
-    "\003R\003pid\022\033\n\tconfig_id\030\016 \001(\tR\010configId\022\031\n\010g"
-    "roup_id\030\022 \001(\tR\007groupId\022%\n\016config_version"
-    "\030\017 \001(\tR\rconfigVersion\022\036\n\nprivileges\030\021 \001("
-    "\tR\nprivileges\0229\n\nstarted_at\030\t \001(\0132\032.goog"
-    "le.protobuf.TimestampR\tstartedAt\0229\n\nstop"
-    "ped_at\030\n \001(\0132\032.google.protobuf.Timestamp"
-    "R\tstoppedAt\022I\n\006health\030\013 \001(\0162,.kentik.kag"
-    "ent.v202401.CapabilityHealthStateB\003\340A\003R\006"
-    "health\022P\n\thealth_v2\030\027 \001(\0162..kentik.kagen"
-    "t.v202401.CapabilityHealthStateV2B\003\340A\003R\010"
-    "healthV2\022\030\n\007enabled\030\014 \001(\010R\007enabled\022<\n\005st"
-    "ate\030\r \001(\0132&.kentik.kagent.v202312.Capabi"
-    "lityStateR\005state\022)\n\016cpu_used_cores\030\024 \001(\001"
-    "H\002R\014cpuUsedCores\210\001\001\022)\n\016mem_used_bytes\030\025 "
-    "\001(\004H\003R\014memUsedBytes\210\001\001\022E\n\tresources\030\026 \001("
-    "\0132\'.kentik.kagent.v202401.ProcessResourc"
-    "esR\tresources\022X\n\017promotion_state\030\031 \001(\0162/"
-    ".kentik.kagent.v202401.CapabilityPromoti"
-    "onStateR\016promotionState\022@\n\005facts\030\032 \003(\0132%"
-    ".kentik.kagent.v202401.CapabilityFactB\003\340"
-    "A\003R\005facts\022x\n\022health_fingerprint\030\033 \003(\0132D."
-    "kentik.kagent.v202401.CapabilityCurrentS"
-    "tate.HealthFingerprintEntryB\003\340A\003R\021health"
-    "Fingerprint\032h\n\026HealthFingerprintEntry\022\020\n"
-    "\003key\030\001 \001(\tR\003key\0228\n\005value\030\002 \001(\0162\".kentik."
-    "monitoring.v1.HealthStatusR\005value:\0028\001B\023\n"
-    "\021_crash_loop_countB\025\n\023_restart_loop_coun"
-    "tB\021\n\017_cpu_used_coresB\021\n\017_mem_used_bytes\""
-    "T\n\016CapabilityFact\022\022\n\004path\030\001 \001(\tR\004path\022.\n"
-    "\004fact\030\002 \001(\0132\032.kentik.monitoring.v1.FactR"
-    "\004fact*\303\001\n\030CapabilityPromotionState\022*\n&CA"
-    "PABILITY_PROMOTION_STATE_UNSPECIFIED\020\000\022\'"
-    "\n#CAPABILITY_PROMOTION_STATE_PROMOTED\020\001\022"
-    "&\n\"CAPABILITY_PROMOTION_STATE_PENDING\020\002\022"
-    "*\n&CAPABILITY_PROMOTION_STATE_ROLLED_BAC"
-    "K\020\003*\271\001\n\020AgentHealthState\022\"\n\036AGENT_HEALTH"
-    "_STATE_UNSPECIFIED\020\000\022\036\n\032AGENT_HEALTH_STA"
-    "TE_HEALTHY\020\001\022\037\n\033AGENT_HEALTH_STATE_DEGRA"
-    "DED\020\004\022 \n\034AGENT_HEALTH_STATE_UNHEALTHY\020\002\022"
-    "\036\n\032AGENT_HEALTH_STATE_OFFLINE\020\003*\330\001\n\025Capa"
-    "bilityHealthState\022\'\n#CAPABILITY_HEALTH_S"
-    "TATE_UNSPECIFIED\020\000\022#\n\037CAPABILITY_HEALTH_"
-    "STATE_HEALTHY\020\001\022$\n CAPABILITY_HEALTH_STA"
-    "TE_DEGRADED\020\004\022%\n!CAPABILITY_HEALTH_STATE"
-    "_UNHEALTHY\020\002\022$\n CAPABILITY_HEALTH_STATE_"
-    "DISABLED\020\003*\355\001\n\022AgentHealthStateV2\022%\n!AGE"
-    "NT_HEALTH_STATE_V2_UNSPECIFIED\020\000\022!\n\035AGEN"
-    "T_HEALTH_STATE_V2_HEALTHY\020d\022\"\n\035AGENT_HEA"
-    "LTH_STATE_V2_WARNING\020\310\001\022#\n\036AGENT_HEALTH_"
-    "STATE_V2_DEGRADED\020\254\002\022#\n\036AGENT_HEALTH_STA"
-    "TE_V2_CRITICAL\020\220\003\022\037\n\032AGENT_HEALTH_STATE_"
-    "V2_DOWN\020\364\003*\271\002\n\027CapabilityHealthStateV2\022*"
-    "\n&CAPABILITY_HEALTH_STATE_V2_UNSPECIFIED"
-    "\020\000\022\'\n#CAPABILITY_HEALTH_STATE_V2_DISABLE"
-    "D\020\001\022&\n\"CAPABILITY_HEALTH_STATE_V2_HEALTH"
-    "Y\020d\022\'\n\"CAPABILITY_HEALTH_STATE_V2_WARNIN"
-    "G\020\310\001\022(\n#CAPABILITY_HEALTH_STATE_V2_DEGRA"
-    "DED\020\254\002\022(\n#CAPABILITY_HEALTH_STATE_V2_CRI"
-    "TICAL\020\220\003\022$\n\037CAPABILITY_HEALTH_STATE_V2_D"
-    "OWN\020\364\003BIZGgithub.com/kentik/api-schema-p"
-    "ublic/gen/go/kentik/kagent/v202401;kagen"
-    "tb\006proto3"
+    "ingerprint\022\034\n\007user_id\030$ \001(\003B\003\340A\003R\006userId"
+    "\022-\n\020mem_used_percent\030\024 \001(\001H\000R\016memUsedPer"
+    "cent\210\001\001\022)\n\016mem_free_bytes\030\030 \001(\004H\001R\014memFr"
+    "eeBytes\210\001\001\022+\n\017cpu_total_cores\030\031 \001(\rH\002R\rc"
+    "puTotalCores\210\001\001\022-\n\020cpu_used_percent\030\025 \001("
+    "\001H\003R\016cpuUsedPercent\210\001\001\022/\n\021disk_used_perc"
+    "ent\030\026 \001(\001H\004R\017diskUsedPercent\210\001\001\022+\n\017disk_"
+    "free_bytes\030\027 \001(\004H\005R\rdiskFreeBytes\210\001\001\032h\n\026"
+    "HealthFingerprintEntry\022\020\n\003key\030\001 \001(\tR\003key"
+    "\0228\n\005value\030\002 \001(\0162\".kentik.monitoring.v1.H"
+    "ealthStatusR\005value:\0028\001B\023\n\021_mem_used_perc"
+    "entB\021\n\017_mem_free_bytesB\022\n\020_cpu_total_cor"
+    "esB\023\n\021_cpu_used_percentB\024\n\022_disk_used_pe"
+    "rcentB\022\n\020_disk_free_bytes\"\223\002\n\nOSMetadata"
+    "\022\022\n\004name\030\001 \001(\tR\004name\022\026\n\006vendor\030\002 \001(\tR\006ve"
+    "ndor\022\030\n\007release\030\003 \001(\tR\007release\022\030\n\007versio"
+    "n\030\004 \001(\tR\007version\022a\n\020release_metadata\030\005 \003"
+    "(\01326.kentik.kagent.v202401.OSMetadata.Re"
+    "leaseMetadataEntryR\017releaseMetadata\032B\n\024R"
+    "eleaseMetadataEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n"
+    "\005value\030\002 \001(\tR\005value:\0028\001\"\243\013\n\026CapabilityCu"
+    "rrentState\022\022\n\004name\030\001 \001(\tR\004name\022\030\n\007versio"
+    "n\030\002 \001(\tR\007version\022\034\n\tinstalled\030\003 \001(\010R\tins"
+    "talled\022\030\n\007running\030\004 \001(\010R\007running\022\033\n\tbund"
+    "le_id\030\005 \001(\tR\010bundleId\022\032\n\010restarts\030\006 \001(\005R"
+    "\010restarts\022-\n\020crash_loop_count\030\020 \001(\005H\000R\016c"
+    "rashLoopCount\210\001\001\0221\n\022restart_loop_count\030\030"
+    " \001(\005H\001R\020restartLoopCount\210\001\001\022\035\n\nlast_erro"
+    "r\030\007 \001(\tR\tlastError\022\020\n\003pid\030\010 \001(\003R\003pid\022\033\n\t"
+    "config_id\030\016 \001(\tR\010configId\022\031\n\010group_id\030\022 "
+    "\001(\tR\007groupId\022%\n\016config_version\030\017 \001(\tR\rco"
+    "nfigVersion\022\036\n\nprivileges\030\021 \001(\tR\nprivile"
+    "ges\0229\n\nstarted_at\030\t \001(\0132\032.google.protobu"
+    "f.TimestampR\tstartedAt\0229\n\nstopped_at\030\n \001"
+    "(\0132\032.google.protobuf.TimestampR\tstoppedA"
+    "t\022I\n\006health\030\013 \001(\0162,.kentik.kagent.v20240"
+    "1.CapabilityHealthStateB\003\340A\003R\006health\022P\n\t"
+    "health_v2\030\027 \001(\0162..kentik.kagent.v202401."
+    "CapabilityHealthStateV2B\003\340A\003R\010healthV2\022\030"
+    "\n\007enabled\030\014 \001(\010R\007enabled\022<\n\005state\030\r \001(\0132"
+    "&.kentik.kagent.v202312.CapabilityStateR"
+    "\005state\022)\n\016cpu_used_cores\030\024 \001(\001H\002R\014cpuUse"
+    "dCores\210\001\001\022)\n\016mem_used_bytes\030\025 \001(\004H\003R\014mem"
+    "UsedBytes\210\001\001\022E\n\tresources\030\026 \001(\0132\'.kentik"
+    ".kagent.v202401.ProcessResourcesR\tresour"
+    "ces\022X\n\017promotion_state\030\031 \001(\0162/.kentik.ka"
+    "gent.v202401.CapabilityPromotionStateR\016p"
+    "romotionState\022@\n\005facts\030\032 \003(\0132%.kentik.ka"
+    "gent.v202401.CapabilityFactB\003\340A\003R\005facts\022"
+    "x\n\022health_fingerprint\030\033 \003(\0132D.kentik.kag"
+    "ent.v202401.CapabilityCurrentState.Healt"
+    "hFingerprintEntryB\003\340A\003R\021healthFingerprin"
+    "t\032h\n\026HealthFingerprintEntry\022\020\n\003key\030\001 \001(\t"
+    "R\003key\0228\n\005value\030\002 \001(\0162\".kentik.monitoring"
+    ".v1.HealthStatusR\005value:\0028\001B\023\n\021_crash_lo"
+    "op_countB\025\n\023_restart_loop_countB\021\n\017_cpu_"
+    "used_coresB\021\n\017_mem_used_bytes\"T\n\016Capabil"
+    "ityFact\022\022\n\004path\030\001 \001(\tR\004path\022.\n\004fact\030\002 \001("
+    "\0132\032.kentik.monitoring.v1.FactR\004fact*\303\001\n\030"
+    "CapabilityPromotionState\022*\n&CAPABILITY_P"
+    "ROMOTION_STATE_UNSPECIFIED\020\000\022\'\n#CAPABILI"
+    "TY_PROMOTION_STATE_PROMOTED\020\001\022&\n\"CAPABIL"
+    "ITY_PROMOTION_STATE_PENDING\020\002\022*\n&CAPABIL"
+    "ITY_PROMOTION_STATE_ROLLED_BACK\020\003*\271\001\n\020Ag"
+    "entHealthState\022\"\n\036AGENT_HEALTH_STATE_UNS"
+    "PECIFIED\020\000\022\036\n\032AGENT_HEALTH_STATE_HEALTHY"
+    "\020\001\022\037\n\033AGENT_HEALTH_STATE_DEGRADED\020\004\022 \n\034A"
+    "GENT_HEALTH_STATE_UNHEALTHY\020\002\022\036\n\032AGENT_H"
+    "EALTH_STATE_OFFLINE\020\003*\330\001\n\025CapabilityHeal"
+    "thState\022\'\n#CAPABILITY_HEALTH_STATE_UNSPE"
+    "CIFIED\020\000\022#\n\037CAPABILITY_HEALTH_STATE_HEAL"
+    "THY\020\001\022$\n CAPABILITY_HEALTH_STATE_DEGRADE"
+    "D\020\004\022%\n!CAPABILITY_HEALTH_STATE_UNHEALTHY"
+    "\020\002\022$\n CAPABILITY_HEALTH_STATE_DISABLED\020\003"
+    "*\355\001\n\022AgentHealthStateV2\022%\n!AGENT_HEALTH_"
+    "STATE_V2_UNSPECIFIED\020\000\022!\n\035AGENT_HEALTH_S"
+    "TATE_V2_HEALTHY\020d\022\"\n\035AGENT_HEALTH_STATE_"
+    "V2_WARNING\020\310\001\022#\n\036AGENT_HEALTH_STATE_V2_D"
+    "EGRADED\020\254\002\022#\n\036AGENT_HEALTH_STATE_V2_CRIT"
+    "ICAL\020\220\003\022\037\n\032AGENT_HEALTH_STATE_V2_DOWN\020\364\003"
+    "*\271\002\n\027CapabilityHealthStateV2\022*\n&CAPABILI"
+    "TY_HEALTH_STATE_V2_UNSPECIFIED\020\000\022\'\n#CAPA"
+    "BILITY_HEALTH_STATE_V2_DISABLED\020\001\022&\n\"CAP"
+    "ABILITY_HEALTH_STATE_V2_HEALTHY\020d\022\'\n\"CAP"
+    "ABILITY_HEALTH_STATE_V2_WARNING\020\310\001\022(\n#CA"
+    "PABILITY_HEALTH_STATE_V2_DEGRADED\020\254\002\022(\n#"
+    "CAPABILITY_HEALTH_STATE_V2_CRITICAL\020\220\003\022$"
+    "\n\037CAPABILITY_HEALTH_STATE_V2_DOWN\020\364\003BIZG"
+    "github.com/kentik/api-schema-public/gen/"
+    "go/kentik/kagent/v202401;kagentb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_kentik_2fkagent_2fv202401_2fagent_5fstate_2eproto_deps[12] =
     {
@@ -865,7 +868,7 @@ static ::absl::once_flag descriptor_table_kentik_2fkagent_2fv202401_2fagent_5fst
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_kentik_2fkagent_2fv202401_2fagent_5fstate_2eproto = {
     false,
     false,
-    6249,
+    6279,
     descriptor_table_protodef_kentik_2fkagent_2fv202401_2fagent_5fstate_2eproto,
     "kentik/kagent/v202401/agent_state.proto",
     &descriptor_table_kentik_2fkagent_2fv202401_2fagent_5fstate_2eproto_once,
@@ -2318,9 +2321,9 @@ AgentCurrentState_AgentState::AgentCurrentState_AgentState(
                offsetof(Impl_, pid_),
            reinterpret_cast<const char *>(&from._impl_) +
                offsetof(Impl_, pid_),
-           offsetof(Impl_, promotion_state_) -
+           offsetof(Impl_, user_id_) -
                offsetof(Impl_, pid_) +
-               sizeof(Impl_::promotion_state_));
+               sizeof(Impl_::user_id_));
 
   // @@protoc_insertion_point(copy_constructor:kentik.kagent.v202401.AgentCurrentState.AgentState)
 }
@@ -2345,9 +2348,9 @@ inline void AgentCurrentState_AgentState::SharedCtor(::_pb::Arena* arena) {
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, last_seen_),
            0,
-           offsetof(Impl_, promotion_state_) -
+           offsetof(Impl_, user_id_) -
                offsetof(Impl_, last_seen_) +
-               sizeof(Impl_::promotion_state_));
+               sizeof(Impl_::user_id_));
 }
 AgentCurrentState_AgentState::~AgentCurrentState_AgentState() {
   // @@protoc_insertion_point(destructor:kentik.kagent.v202401.AgentCurrentState.AgentState)
@@ -2431,15 +2434,15 @@ const ::google::protobuf::internal::ClassData* AgentCurrentState_AgentState::Get
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 27, 8, 208, 7> AgentCurrentState_AgentState::_table_ = {
+const ::_pbi::TcParseTable<5, 28, 8, 208, 7> AgentCurrentState_AgentState::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_._has_bits_),
     0, // no _extensions_
-    35, 248,  // max_field_number, fast_idx_mask
+    36, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
     503808000,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    27,  // num_field_entries
+    28,  // num_field_entries
     8,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
@@ -2535,7 +2538,7 @@ const ::_pbi::TcParseTable<5, 27, 8, 208, 7> AgentCurrentState_AgentState::_tabl
      {506, 5, 5, PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_.host_resources_)}},
   }}, {{
     33, 0, 1,
-    65528, 24,
+    65520, 24,
     65535, 65535
   }}, {{
     // string version = 1 [json_name = "version"];
@@ -2619,6 +2622,9 @@ const ::_pbi::TcParseTable<5, 27, 8, 208, 7> AgentCurrentState_AgentState::_tabl
     // map<string, .kentik.monitoring.v1.HealthStatus> health_fingerprint = 35 [json_name = "healthFingerprint", (.google.api.field_behavior) = OUTPUT_ONLY];
     {PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_.health_fingerprint_), -1, 7,
     (0 | ::_fl::kFcRepeated | ::_fl::kMap)},
+    // int64 user_id = 36 [json_name = "userId", (.google.api.field_behavior) = OUTPUT_ONLY];
+    {PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_.user_id_), -1, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kInt64)},
   }}, {{
     {::_pbi::TcParser::GetTable<::google::protobuf::Timestamp>()},
     {::_pbi::TcParser::GetTable<::google::protobuf::Duration>()},
@@ -2706,8 +2712,8 @@ PROTOBUF_NOINLINE void AgentCurrentState_AgentState::Clear() {
         reinterpret_cast<char*>(&_impl_.cpu_used_percent_)) + sizeof(_impl_.mem_free_bytes_));
   }
   ::memset(&_impl_.health_v2_, 0, static_cast<::size_t>(
-      reinterpret_cast<char*>(&_impl_.promotion_state_) -
-      reinterpret_cast<char*>(&_impl_.health_v2_)) + sizeof(_impl_.promotion_state_));
+      reinterpret_cast<char*>(&_impl_.user_id_) -
+      reinterpret_cast<char*>(&_impl_.health_v2_)) + sizeof(_impl_.user_id_));
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -2950,6 +2956,13 @@ PROTOBUF_NOINLINE void AgentCurrentState_AgentState::Clear() {
             }
           }
 
+          // int64 user_id = 36 [json_name = "userId", (.google.api.field_behavior) = OUTPUT_ONLY];
+          if (this_._internal_user_id() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteInt64ToArray(
+                36, this_._internal_user_id(), target);
+          }
+
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
             target =
                 ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -3127,6 +3140,11 @@ PROTOBUF_NOINLINE void AgentCurrentState_AgentState::Clear() {
               total_size += 2 +
                             ::_pbi::WireFormatLite::EnumSize(this_._internal_promotion_state());
             }
+            // int64 user_id = 36 [json_name = "userId", (.google.api.field_behavior) = OUTPUT_ONLY];
+            if (this_._internal_user_id() != 0) {
+              total_size += 2 + ::_pbi::WireFormatLite::Int64Size(
+                                              this_._internal_user_id());
+            }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
                                                      &this_._impl_._cached_size_);
@@ -3262,6 +3280,9 @@ void AgentCurrentState_AgentState::MergeImpl(::google::protobuf::MessageLite& to
   if (from._internal_promotion_state() != 0) {
     _this->_impl_.promotion_state_ = from._impl_.promotion_state_;
   }
+  if (from._internal_user_id() != 0) {
+    _this->_impl_.user_id_ = from._impl_.user_id_;
+  }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -3292,8 +3313,8 @@ void AgentCurrentState_AgentState::InternalSwap(AgentCurrentState_AgentState* PR
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.privileges_, &other->_impl_.privileges_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.supervisor_version_, &other->_impl_.supervisor_version_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_.promotion_state_)
-      + sizeof(AgentCurrentState_AgentState::_impl_.promotion_state_)
+      PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_.user_id_)
+      + sizeof(AgentCurrentState_AgentState::_impl_.user_id_)
       - PROTOBUF_FIELD_OFFSET(AgentCurrentState_AgentState, _impl_.last_seen_)>(
           reinterpret_cast<char*>(&_impl_.last_seen_),
           reinterpret_cast<char*>(&other->_impl_.last_seen_));

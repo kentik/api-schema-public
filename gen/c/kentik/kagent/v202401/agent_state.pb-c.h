@@ -306,6 +306,10 @@ struct  Kentik__Kagent__V202401__AgentCurrentState__AgentState
    */
   size_t n_health_fingerprint;
   Kentik__Kagent__V202401__AgentCurrentState__AgentState__HealthFingerprintEntry **health_fingerprint;
+  /*
+   * The user that api-auth authenticated and authorized on the last state report of the agent.
+   */
+  int64_t user_id;
   Kentik__Kagent__V202401__AgentCurrentState__AgentState__MemUsedPercentCase _mem_used_percent_case;
   union {
     /*
@@ -351,7 +355,7 @@ struct  Kentik__Kagent__V202401__AgentCurrentState__AgentState
 };
 #define KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE__INIT \
  { PROTOBUF_C_MESSAGE_INIT (&kentik__kagent__v202401__agent_current_state__agent_state__descriptor) \
-    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, (char *)protobuf_c_empty_string, NULL, (char *)protobuf_c_empty_string, 0, NULL, NULL, KENTIK__KAGENT__V202401__AGENT_HEALTH_STATE__AGENT_HEALTH_STATE_UNSPECIFIED, KENTIK__KAGENT__V202401__AGENT_HEALTH_STATE_V2__AGENT_HEALTH_STATE_V2_UNSPECIFIED, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, NULL, KENTIK__KAGENT__V202401__CAPABILITY_PROMOTION_STATE__CAPABILITY_PROMOTION_STATE_UNSPECIFIED, 0,NULL, 0,NULL, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___MEM_USED_PERCENT__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___MEM_FREE_BYTES__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___CPU_TOTAL_CORES__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___CPU_USED_PERCENT__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___DISK_USED_PERCENT__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___DISK_FREE_BYTES__NOT_SET, {0} }
+    , (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, (char *)protobuf_c_empty_string, NULL, (char *)protobuf_c_empty_string, 0, NULL, NULL, KENTIK__KAGENT__V202401__AGENT_HEALTH_STATE__AGENT_HEALTH_STATE_UNSPECIFIED, KENTIK__KAGENT__V202401__AGENT_HEALTH_STATE_V2__AGENT_HEALTH_STATE_V2_UNSPECIFIED, (char *)protobuf_c_empty_string, (char *)protobuf_c_empty_string, NULL, NULL, KENTIK__KAGENT__V202401__CAPABILITY_PROMOTION_STATE__CAPABILITY_PROMOTION_STATE_UNSPECIFIED, 0,NULL, 0,NULL, 0, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___MEM_USED_PERCENT__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___MEM_FREE_BYTES__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___CPU_TOTAL_CORES__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___CPU_USED_PERCENT__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___DISK_USED_PERCENT__NOT_SET, {0}, KENTIK__KAGENT__V202401__AGENT_CURRENT_STATE__AGENT_STATE___DISK_FREE_BYTES__NOT_SET, {0} }
 
 
 struct  Kentik__Kagent__V202401__AgentCurrentState

@@ -1064,6 +1064,7 @@ class AgentCurrentState_AgentState final : public ::google::protobuf::Message
     kMemFreeBytesFieldNumber = 24,
     kHealthV2FieldNumber = 32,
     kPromotionStateFieldNumber = 33,
+    kUserIdFieldNumber = 36,
   };
   // repeated .kentik.kagent.v202401.CapabilityFact facts = 34 [json_name = "facts", (.google.api.field_behavior) = OUTPUT_ONLY];
   int facts_size() const;
@@ -1437,12 +1438,22 @@ class AgentCurrentState_AgentState final : public ::google::protobuf::Message
   void _internal_set_promotion_state(::kentik::kagent::v202401::CapabilityPromotionState value);
 
   public:
+  // int64 user_id = 36 [json_name = "userId", (.google.api.field_behavior) = OUTPUT_ONLY];
+  void clear_user_id() ;
+  ::int64_t user_id() const;
+  void set_user_id(::int64_t value);
+
+  private:
+  ::int64_t _internal_user_id() const;
+  void _internal_set_user_id(::int64_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:kentik.kagent.v202401.AgentCurrentState.AgentState)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      5, 27, 8,
+      5, 28, 8,
       208, 7>
       _table_;
 
@@ -1492,6 +1503,7 @@ class AgentCurrentState_AgentState final : public ::google::protobuf::Message
     ::uint64_t mem_free_bytes_;
     int health_v2_;
     int promotion_state_;
+    ::int64_t user_id_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -5237,6 +5249,28 @@ inline ::google::protobuf::Map<std::string, ::kentik::monitoring::v1::HealthStat
 inline ::google::protobuf::Map<std::string, ::kentik::monitoring::v1::HealthStatus>* AgentCurrentState_AgentState::mutable_health_fingerprint() ABSL_ATTRIBUTE_LIFETIME_BOUND {
   // @@protoc_insertion_point(field_mutable_map:kentik.kagent.v202401.AgentCurrentState.AgentState.health_fingerprint)
   return _internal_mutable_health_fingerprint();
+}
+
+// int64 user_id = 36 [json_name = "userId", (.google.api.field_behavior) = OUTPUT_ONLY];
+inline void AgentCurrentState_AgentState::clear_user_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.user_id_ = ::int64_t{0};
+}
+inline ::int64_t AgentCurrentState_AgentState::user_id() const {
+  // @@protoc_insertion_point(field_get:kentik.kagent.v202401.AgentCurrentState.AgentState.user_id)
+  return _internal_user_id();
+}
+inline void AgentCurrentState_AgentState::set_user_id(::int64_t value) {
+  _internal_set_user_id(value);
+  // @@protoc_insertion_point(field_set:kentik.kagent.v202401.AgentCurrentState.AgentState.user_id)
+}
+inline ::int64_t AgentCurrentState_AgentState::_internal_user_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.user_id_;
+}
+inline void AgentCurrentState_AgentState::_internal_set_user_id(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.user_id_ = value;
 }
 
 // optional double mem_used_percent = 20 [json_name = "memUsedPercent"];

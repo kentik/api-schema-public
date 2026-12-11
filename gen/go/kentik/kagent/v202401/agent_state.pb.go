@@ -995,14 +995,16 @@ type AgentCurrentState_AgentState struct {
 	Facts []*CapabilityFact `protobuf:"bytes,34,rep,name=facts,proto3" json:"facts,omitempty"`
 	// The unhealthy parts of the kagent capability. See CapabilityCurrentState.health_fingerprint.
 	HealthFingerprint map[string]v1.HealthStatus `protobuf:"bytes,35,rep,name=health_fingerprint,json=healthFingerprint,proto3" json:"health_fingerprint,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=kentik.monitoring.v1.HealthStatus"`
-	MemUsedPercent    *float64                   `protobuf:"fixed64,20,opt,name=mem_used_percent,json=memUsedPercent,proto3,oneof" json:"mem_used_percent,omitempty"`    // deprecated
-	MemFreeBytes      *uint64                    `protobuf:"varint,24,opt,name=mem_free_bytes,json=memFreeBytes,proto3,oneof" json:"mem_free_bytes,omitempty"`           // deprecated
-	CpuTotalCores     *uint32                    `protobuf:"varint,25,opt,name=cpu_total_cores,json=cpuTotalCores,proto3,oneof" json:"cpu_total_cores,omitempty"`        // deprecated
-	CpuUsedPercent    *float64                   `protobuf:"fixed64,21,opt,name=cpu_used_percent,json=cpuUsedPercent,proto3,oneof" json:"cpu_used_percent,omitempty"`    // deprecated
-	DiskUsedPercent   *float64                   `protobuf:"fixed64,22,opt,name=disk_used_percent,json=diskUsedPercent,proto3,oneof" json:"disk_used_percent,omitempty"` // deprecated
-	DiskFreeBytes     *uint64                    `protobuf:"varint,23,opt,name=disk_free_bytes,json=diskFreeBytes,proto3,oneof" json:"disk_free_bytes,omitempty"`        // deprecated
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// The user that api-auth authenticated and authorized on the last state report of the agent.
+	UserId          int64    `protobuf:"varint,36,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	MemUsedPercent  *float64 `protobuf:"fixed64,20,opt,name=mem_used_percent,json=memUsedPercent,proto3,oneof" json:"mem_used_percent,omitempty"`    // deprecated
+	MemFreeBytes    *uint64  `protobuf:"varint,24,opt,name=mem_free_bytes,json=memFreeBytes,proto3,oneof" json:"mem_free_bytes,omitempty"`           // deprecated
+	CpuTotalCores   *uint32  `protobuf:"varint,25,opt,name=cpu_total_cores,json=cpuTotalCores,proto3,oneof" json:"cpu_total_cores,omitempty"`        // deprecated
+	CpuUsedPercent  *float64 `protobuf:"fixed64,21,opt,name=cpu_used_percent,json=cpuUsedPercent,proto3,oneof" json:"cpu_used_percent,omitempty"`    // deprecated
+	DiskUsedPercent *float64 `protobuf:"fixed64,22,opt,name=disk_used_percent,json=diskUsedPercent,proto3,oneof" json:"disk_used_percent,omitempty"` // deprecated
+	DiskFreeBytes   *uint64  `protobuf:"varint,23,opt,name=disk_free_bytes,json=diskFreeBytes,proto3,oneof" json:"disk_free_bytes,omitempty"`        // deprecated
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AgentCurrentState_AgentState) Reset() {
@@ -1182,6 +1184,13 @@ func (x *AgentCurrentState_AgentState) GetHealthFingerprint() map[string]v1.Heal
 	return nil
 }
 
+func (x *AgentCurrentState_AgentState) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
 func (x *AgentCurrentState_AgentState) GetMemUsedPercent() float64 {
 	if x != nil && x.MemUsedPercent != nil {
 		return *x.MemUsedPercent
@@ -1248,10 +1257,10 @@ const file_kentik_kagent_v202401_agent_state_proto_rawDesc = "" +
 	"\tbundle_id\x18\x04 \x01(\tR\bbundleId\x12\x1b\n" +
 	"\tconfig_id\x18\x06 \x01(\tR\bconfigId\x12B\n" +
 	"\arelease\x18\x03 \x01(\v2(.kentik.kagent.v202401.CapabilityReleaseR\arelease\x125\n" +
-	"\x06config\x18\x05 \x01(\v2\x1d.kentik.kagent.v202401.ConfigR\x06config\"\xcb\x0e\n" +
+	"\x06config\x18\x05 \x01(\v2\x1d.kentik.kagent.v202401.ConfigR\x06config\"\xe9\x0e\n" +
 	"\x11AgentCurrentState\x12I\n" +
 	"\x05agent\x18\x02 \x01(\v23.kentik.kagent.v202401.AgentCurrentState.AgentStateR\x05agent\x12Q\n" +
-	"\fcapabilities\x18\x03 \x03(\v2-.kentik.kagent.v202401.CapabilityCurrentStateR\fcapabilities\x1a\x97\r\n" +
+	"\fcapabilities\x18\x03 \x03(\v2-.kentik.kagent.v202401.CapabilityCurrentStateR\fcapabilities\x1a\xb5\r\n" +
 	"\n" +
 	"AgentState\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x1b\n" +
@@ -1279,7 +1288,8 @@ const file_kentik_kagent_v202401_agent_state_proto_rawDesc = "" +
 	"\x0ehost_resources\x18\x1f \x01(\v2$.kentik.kagent.v202401.HostResourcesR\rhostResources\x12]\n" +
 	"\x0fpromotion_state\x18! \x01(\x0e2/.kentik.kagent.v202401.CapabilityPromotionStateB\x03\xe0A\x03R\x0epromotionState\x12@\n" +
 	"\x05facts\x18\" \x03(\v2%.kentik.kagent.v202401.CapabilityFactB\x03\xe0A\x03R\x05facts\x12~\n" +
-	"\x12health_fingerprint\x18# \x03(\v2J.kentik.kagent.v202401.AgentCurrentState.AgentState.HealthFingerprintEntryB\x03\xe0A\x03R\x11healthFingerprint\x12-\n" +
+	"\x12health_fingerprint\x18# \x03(\v2J.kentik.kagent.v202401.AgentCurrentState.AgentState.HealthFingerprintEntryB\x03\xe0A\x03R\x11healthFingerprint\x12\x1c\n" +
+	"\auser_id\x18$ \x01(\x03B\x03\xe0A\x03R\x06userId\x12-\n" +
 	"\x10mem_used_percent\x18\x14 \x01(\x01H\x00R\x0ememUsedPercent\x88\x01\x01\x12)\n" +
 	"\x0emem_free_bytes\x18\x18 \x01(\x04H\x01R\fmemFreeBytes\x88\x01\x01\x12+\n" +
 	"\x0fcpu_total_cores\x18\x19 \x01(\rH\x02R\rcpuTotalCores\x88\x01\x01\x12-\n" +

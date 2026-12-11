@@ -576,7 +576,7 @@ const ProtobufCMessageDescriptor kentik__kagent__v202401__agent_current_state__a
   (ProtobufCMessageInit) kentik__kagent__v202401__agent_current_state__agent_state__health_fingerprint_entry__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor kentik__kagent__v202401__agent_current_state__agent_state__field_descriptors[27] =
+static const ProtobufCFieldDescriptor kentik__kagent__v202401__agent_current_state__agent_state__field_descriptors[28] =
 {
   {
     "version",
@@ -902,6 +902,18 @@ static const ProtobufCFieldDescriptor kentik__kagent__v202401__agent_current_sta
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "user_id",
+    36,
+    PROTOBUF_C_LABEL_NONE,
+    PROTOBUF_C_TYPE_INT64,
+    0,   /* quantifier_offset */
+    offsetof(Kentik__Kagent__V202401__AgentCurrentState__AgentState, user_id),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned kentik__kagent__v202401__agent_current_state__agent_state__field_indices_by_name[] = {
   9,   /* field[9] = bundle_id */
@@ -930,6 +942,7 @@ static const unsigned kentik__kagent__v202401__agent_current_state__agent_state_
   21,   /* field[21] = resources */
   6,   /* field[6] = started_at */
   14,   /* field[14] = supervisor_version */
+  27,   /* field[27] = user_id */
   0,   /* field[0] = version */
 };
 static const ProtobufCIntRange kentik__kagent__v202401__agent_current_state__agent_state__number_ranges[3 + 1] =
@@ -937,7 +950,7 @@ static const ProtobufCIntRange kentik__kagent__v202401__agent_current_state__age
   { 1, 0 },
   { 20, 15 },
   { 30, 21 },
-  { 0, 27 }
+  { 0, 28 }
 };
 const ProtobufCMessageDescriptor kentik__kagent__v202401__agent_current_state__agent_state__descriptor =
 {
@@ -947,7 +960,7 @@ const ProtobufCMessageDescriptor kentik__kagent__v202401__agent_current_state__a
   "Kentik__Kagent__V202401__AgentCurrentState__AgentState",
   "kentik.kagent.v202401",
   sizeof(Kentik__Kagent__V202401__AgentCurrentState__AgentState),
-  27,
+  28,
   kentik__kagent__v202401__agent_current_state__agent_state__field_descriptors,
   kentik__kagent__v202401__agent_current_state__agent_state__field_indices_by_name,
   3,  kentik__kagent__v202401__agent_current_state__agent_state__number_ranges,

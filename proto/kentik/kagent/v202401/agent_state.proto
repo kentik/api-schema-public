@@ -68,6 +68,8 @@ message AgentCurrentState {
     repeated CapabilityFact facts = 34 [(google.api.field_behavior) = OUTPUT_ONLY];
     // The unhealthy parts of the kagent capability. See CapabilityCurrentState.health_fingerprint.
     map<string, kentik.monitoring.v1.HealthStatus> health_fingerprint = 35 [(google.api.field_behavior) = OUTPUT_ONLY];
+    // The user that api-auth authenticated and authorized on the last state report of the agent.
+    int64 user_id = 36 [(google.api.field_behavior) = OUTPUT_ONLY];
     optional double mem_used_percent = 20; // deprecated
     optional uint64 mem_free_bytes = 24; // deprecated
     optional uint32 cpu_total_cores = 25; // deprecated
