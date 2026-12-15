@@ -1,0 +1,191 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Synthetics Agent API",
+    "description": "# Overview\nThe Synthetics Agent API manages private ksynth agents. It currently migrates a private ksynth agent to the ksynth capability of a Universal Agent, so the tests, history and ID of the existing ksynth agent are kept.\n\n### Key Features\n* Migrate a private ksynth agent onto a new ksynth agent without reassigning its tests\n* Preview a migration (dry run) and list the tests that could not run after it\n\n### Protocols\nEach method can be called through any of these protocols:\n* REST: the HTTP paths documented below\n* gRPC and gRPC-Web\n* [Connect](https://connectrpc.com/docs/protocol): unary HTTP POST to `/kentik.synthetics.v20261005alpha1.SyntheticsAgentService/<Method>` with an `application/json` or `application/proto` body\n\n",
+    "version": "v20261005alpha1",
+    "contact": {
+      "name": "Kentik API Engineering",
+      "url": "https://github.com/kentik/api-schema-public"
+    }
+  },
+  "tags": [
+    {
+      "name": "SyntheticsAgentService"
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/synthetics/v20261005alpha1/agents/migrate": {
+      "post": {
+        "summary": "Migrate a private ksynth agent to another private ksynth agent",
+        "description": "Moves a private ksynth agent to run on another private ksynth agent instance. The ID, tests and history of `old_agent` are kept, so its history is undisturbed, and from then on it runs on the ksynth agent instance of `new_agent`. For example, a legacy private ksynth agent (`old_agent`) moving to the ksynth capability of a Universal Agent (`new_agent`). Both IDs are ksynth agent IDs (as in `Agent.id`), not Universal Agent IDs, and both agents must be private ksynth agents of the company. The call is synchronous and returns when the migration is done.\n\nBefore anything is changed, the tests of `old_agent` are checked against the ksynth agent as it would be after the migration, with the same rules that apply when a test is created or updated. What happens when some of them could not run depends on `dry_run`:\n* With `dry_run` true, the call returns OK and lists those tests in `incompatible_tests`. This is a preview; nothing is changed.\n* With `dry_run` false, the call fails (INVALID_ARGUMENT, HTTP 400) and nothing is changed. The error message summarizes the tests that could not run. Set `skip_test_validation` to migrate anyway.\n\nThe call also fails if a ksynth agent does not exist or is not a private ksynth agent of the company (NOT_FOUND, HTTP 404), if both IDs are the same, or if a ksynth agent is not in a state that allows migration, such as a `new_agent` that is used by a test or that is not the ksynth capability of a Universal Agent (INVALID_ARGUMENT, HTTP 400). When the migration is done but the ksynth capability of the Universal Agent could not be restarted, the call succeeds with `restart_required` set, and the capability should be restarted.",
+        "operationId": "MigratePrivateAgent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v20261005alpha1MigratePrivateAgentResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v20261005alpha1MigratePrivateAgentRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SyntheticsAgentService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v20261005alpha1IncompatibleTest": {
+      "type": "object",
+      "properties": {
+        "testId": {
+          "type": "string",
+          "description": "ID of the test."
+        },
+        "testName": {
+          "type": "string",
+          "description": "Name of the test."
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Why the test could not run on the migrated ksynth agent, in plain text."
+        }
+      },
+      "description": "A test of `old_agent` that could not run on the migrated ksynth agent.\n\nIncompatibleTest"
+    },
+    "v20261005alpha1MigratePrivateAgentRequest": {
+      "type": "object",
+      "properties": {
+        "oldAgent": {
+          "type": "string",
+          "description": "ID of the private ksynth agent that keeps its ID, tests and history, and from then on runs on the ksynth agent instance of `new_agent`. This is the ksynth agent ID, as returned in `Agent.id` by `ListAgents` and `GetAgent`, not a Universal Agent ID. Must be a private ksynth agent of the company, with status OK. Must differ from `new_agent`."
+        },
+        "newAgent": {
+          "type": "string",
+          "description": "ID of the private ksynth agent instance that `old_agent` will run on, typically the ksynth capability of a Universal Agent. This is the ksynth agent ID of that capability, as returned in `Agent.id`, not the Universal Agent ID. Must be a private ksynth agent of the company, with status OK or WAIT, and must not be used by any active or paused test."
+        },
+        "keepPrivateIps": {
+          "type": "boolean",
+          "description": "When true, the migrated ksynth agent keeps the private IP addresses of `old_agent`, for example when both ksynth agents run on the same machine. When false (the default), its private IP addresses come from `new_agent`. Public IP addresses always come from `new_agent`."
+        },
+        "skipTestValidation": {
+          "type": "boolean",
+          "description": "When true, migrates even if some tests of `old_agent` cannot run on the migrated ksynth agent. Only that check is skipped: the checks on the ksynth agents themselves are always made. When false (the default), the migration is blocked if any such test exists."
+        },
+        "dryRun": {
+          "type": "boolean",
+          "description": "When true, validates the migration and changes nothing. Tests that could not run on the migrated ksynth agent are returned in `incompatible_tests`, unless `skip_test_validation` is true, which skips that check in a dry run too."
+        }
+      },
+      "title": "MigratePrivateAgentRequest",
+      "required": [
+        "oldAgent",
+        "newAgent"
+      ]
+    },
+    "v20261005alpha1MigratePrivateAgentResponse": {
+      "type": "object",
+      "properties": {
+        "agentId": {
+          "type": "string",
+          "description": "ID of the migrated ksynth agent: the `old_agent` of the request."
+        },
+        "dryRun": {
+          "type": "boolean",
+          "description": "True if the request was a dry run, so nothing was changed."
+        },
+        "restartRequired": {
+          "type": "boolean",
+          "description": "Present, and true, only when the migration is done but restarting the ksynth capability of the Universal Agent failed. The capability should be restarted."
+        },
+        "incompatibleTests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v20261005alpha1IncompatibleTest"
+          },
+          "description": "Only for a dry run: the tests of `old_agent` that could not run on the migrated ksynth agent, newest first. Empty when every test can run, or when `skip_test_validation` is true, in which case the tests are not checked."
+        }
+      },
+      "title": "MigratePrivateAgentResponse"
+    }
+  },
+  "securityDefinitions": {
+    "email": {
+      "type": "apiKey",
+      "name": "X-CH-Auth-Email",
+      "in": "header"
+    },
+    "token": {
+      "type": "apiKey",
+      "name": "X-CH-Auth-API-Token",
+      "in": "header"
+    }
+  },
+  "security": [
+    {
+      "email": [],
+      "token": []
+    }
+  ],
+  "externalDocs": {
+    "description": "Kentik Knowledge Base",
+    "url": "https://kb.kentik.com/"
+  }
+}

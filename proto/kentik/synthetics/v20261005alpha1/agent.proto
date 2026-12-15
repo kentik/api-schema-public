@@ -1,0 +1,194 @@
+// Synthetics private ksynth agent operations (alpha).
+
+syntax = "proto3";
+
+package kentik.synthetics.v20261005alpha1;
+option go_package = "github.com/kentik/api-schema-public/gen/go/kentik/synthetics/v20261005alpha1;synthetics";
+
+import "google/api/annotations.proto";
+import "google/api/client.proto";
+import "google/api/field_behavior.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+import "kentik/core/v202303/annotations.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "Synthetics Agent API"
+    version: "v20261005alpha1"
+    contact: {
+      name: "Kentik API Engineering"
+      url: "https://github.com/kentik/api-schema-public"
+    }
+    description:
+        "# Overview\n"
+            "The Synthetics Agent API manages private ksynth agents. It currently migrates a private ksynth agent "
+            "to the ksynth capability of a Universal Agent, so the tests, history and ID of the existing ksynth agent are kept.\n"
+            "\n"
+            "### Key Features\n"
+            "* Migrate a private ksynth agent onto a new ksynth agent without reassigning its tests\n"
+            "* Preview a migration (dry run) and list the tests that could not run after it\n"
+            "\n"
+            "### Protocols\n"
+            "Each method can be called through any of these protocols:\n"
+            "* REST: the HTTP paths documented below\n"
+            "* gRPC and gRPC-Web\n"
+            "* [Connect](https://connectrpc.com/docs/protocol): unary HTTP POST to "
+            "`/kentik.synthetics.v20261005alpha1.SyntheticsAgentService/<Method>` with an "
+            "`application/json` or `application/proto` body\n"
+            "\n"
+  }
+  external_docs: {
+    url: "https://kb.kentik.com/"
+    description: "Kentik Knowledge Base"
+  }
+  schemes: HTTPS
+  consumes: "application/json"
+  produces: "application/json"
+  security_definitions: {
+    security: {
+      key: "email"
+      value: {
+        type: TYPE_API_KEY
+        in: IN_HEADER
+        name: "X-CH-Auth-Email"
+      }
+    }
+    security: {
+      key: "token"
+      value: {
+        type: TYPE_API_KEY
+        in: IN_HEADER
+        name: "X-CH-Auth-API-Token"
+      }
+    }
+  }
+  security: {
+    security_requirement: {
+      key: "email"
+      value: {}
+    }
+    security_requirement: {
+      key: "token"
+      value: {}
+    }
+  }
+};
+
+// {{.Name}}
+message MigratePrivateAgentRequest {
+  string old_agent = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "ID of the private ksynth agent that keeps its ID, tests and history, and from then on runs on the ksynth agent instance of `new_agent`. This is the ksynth agent ID, as returned in `Agent.id` by `ListAgents` and `GetAgent`, not a Universal Agent ID. Must be a private ksynth agent of the company, with status OK. Must differ from `new_agent`."
+    }
+  ];
+  string new_agent = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "ID of the private ksynth agent instance that `old_agent` will run on, typically the ksynth capability of a Universal Agent. This is the ksynth agent ID of that capability, as returned in `Agent.id`, not the Universal Agent ID. Must be a private ksynth agent of the company, with status OK or WAIT, and must not be used by any active or paused test."
+    }
+  ];
+  bool keep_private_ips = 3 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "When true, the migrated ksynth agent keeps the private IP addresses of `old_agent`, for example when both ksynth agents run on the same machine. When false (the default), its private IP addresses come from `new_agent`. Public IP addresses always come from `new_agent`."
+    }
+  ];
+  bool skip_test_validation = 4 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "When true, migrates even if some tests of `old_agent` cannot run on the migrated ksynth agent. Only that check is skipped: the checks on the ksynth agents themselves are always made. When false (the default), the migration is blocked if any such test exists."
+    }
+  ];
+  bool dry_run = 5 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "When true, validates the migration and changes nothing. Tests that could not run on the migrated ksynth agent are returned in `incompatible_tests`, unless `skip_test_validation` is true, which skips that check in a dry run too."
+    }
+  ];
+}
+
+// A test of `old_agent` that could not run on the migrated ksynth agent.
+//
+// {{.Name}}
+message IncompatibleTest {
+  string test_id = 1 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "ID of the test."
+    }
+  ];
+  string test_name = 2 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "Name of the test."
+    }
+  ];
+  repeated string reasons = 3 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "Why the test could not run on the migrated ksynth agent, in plain text."
+    }
+  ];
+}
+
+// {{.Name}}
+message MigratePrivateAgentResponse {
+  string agent_id = 1 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "ID of the migrated ksynth agent: the `old_agent` of the request."
+    }
+  ];
+  bool dry_run = 2 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "True if the request was a dry run, so nothing was changed."
+    }
+  ];
+  optional bool restart_required = 3 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "Present, and true, only when the migration is done but restarting the ksynth capability of the Universal Agent failed. The capability should be restarted."
+    }
+  ];
+  repeated IncompatibleTest incompatible_tests = 4 [
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
+      description: "Only for a dry run: the tests of `old_agent` that could not run on the migrated ksynth agent, newest first. Empty when every test can run, or when `skip_test_validation` is true, in which case the tests are not checked."
+    }
+  ];
+}
+
+// Served by a Connect backend (backend_type "grpc-connect"): besides REST and gRPC, the gateway
+// passes Connect and gRPC-Web requests through on each method's /package.Service/Method path.
+service SyntheticsAgentService {
+  option (google.api.default_host) = "grpc.api.kentik.com";
+  option (kentik.core.v202303.visibility) = SERVICE_VISIBILITY_PUBLIC;
+  option (kentik.core.v202303.service_scope) = "admin.synthetics";
+  option (kentik.core.v202303.backend_type) = "grpc-connect";
+
+  rpc MigratePrivateAgent(MigratePrivateAgentRequest) returns (MigratePrivateAgentResponse) {
+    option (kentik.core.v202303.method_scope) = "admin.synthetics:write";
+    option (kentik.core.v202303.method_permission) = "synthetics.agent::update";
+    option (google.api.http) = {
+      post: "/synthetics/v20261005alpha1/agents/migrate"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      operation_id: "MigratePrivateAgent"
+      summary: "Migrate a private ksynth agent to another private ksynth agent"
+      description:
+        "Moves a private ksynth agent to run on another private ksynth agent instance. The ID, tests and history of"
+        " `old_agent` are kept, so its history is undisturbed, and from then on it runs on the ksynth agent instance of"
+        " `new_agent`. For example, a legacy private ksynth agent (`old_agent`) moving to the ksynth capability of a"
+        " Universal Agent (`new_agent`). Both IDs are ksynth agent IDs (as in `Agent.id`), not Universal Agent IDs, and both agents"
+        " must be private ksynth agents of the company. The call is synchronous and returns when the migration is done.\n"
+        "\n"
+        "Before anything is changed, the tests of `old_agent` are checked against the ksynth agent as it would be after"
+        " the migration, with the same rules that apply when a test is created or updated. What happens when some"
+        " of them could not run depends on `dry_run`:\n"
+        "* With `dry_run` true, the call returns OK and lists those tests in `incompatible_tests`. This is a"
+        " preview; nothing is changed.\n"
+        "* With `dry_run` false, the call fails (INVALID_ARGUMENT, HTTP 400) and nothing is changed. The error message"
+        " summarizes the tests that could not run. Set `skip_test_validation` to migrate anyway.\n"
+        "\n"
+        "The call also fails if a ksynth agent does not exist or is not a private ksynth agent of the company (NOT_FOUND,"
+        " HTTP 404), if both IDs are the same, or if a ksynth agent is not in a state that allows migration, such as"
+        " a `new_agent` that is used by a test or that is not the ksynth capability of a Universal Agent (INVALID_ARGUMENT, HTTP 400)."
+        " When the migration is done but the ksynth capability of the Universal Agent could not be restarted,"
+        " the call succeeds with `restart_required` set, and the capability should be restarted."
+    };
+  }
+}
